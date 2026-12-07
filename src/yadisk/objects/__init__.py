@@ -85,8 +85,6 @@ __all__ = [  # noqa: RUF022
     "PublicDefaultObject",
     "ExternalOrganizationIdVerboseObject",
     "PasswordVerboseObject",
-    "PublicAccessObject",
-    "ExternalOrganizationIdVerboseObject",
     "AvailableUntilVerboseObject",
 
     # _operations
