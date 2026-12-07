@@ -38,8 +38,13 @@ import pycurl
 __all__ = ["PycURLSession"]
 
 
-def convert_curl_error(error: pycurl.error) -> RequestError:
-    code, msg = error.args
+def convert_curl_error(error: pycurl.error) -> Exception:
+    if len(error.args) == 2:
+        code, msg = error.args
+    else:
+        # If we get a different number of error.args it's unrelated to the
+        # actual request, likely some internal pycURL error
+        return error
 
     mapping = {pycurl.E_TOO_MANY_REDIRECTS:      TooManyRedirectsError,
                pycurl.E_COULDNT_CONNECT:         YaDiskConnectionError,
