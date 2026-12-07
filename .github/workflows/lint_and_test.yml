@@ -64,12 +64,9 @@ jobs:
           pytest --cov="$source_path" -v --log-cli-level=WARNING tests
         fi
     - name: Upload coverage
-      env:
-        COVERALLS_REPO_TOKEN: ${{ secrets.COVERALLS_REPO_TOKEN }}
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      shell: bash
-      run: |
-        if [[ "${{ matrix.os }}" == "ubuntu-latest" ]] && [[ "${{ matrix.python-version }}" == "3.14" ]]; then
-          pip install coveralls
-          coveralls
-        fi
+      if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.15'
+      uses: coverallsapp/github-action@v2
+      with:
+        github-token: ${{ secrets.GITHUB_TOKEN }}
+        file: .coverage
+        format: python
