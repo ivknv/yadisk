@@ -19,8 +19,9 @@
 import datetime
 import inspect
 
-from typing import Optional, TypeVar, Any, Union
+from typing import Literal, Optional, TypeVar, Any, Union
 from collections.abc import Callable
+from urllib.parse import urlencode
 
 from .types import TimeoutParameter
 from . import settings
@@ -175,3 +176,58 @@ def is_async_func(func: Any) -> bool:
 
 def is_default_timeout(timeout: TimeoutParameter) -> bool:
     return timeout is ...
+
+
+def get_auth_url(
+    client_id:             str,
+    type:                  Union[Literal["code"], Literal["token"]],
+    device_id:             Optional[str] = None,
+    device_name:           Optional[str] = None,
+    redirect_uri:          Optional[str] = None,
+    login_hint:            Optional[str] = None,
+    scope:                 Optional[str] = None,
+    optional_scope:        Optional[str] = None,
+    force_confirm:         bool = True,
+    state:                 Optional[str] = None,
+    code_challenge:        Optional[str] = None,
+    code_challenge_method: Optional[Union[Literal["plain"], Literal["S256"]]] = None,
+    display:               None = None
+) -> str:
+    if type not in ("code", "token"):
+        raise ValueError("type must be either 'code' or 'token'")
+
+    if code_challenge_method not in (None, "plain", "S256"):
+        raise ValueError("code_challenge_method must be either 'plain' or 'S256'")
+
+    params = {"response_type": type,
+              "client_id":     client_id,
+              "force_confirm": "yes" if force_confirm else "no"}
+
+    if device_id is not None:
+        params["device_id"] = device_id
+
+    if device_name is not None:
+        params["device_name"] = device_name
+
+    if redirect_uri is not None:
+        params["redirect_uri"] = redirect_uri
+
+    if login_hint is not None:
+        params["login_hint"] = login_hint
+
+    if scope is not None:
+        params["scope"] = " ".join(scope)
+
+    if optional_scope is not None:
+        params["optional_scope"] = " ".join(optional_scope)
+
+    if state is not None:
+        params["state"] = state
+
+    if code_challenge is not None:
+        params["code_challenge"] = code_challenge
+
+    if code_challenge_method is not None:
+        params["code_challenge_method"] = code_challenge_method
+
+    return "https://oauth.yandex.ru/authorize?" + urlencode(params)

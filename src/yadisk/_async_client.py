@@ -59,7 +59,7 @@ from ._client_common import (
     _validate_link_response, _validate_get_type_response
 )
 
-from ._common import remove_path_scheme, is_async_func
+from ._common import remove_path_scheme, is_async_func, get_auth_url
 
 _default_open_file: AsyncOpenFileCallback
 
@@ -458,44 +458,21 @@ class AsyncClient:
             :returns: authentication URL
         """
 
-        if type not in ("code", "token"):
-            raise ValueError("type must be either 'code' or 'token'")
-
-        if code_challenge_method not in (None, "plain", "S256"):
-            raise ValueError("code_challenge_method must be either 'plain' or 'S256'")
-
-        params = {"response_type": type,
-                  "client_id":     self.id,
-                  "force_confirm": "yes" if force_confirm else "no"}
-
-        if device_id is not None:
-            params["device_id"] = device_id
-
-        if device_name is not None:
-            params["device_name"] = device_name
-
-        if redirect_uri is not None:
-            params["redirect_uri"] = redirect_uri
-
-        if login_hint is not None:
-            params["login_hint"] = login_hint
-
-        if scope is not None:
-            params["scope"] = " ".join(scope)
-
-        if optional_scope is not None:
-            params["optional_scope"] = " ".join(optional_scope)
-
-        if state is not None:
-            params["state"] = state
-
-        if code_challenge is not None:
-            params["code_challenge"] = code_challenge
-
-        if code_challenge_method is not None:
-            params["code_challenge_method"] = code_challenge_method
-
-        return "https://oauth.yandex.ru/authorize?" + urlencode(params)
+        return get_auth_url(
+            self.id,
+            type,
+            device_id=device_id,
+            device_name=device_name,
+            redirect_uri=redirect_uri,
+            login_hint=login_hint,
+            scope=scope,
+            optional_scope=optional_scope,
+            force_confirm=force_confirm,
+            state=state,
+            code_challenge=code_challenge,
+            code_challenge_method=code_challenge_method,
+            display=display,
+        )
 
     def get_code_url(
         self,
