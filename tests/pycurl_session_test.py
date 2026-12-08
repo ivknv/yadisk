@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 
+from unittest.mock import Mock, patch
+
 import pycurl
 import pytest
 
@@ -7,7 +9,7 @@ from yadisk.exceptions import (
     RequestError, RequestTimeoutError, TooManyRedirectsError, YaDiskConnectionError
 )
 from yadisk.sessions.pycurl_session import (
-    IterableReader, convert_curl_error, convert_timeout
+    IterableReader, PycURLResponse, PycURLSession, convert_curl_error, convert_timeout
 )
 from yadisk.types import TimeoutParameter
 
@@ -82,3 +84,35 @@ def test_iterable_reader() -> None:
 def test_iterable_reader_readall() -> None:
     assert IterableReader(iter([b"abc", b"defg"])).read(-1) == b"abcdefg"
     assert IterableReader(iter([b"abc", b"defg"])).readall() == b"abcdefg"
+
+
+def test_response_json_error() -> None:
+    curl = Mock()
+    curl.getinfo.return_value = 0
+    curl.perform_rb.side_effect = pycurl.error(pycurl.E_OPERATION_TIMEDOUT, "test")
+
+    with pytest.raises(RequestTimeoutError, match="test"):
+        PycURLResponse(curl, b"").json()
+
+
+def test_response_download_error() -> None:
+    curl = Mock()
+    curl.getinfo.return_value = 200
+    curl.perform.side_effect = pycurl.error(pycurl.E_COULDNT_CONNECT, "test")
+
+    with pytest.raises(YaDiskConnectionError, match="test"):
+        PycURLResponse(curl, b"").download(lambda chunk: None)
+
+
+def test_send_request_error() -> None:
+    curl = Mock()
+    curl.perform_rb.side_effect = pycurl.error(pycurl.E_TOO_MANY_REDIRECTS, "test")
+
+    with patch("pycurl.Curl", return_value=curl):
+        session = PycURLSession()
+
+        try:
+            with pytest.raises(TooManyRedirectsError, match="test"):
+                session.send_request("GET", "http://example.com", timeout=5)
+        finally:
+            session.close()
