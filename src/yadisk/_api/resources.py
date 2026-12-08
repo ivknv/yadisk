@@ -34,7 +34,7 @@ from ..objects import (
 from .._common import is_operation_link, ensure_path_has_scheme
 from ..exceptions import InvalidResponseError
 
-from .._typing_compat import Iterable, Dict, List
+from collections.abc import Iterable
 from typing import Optional, Union, TYPE_CHECKING
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -69,7 +69,7 @@ __all__ = [
 Fields = Iterable[str]
 
 
-def _substitute_keys(keys: Iterable[str], sub_map: Dict[str, str]) -> List[str]:
+def _substitute_keys(keys: Iterable[str], sub_map: dict[str, str]) -> list[str]:
     return [".".join(sub_map.get(f, f) for f in k.split(".")) for k in keys]
 
 
@@ -845,7 +845,7 @@ class UpdatePublicSettingsRequest(APIRequest):
         APIRequest.__init__(self, session, **kwargs)
 
         self.params["path"] = ensure_path_has_scheme(path)
-        self.data = typing.cast(Dict, public_settings)
+        self.data = typing.cast(dict, public_settings)
 
     def process_json(self, js: "JSON", yadisk: Optional["AnyClient"] = None, **kwargs) -> None:
         return

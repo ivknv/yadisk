@@ -23,7 +23,6 @@ from ..exceptions import (
 
 from .._session import Session, Response
 from ..utils import CaseInsensitiveDict
-from .._typing_compat import Dict
 from ..types import JSON, ConsumeCallback, HTTPMethod, Headers, Payload
 
 from typing import Any, Optional, Union
@@ -135,7 +134,7 @@ class RequestsSession(Session):
         method: HTTPMethod,
         url: str,
         *,
-        params: Optional[Dict[str, Any]] = None,
+        params: Optional[dict[str, Any]] = None,
         data: Optional[Payload] = None,
         headers: Optional[Headers] = None,
         stream: bool = False,
@@ -145,7 +144,7 @@ class RequestsSession(Session):
 
         requests_headers.update(headers or {})
 
-        converted_kwargs: Dict[str, Any] = {
+        converted_kwargs: dict[str, Any] = {
             "params": params,
             "data": data,
             "headers": requests_headers,

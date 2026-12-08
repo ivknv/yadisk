@@ -17,7 +17,6 @@
 # along with this library; if not, see <http://www.gnu.org/licenses/>.
 
 from typing import TYPE_CHECKING, Any, Optional, TypeVar
-from ._typing_compat import Dict
 from .types import (
     AsyncConsumeCallback, JSON, HTTPMethod, AsyncPayload, Headers, TimeoutParameter
 )
@@ -126,7 +125,7 @@ class AsyncSession:
                            method: HTTPMethod,
                            url: str,
                            *,
-                           params:  Optional[Dict[str, Any]] = None,
+                           params:  Optional[dict[str, Any]] = None,
                            data:    Optional[AsyncPayload] = None,
                            timeout: TimeoutParameter = ...,
                            headers: Optional[Headers] = None,

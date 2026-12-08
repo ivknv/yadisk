@@ -19,6 +19,7 @@
 from io import BytesIO
 import json
 from typing import Any, Optional
+from collections.abc import Iterator
 
 from ..exceptions import (
     RequestError, RequestTimeoutError,
@@ -26,7 +27,6 @@ from ..exceptions import (
 )
 
 from .._session import Session, Response
-from .._typing_compat import Iterator, Tuple, Dict
 from ..utils import CaseInsensitiveDict
 from ..types import JSON, ConsumeCallback, HTTPMethod, Headers, Payload, TimeoutParameter
 from .. import settings
@@ -175,7 +175,7 @@ class IterableReader:
             self._position_in_chunk += len(chunk_fragment)
 
 
-def convert_timeout(timeout: TimeoutParameter) -> Tuple[float, float]:
+def convert_timeout(timeout: TimeoutParameter) -> tuple[float, float]:
     if timeout is ...:
         return convert_timeout(settings.DEFAULT_TIMEOUT)
 
@@ -243,11 +243,11 @@ class PycURLSession(Session):
         method: HTTPMethod,
         url: str,
         *,
-        params: Optional[Dict[str, Any]] = None,
+        params: Optional[dict[str, Any]] = None,
         data: Optional[Payload] = None,
         headers: Optional[Headers] = None,
         stream: bool = False,
-        curl_options: Optional[Dict[int, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Response:
         curl_headers = CaseInsensitiveDict({"connection": "keep-alive"})

@@ -17,7 +17,6 @@
 # along with this library; if not, see <http://www.gnu.org/licenses/>.
 
 from typing import TYPE_CHECKING
-from ._typing_compat import Type
 
 if TYPE_CHECKING:  # pragma: no cover
     from ._session import Session
@@ -38,7 +37,7 @@ async_sessions = {
 }
 
 
-def import_session(name: "SessionName") -> Type["Session"]:
+def import_session(name: "SessionName") -> type["Session"]:
     """
         Imports relevant session class based on provided name.
 
@@ -67,7 +66,7 @@ def import_session(name: "SessionName") -> Type["Session"]:
     )
 
 
-def import_async_session(name: "AsyncSessionName") -> Type["AsyncSession"]:
+def import_async_session(name: "AsyncSessionName") -> type["AsyncSession"]:
     """
         Imports relevant asynchronous session class based on provided name.
 

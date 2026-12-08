@@ -18,10 +18,10 @@
 
 from .utils import CaseInsensitiveDict
 
-from ._typing_compat import Dict, Generator
 from .exceptions import InvalidResponseError
 from .objects import ResourceObject, LinkObject
 
+from collections.abc import Generator
 from typing import Any, AnyStr, IO, Optional
 
 __all__ = [
@@ -37,14 +37,14 @@ __all__ = [
 ]
 
 
-def _apply_default_args(args: Dict[str, Any], default_args: Dict[str, Any]) -> None:
+def _apply_default_args(args: dict[str, Any], default_args: dict[str, Any]) -> None:
     new_args = dict(default_args)
     new_args.update(args)
     args.clear()
     args.update(new_args)
 
 
-def _filter_request_kwargs(kwargs: Dict[str, Any]) -> None:
+def _filter_request_kwargs(kwargs: dict[str, Any]) -> None:
     # Remove some of the yadisk-specific arguments from kwargs
     keys_to_remove = ("n_retries", "retry_interval", "retry_on", "fields", "overwrite", "path")
 
@@ -60,7 +60,7 @@ def _read_file_as_generator(input_file: IO[AnyStr]) -> Generator[AnyStr, None, N
 
 
 def _set_authorization_header(
-    kwargs: Dict[str, Any],
+    kwargs: dict[str, Any],
     new_token: Optional[str] = None
 ) -> None:
     headers = CaseInsensitiveDict(kwargs.get("headers") or {})
@@ -74,7 +74,7 @@ def _set_authorization_header(
 
 
 def _add_authorization_header(
-    kwargs: Dict[str, Any],
+    kwargs: dict[str, Any],
     new_token: Optional[str] = None
 ) -> None:
     headers = CaseInsensitiveDict(kwargs.get("headers") or {})
@@ -90,7 +90,7 @@ def _add_authorization_header(
     kwargs["headers"] = headers
 
 
-def _add_spoof_user_agent_header(kwargs: Dict[str, Any]) -> None:
+def _add_spoof_user_agent_header(kwargs: dict[str, Any]) -> None:
     headers = kwargs.setdefault("headers", {})
     headers["User-Agent"] = 'Yandex.Disk {"os":"windows"}'
 

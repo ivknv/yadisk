@@ -21,7 +21,7 @@ from ..objects import DiskInfoObject
 from ..exceptions import InvalidResponseError
 
 from typing import Optional, TYPE_CHECKING
-from .._typing_compat import Iterable
+from collections.abc import Iterable
 
 if TYPE_CHECKING:  # pragma: no cover
     from ..types import AnySession, JSON

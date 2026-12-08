@@ -45,7 +45,7 @@ from ._import_session import import_session
 from . import settings
 
 from typing import Any, Optional, Union, Literal
-from ._typing_compat import Callable, Generator, Dict, List, Type
+from collections.abc import Callable, Generator
 from .types import (
     OpenFileCallback, FileOrPath, FileOrPathDestination, OperationStatus, PublicSettings,
     SessionFactory, SessionName
@@ -241,7 +241,7 @@ class Client:
     id: str
     secret: str
     token: str
-    default_args: Dict[str, Any]
+    default_args: dict[str, Any]
     session: Session
     open_file: OpenFileCallback
 
@@ -252,7 +252,7 @@ class Client:
                  secret: str = "",
                  token:  str = "",
                  *,
-                 default_args:    Optional[Dict[str, Any]] = None,
+                 default_args:    Optional[dict[str, Any]] = None,
                  session:         Optional[Union[Session, SessionName]] = None,
                  open_file:       Optional[OpenFileCallback] = None,
                  session_factory: Optional[SessionFactory] = None) -> None:
@@ -306,7 +306,7 @@ class Client:
 
     def _maybe_wait(
         self,
-        request_class: Type[APIRequest],
+        request_class: type[APIRequest],
         /,
         *args,
         wait: bool = True,
@@ -1085,8 +1085,8 @@ class Client:
 
                 if iterator_factory is not None:
                     payload = iterator_factory()
-                elif file.seekable():
-                    file.seek(file_position)
+                elif file.seekable(): # pyright: ignore[reportOptionalMemberAccess]
+                    file.seek(file_position) # pyright: ignore[reportOptionalMemberAccess]
                     payload = file
                 else:
                     # requests will try to seek the file to determine the payload size
@@ -2477,7 +2477,7 @@ class Client:
 
         return PatchRequest(self.session, path, properties, **kwargs).send(yadisk=self)
 
-    def _get_files_some(self, **kwargs) -> List["SyncResourceObject"]:
+    def _get_files_some(self, **kwargs) -> list["SyncResourceObject"]:
         response: "SyncFilesResourceListObject" = FilesRequest(
             self.session, **kwargs).send(yadisk=self)
 
@@ -2555,7 +2555,7 @@ class Client:
 
             kwargs["offset"] += kwargs["limit"]
 
-    def get_last_uploaded(self, **kwargs) -> List["SyncResourceObject"]:
+    def get_last_uploaded(self, **kwargs) -> list["SyncResourceObject"]:
         """
             Get the list of latest uploaded files sorted by upload date.
 

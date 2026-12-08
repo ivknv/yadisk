@@ -47,7 +47,7 @@ from .objects import (
 )
 
 from typing import Any, Optional, Union, IO, BinaryIO, Literal
-from ._typing_compat import Callable, AsyncGenerator, Awaitable, Dict, List, Type
+from collections.abc import Callable, AsyncGenerator, Awaitable
 
 from ._async_session import AsyncSession
 from ._import_session import import_async_session
@@ -300,7 +300,7 @@ class AsyncClient:
     id: str
     secret: str
     token: str
-    default_args: Dict[str, Any]
+    default_args: dict[str, Any]
     session: AsyncSession
     open_file: AsyncOpenFileCallback
 
@@ -312,7 +312,7 @@ class AsyncClient:
         secret: str = "",
         token:  str = "",
         *,
-        default_args:    Optional[Dict[str, Any]] = None,
+        default_args:    Optional[dict[str, Any]] = None,
         session:         Optional[Union[AsyncSession, AsyncSessionName]] = None,
         open_file:       Optional[AsyncOpenFileCallback] = None,
         session_factory: Optional[AsyncSessionFactory] = None
@@ -369,7 +369,7 @@ class AsyncClient:
 
     async def _maybe_wait(
         self,
-        request_class: Type[APIRequest],
+        request_class: type[APIRequest],
         /,
         *args,
         wait: bool = True,
@@ -2508,14 +2508,14 @@ class AsyncClient:
 
         return await PatchRequest(self.session, path, properties, **kwargs).asend(yadisk=self)
 
-    async def _get_files_some(self, **kwargs) -> List["AsyncResourceObject"]:
+    async def _get_files_some(self, **kwargs) -> list["AsyncResourceObject"]:
         def validate_response(response: "AsyncFilesResourceListObject") -> "AsyncFilesResourceListObject":
             if response.items is None:
                 raise InvalidResponseError("Response did not contain key field")
 
             return response
 
-        items: List["AsyncResourceObject"] = (
+        items: list["AsyncResourceObject"] = (
             await FilesRequest(
                 self.session, **kwargs
             ).asend(yadisk=self, then=validate_response)
@@ -2592,7 +2592,7 @@ class AsyncClient:
 
             kwargs["offset"] += kwargs["limit"]
 
-    async def get_last_uploaded(self, **kwargs) -> List["AsyncResourceObject"]:
+    async def get_last_uploaded(self, **kwargs) -> list["AsyncResourceObject"]:
         """
             Get the list of latest uploaded files sorted by upload date.
 
@@ -2631,7 +2631,7 @@ class AsyncClient:
 
             return response
 
-        items: List["AsyncResourceObject"] = (
+        items: list["AsyncResourceObject"] = (
             await LastUploadedRequest(
                 self.session, **kwargs
             ).asend(yadisk=self, then=validate_response)

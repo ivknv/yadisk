@@ -3,12 +3,12 @@
 import inspect
 import posixpath
 import os
+from collections.abc import Generator, AsyncGenerator
 
 from .test_session import TestSession, AsyncTestSession
 from .disk_gateway import BackgroundGatewayThread
 
 import yadisk
-from yadisk._typing_compat import Generator, AsyncGenerator
 
 import pytest
 

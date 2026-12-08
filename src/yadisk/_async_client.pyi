@@ -17,7 +17,7 @@
 # along with this library; if not, see <http://www.gnu.org/licenses/>.
 
 from typing import Optional, Any, Union, Literal, overload
-from ._typing_compat import Dict, AsyncGenerator, Iterable, List, Tuple, Type
+from collections.abc import AsyncGenerator, Iterable
 
 from .objects import (
     DeviceCodeObject, TokenObject, TokenRevokeStatusObject,
@@ -40,7 +40,7 @@ class AsyncClient:
     id: str
     secret: str
     token: str
-    default_args: Dict[str, Any]
+    default_args: dict[str, Any]
     session: AsyncSession
     open_file: AsyncOpenFileCallback
 
@@ -52,7 +52,7 @@ class AsyncClient:
         secret: str = "",
         token:  str = "",
         *,
-        default_args:    Optional[Dict[str, Any]] = None,
+        default_args:    Optional[dict[str, Any]] = None,
         session:         Optional[Union[AsyncSession, AsyncSessionName]] = None,
         open_file:       Optional[AsyncOpenFileCallback] = None,
         session_factory: Optional[AsyncSessionFactory] = None
@@ -106,9 +106,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> DeviceCodeObject: ...
 
@@ -124,9 +124,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> TokenObject:
         ...
@@ -142,9 +142,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> TokenObject:
         ...
@@ -158,9 +158,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> TokenObject:
         ...
@@ -174,9 +174,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> TokenRevokeStatusObject:
         ...
@@ -190,9 +190,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -206,9 +206,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> DiskInfoObject:
         ...
@@ -228,9 +228,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncResourceObject:
         ...
@@ -244,9 +244,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -260,9 +260,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -276,9 +276,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -292,9 +292,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -315,9 +315,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncGenerator[AsyncResourceObject, None]:
         # This line here is needed so that the type checker knows that this is
@@ -335,9 +335,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -354,9 +354,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> ResourceUploadLinkObject:
         ...
@@ -373,9 +373,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncResourceLinkObject:
         ...
@@ -390,9 +390,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> None:
         ...
@@ -406,9 +406,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -423,9 +423,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncResourceLinkObject:
         ...
@@ -440,9 +440,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> None:
         ...
@@ -463,9 +463,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -486,9 +486,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Optional[AsyncOperationLinkObject]:
         ...
@@ -503,9 +503,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncResourceLinkObject:
         ...
@@ -520,9 +520,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncResourceLinkObject:
         ...
@@ -542,9 +542,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncTrashResourceObject:
         ...
@@ -558,9 +558,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -582,9 +582,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -606,9 +606,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -630,9 +630,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -654,9 +654,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -678,9 +678,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -702,9 +702,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -726,9 +726,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -750,9 +750,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -772,9 +772,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -794,9 +794,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Optional[AsyncOperationLinkObject]:
         ...
@@ -812,9 +812,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncResourceLinkObject:
         ...
@@ -829,9 +829,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncResourceLinkObject:
         ...
@@ -845,9 +845,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> PublicSettingsObject:
         ...
@@ -860,9 +860,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> PublicAvailableSettingsObject:
         ...
@@ -876,9 +876,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> None:
         ...
@@ -901,9 +901,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -926,9 +926,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -949,9 +949,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncPublicResourceObject:
         ...
@@ -972,9 +972,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -996,9 +996,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncGenerator[AsyncPublicResourceObject, None]:
         # This line here is needed so that the type checker knows that this is
@@ -1015,9 +1015,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -1032,9 +1032,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -1049,9 +1049,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -1072,9 +1072,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncGenerator[AsyncTrashResourceObject, None]:
         # This line here is needed so that the type checker knows that this is
@@ -1090,9 +1090,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -1106,9 +1106,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -1122,9 +1122,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -1142,9 +1142,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncPublicResourcesListObject:
         ...
@@ -1163,9 +1163,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncGenerator[AsyncPublicResourceObject, None]:
         yield AsyncPublicResourceObject()
@@ -1181,9 +1181,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncResourceObject:
         ...
@@ -1203,9 +1203,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncGenerator[AsyncResourceObject, None]:
         # This line here is needed so that the type checker knows that this is
@@ -1224,11 +1224,11 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
-    ) -> List[AsyncResourceObject]: ...
+    ) -> list[AsyncResourceObject]: ...
 
     async def upload_url(
         self,
@@ -1245,9 +1245,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -1261,9 +1261,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -1279,9 +1279,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncPublicResourceLinkObject:
         ...
@@ -1294,9 +1294,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> OperationStatus:
         ...
@@ -1312,9 +1312,9 @@ class AsyncClient:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> None:
         ...

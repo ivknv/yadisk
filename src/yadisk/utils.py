@@ -28,7 +28,7 @@ from . import settings
 
 from typing import Any, Optional, Union, TypeVar
 
-from ._typing_compat import Callable, Awaitable, Dict, Tuple, Type
+from collections.abc import Callable, Awaitable
 from .types import AnyResponse
 
 __all__ = ["CaseInsensitiveDict", "async_auto_retry", "auto_retry", "get_exception"]
@@ -47,7 +47,7 @@ else:
         pass
 
 
-EXCEPTION_MAP: Dict[int, Dict[str, Type[YaDiskError]]] = {
+EXCEPTION_MAP: dict[int, dict[str, type[YaDiskError]]] = {
     400: defaultdict(
         lambda: BadRequestError,
         {
@@ -166,9 +166,9 @@ def auto_retry(
     func: Callable[..., T],
     n_retries: Optional[int] = None,
     retry_interval: Optional[Union[int, float]] = None,
-    args: Optional[Tuple] = None,
-    kwargs: Optional[Dict[str, Any]] = None,
-    retry_on: Tuple[Type[Exception], ...] = tuple()
+    args: Optional[tuple] = None,
+    kwargs: Optional[dict[str, Any]] = None,
+    retry_on: tuple[type[Exception], ...] = tuple()
 ) -> T:
     """
         Attempt to perform a request with automatic retries.
@@ -197,7 +197,7 @@ def auto_retry(
     if kwargs is None:
         kwargs = {}
 
-    exceptions: Tuple[Type[Exception], ...] = (RequestError, RetriableYaDiskError, *retry_on)
+    exceptions: tuple[type[Exception], ...] = (RequestError, RetriableYaDiskError, *retry_on)
 
     for i in range(n_retries + 1):
         try:
@@ -228,9 +228,9 @@ async def async_auto_retry(
     func: Union[Callable[..., Any], Callable[..., Awaitable[Any]]],
     n_retries: Optional[int] = None,
     retry_interval: Optional[Union[int, float]] = None,
-    args: Optional[Tuple] = None,
-    kwargs: Optional[Dict[str, Any]] = None,
-    retry_on: Tuple[Type[Exception], ...] = tuple()
+    args: Optional[tuple] = None,
+    kwargs: Optional[dict[str, Any]] = None,
+    retry_on: tuple[type[Exception], ...] = tuple()
 ) -> Any:
     """
         Attempt to perform a request with automatic retries.
@@ -264,7 +264,7 @@ async def async_auto_retry(
     # Suppress false type hint errors
     callback: Any = func
 
-    exceptions: Tuple[Type[Exception], ...] = (RequestError, RetriableYaDiskError, *retry_on)
+    exceptions: tuple[type[Exception], ...] = (RequestError, RetriableYaDiskError, *retry_on)
 
     for i in range(n_retries + 1):
         try:

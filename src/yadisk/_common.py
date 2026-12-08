@@ -19,12 +19,11 @@
 import datetime
 import inspect
 
-from ._typing_compat import Callable, List
-from . import settings
-
 from typing import Optional, TypeVar, Any, Union
+from collections.abc import Callable
 
-from .types import TimeoutParameter, Tuple
+from .types import TimeoutParameter
+from . import settings
 
 __all__ = [
     "bool_or_error",
@@ -46,8 +45,8 @@ __all__ = [
 T = TypeVar("T", bound=Callable)
 
 
-def typed_list(datatype: T) -> Callable[[Optional[List]], List[T]]:
-    def list_factory(iterable: Optional[List] = None) -> List[T]:
+def typed_list(datatype: T) -> Callable[[Optional[list]], list[T]]:
+    def list_factory(iterable: Optional[list] = None) -> list[T]:
         if iterable is None:
             return []
 
@@ -150,7 +149,7 @@ def ensure_path_has_scheme(path: str, default_scheme: str = "disk") -> str:
     return default_scheme + ":/" + path
 
 
-def remove_path_scheme(path: str) -> Tuple[str, str]:
+def remove_path_scheme(path: str) -> tuple[str, str]:
     """
         Remove scheme from path.
 

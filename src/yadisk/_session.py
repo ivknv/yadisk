@@ -18,7 +18,6 @@
 
 from typing import Optional, Any, TypeVar
 from .exceptions import YaDiskError
-from ._typing_compat import Dict
 from .utils import get_exception
 from .objects import ErrorObject
 from .types import (
@@ -122,7 +121,7 @@ class Session:
                      method: HTTPMethod,
                      url: str,
                      *,
-                     params:  Optional[Dict[str, Any]] = None,
+                     params:  Optional[dict[str, Any]] = None,
                      data:    Optional[Payload] = None,
                      timeout: TimeoutParameter = ...,
                      headers: Optional[Headers] = None,

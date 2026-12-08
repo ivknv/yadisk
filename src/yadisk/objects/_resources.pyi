@@ -21,10 +21,7 @@ from ._link_object import LinkObject
 from ._disk import UserPublicInfoObject
 
 from typing import Any, Literal, overload, Union, Protocol, Optional
-
-from .._typing_compat import (
-    Generator, Dict, List, AsyncGenerator, Iterable, Tuple, Type
-)
+from collections.abc import Generator, AsyncGenerator, Iterable
 
 from ..types import (
     AsyncFileOrPath, AsyncFileOrPathDestination, FileOrPath,
@@ -90,7 +87,7 @@ class CommentIDsObject(YaDiskObject):
     public_resource: Optional[str]
 
     def __init__(self,
-                 comment_ids: Optional[Dict] = None,
+                 comment_ids: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
@@ -102,93 +99,93 @@ class EXIFObject(YaDiskObject):
 
     def __init__(
         self,
-        exif: Optional[Dict] = None,
+        exif: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         ...
 
 class FilesResourceListObject(YaDiskObject):
-    items: Optional[List["ResourceObject"]]
+    items: Optional[list["ResourceObject"]]
     limit: Optional[int]
     offset: Optional[int]
 
     def __init__(self,
-                 files_resource_list: Optional[Dict] = None,
+                 files_resource_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
 
 class SyncFilesResourceListObject(FilesResourceListObject):
-    items: Optional[List["SyncResourceObject"]]  # type: ignore[assignment]
+    items: Optional[list["SyncResourceObject"]]  # type: ignore[assignment]
 
     def __init__(self,
-                 files_resource_list: Optional[Dict] = None,
+                 files_resource_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
 class AsyncFilesResourceListObject(FilesResourceListObject):
-    items: Optional[List["AsyncResourceObject"]]  # type: ignore[assignment]
+    items: Optional[list["AsyncResourceObject"]]  # type: ignore[assignment]
 
     def __init__(self,
-                 files_resource_list: Optional[Dict] = None,
+                 files_resource_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
 
 class LastUploadedResourceListObject(YaDiskObject):
-    items: Optional[List["ResourceObject"]]
+    items: Optional[list["ResourceObject"]]
     limit: Optional[int]
 
     def __init__(self,
-                 last_uploaded_resources_list: Optional[Dict] = None,
+                 last_uploaded_resources_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
 
 class SyncLastUploadedResourceListObject(LastUploadedResourceListObject):
-    items: Optional[List["SyncResourceObject"]]  # type: ignore[assignment]
+    items: Optional[list["SyncResourceObject"]]  # type: ignore[assignment]
 
     def __init__(self,
-                 last_uploaded_resources_list: Optional[Dict] = None,
+                 last_uploaded_resources_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
 
 class AsyncLastUploadedResourceListObject(LastUploadedResourceListObject):
-    items: Optional[List["AsyncResourceObject"]]  # type: ignore[assignment]
+    items: Optional[list["AsyncResourceObject"]]  # type: ignore[assignment]
 
     def __init__(self,
-                 last_uploaded_resources_list: Optional[Dict] = None,
+                 last_uploaded_resources_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
 
 class PublicResourcesListObject(YaDiskObject):
-    items: Optional[List["PublicResourceObject"]]
+    items: Optional[list["PublicResourceObject"]]
     type: Optional[str]
     limit: Optional[int]
     offset: Optional[int]
 
     def __init__(self,
-                 public_resources_list: Optional[Dict] = None,
+                 public_resources_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
 
 class SyncPublicResourcesListObject(PublicResourcesListObject):
-    items: Optional[List["SyncPublicResourceObject"]]  # type: ignore[assignment]
+    items: Optional[list["SyncPublicResourceObject"]]  # type: ignore[assignment]
 
     def __init__(self,
-                 public_resources_list: Optional[Dict] = None,
+                 public_resources_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
 
 class AsyncPublicResourcesListObject(PublicResourcesListObject):
-    items: Optional[List["AsyncPublicResourceObject"]]  # type: ignore[assignment]
+    items: Optional[list["AsyncPublicResourceObject"]]  # type: ignore[assignment]
 
     def __init__(self,
-                 public_resources_list: Optional[Dict] = None,
+                 public_resources_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
@@ -229,10 +226,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceObject":
         ...
@@ -251,10 +248,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncPublicResourceObject":
         ...
@@ -268,10 +265,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -285,10 +282,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -302,10 +299,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -319,10 +316,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -343,10 +340,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncResourceObject, None, None]:
         ...
@@ -366,10 +363,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncPublicResourceObject, None, None]:
         ...
@@ -385,10 +382,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs) -> str:
         ...
 
@@ -404,10 +401,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> ResourceUploadLinkObject:
         ...
@@ -424,10 +421,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceLinkObject":
         ...
@@ -444,10 +441,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "OperationLinkObject":
         ...
@@ -461,10 +458,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -479,10 +476,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceLinkObject":
         ...
@@ -498,10 +495,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceLinkObject":
         ...
@@ -509,17 +506,17 @@ class ResourceObjectMethodsMixin:
     @overload
     def patch(
         self: ResourceProtocol,
-        properties: Dict,
+        properties: dict,
         *,
         fields: Optional[Iterable[str]] = None,
         headers: Optional[Headers] = None,
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceObject":
         ...
@@ -528,17 +525,17 @@ class ResourceObjectMethodsMixin:
     def patch(
         self: ResourceProtocol,
         relative_path: Union[str, None],
-        properties: Dict,
+        properties: dict,
         *,
         fields: Optional[Iterable[str]] = None,
         headers: Optional[Headers] = None,
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceObject":
         ...
@@ -555,10 +552,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceLinkObject":
         ...
@@ -573,10 +570,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceLinkObject":
         ...
@@ -590,10 +587,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
         ...
@@ -606,10 +603,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
         ...
@@ -625,10 +622,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
         ...
@@ -643,10 +640,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
         ...
@@ -661,10 +658,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
         ...
@@ -679,10 +676,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
         ...
@@ -702,10 +699,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -725,10 +722,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Optional[SyncOperationLinkObject]:
         ...
@@ -749,10 +746,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -773,10 +770,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
         ...
@@ -798,10 +795,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -823,10 +820,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
         ...
@@ -847,10 +844,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -871,10 +868,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
         ...
@@ -896,10 +893,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -921,10 +918,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
         ...
@@ -945,10 +942,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -969,10 +966,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
         ...
@@ -994,10 +991,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -1019,10 +1016,10 @@ class ResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
         ...
@@ -1044,9 +1041,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceObject":
         ...
@@ -1065,9 +1062,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncPublicResourceObject":
         ...
@@ -1081,9 +1078,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -1097,9 +1094,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -1113,9 +1110,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -1129,9 +1126,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -1152,9 +1149,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncGenerator[AsyncResourceObject, None]:
         # This line here is needed so that the type checker knows that this is
@@ -1176,9 +1173,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncGenerator[AsyncPublicResourceObject, None]:
         # This line here is needed so that the type checker knows that this is
@@ -1196,9 +1193,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -1215,9 +1212,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> ResourceUploadLinkObject:
         ...
@@ -1234,9 +1231,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceLinkObject":
         ...
@@ -1256,9 +1253,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncOperationLinkObject":
         ...
@@ -1272,9 +1269,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -1289,9 +1286,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceLinkObject":
         ...
@@ -1307,9 +1304,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceLinkObject":
         ...
@@ -1317,16 +1314,16 @@ class AsyncResourceObjectMethodsMixin:
     @overload
     async def patch(
         self: ResourceProtocol,
-        properties: Dict,
+        properties: dict,
         *,
         fields: Optional[Iterable[str]] = None,
         headers: Optional[Headers] = None,
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceObject":
         ...
@@ -1342,9 +1339,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceObject":
         ...
@@ -1361,9 +1358,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceLinkObject":
         ...
@@ -1378,9 +1375,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceLinkObject":
         ...
@@ -1394,9 +1391,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
         ...
@@ -1409,9 +1406,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
         ...
@@ -1427,9 +1424,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
         ...
@@ -1444,9 +1441,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
         ...
@@ -1461,9 +1458,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceLinkObject":
         ...
@@ -1478,9 +1475,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceLinkObject":
         ...
@@ -1500,9 +1497,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -1522,9 +1519,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Optional[AsyncOperationLinkObject]:
         ...
@@ -1545,9 +1542,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -1568,9 +1565,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -1592,9 +1589,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -1616,9 +1613,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -1639,9 +1636,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -1662,9 +1659,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -1686,9 +1683,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -1710,9 +1707,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -1733,9 +1730,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -1756,9 +1753,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -1780,9 +1777,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -1804,9 +1801,9 @@ class AsyncResourceObjectMethodsMixin:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -1823,7 +1820,7 @@ class ResourceObject(YaDiskObject):
     name: Optional[str]
     exif: Optional[EXIFObject]
     resource_id: Optional[str]
-    custom_properties: Optional[Dict]
+    custom_properties: Optional[dict]
     public_url: Optional[str]
     share: Optional["ShareInfoObject"]
     modified: Optional["datetime.datetime"]
@@ -1837,9 +1834,9 @@ class ResourceObject(YaDiskObject):
     media_type: Optional[str]
     md5: Optional[str]
     revision: Optional[int]
-    sizes: Optional[Dict[str, str]]
+    sizes: Optional[dict[str, str]]
 
-    def __init__(self, resource: Optional[Dict] = None, yadisk: Optional[Any] = None) -> None:
+    def __init__(self, resource: Optional[dict] = None, yadisk: Optional[Any] = None) -> None:
         ...
 
 
@@ -1847,7 +1844,7 @@ class SyncResourceObject(ResourceObject, ResourceObjectMethodsMixin):
     embedded: Optional["SyncResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
     _embedded: Optional["SyncResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
 
-    def __init__(self, resource: Optional[Dict] = None, yadisk: Optional[Any] = None) -> None:
+    def __init__(self, resource: Optional[dict] = None, yadisk: Optional[Any] = None) -> None:
         ...
 
 
@@ -1855,7 +1852,7 @@ class AsyncResourceObject(ResourceObject, AsyncResourceObjectMethodsMixin):
     embedded: Optional["AsyncResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
     _embedded: Optional["AsyncResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
 
-    def __init__(self, resource: Optional[Dict] = None, yadisk: Optional[Any] = None) -> None:
+    def __init__(self, resource: Optional[dict] = None, yadisk: Optional[Any] = None) -> None:
         ...
 
 
@@ -1867,7 +1864,7 @@ class ResourceLinkObject(LinkObject):
 
     path: Optional[str]
 
-    def __init__(self, link: Optional[Dict] = None, yadisk: Optional[Any] = None) -> None:
+    def __init__(self, link: Optional[dict] = None, yadisk: Optional[Any] = None) -> None:
         ...
 
     @classmethod
@@ -1891,7 +1888,7 @@ class PublicResourceLinkObject(LinkObject):
     public_key: Optional[str]
     public_url: Optional[str]
 
-    def __init__(self, link: Optional[Dict] = None, yadisk: Optional[Any] = None) -> None:
+    def __init__(self, link: Optional[dict] = None, yadisk: Optional[Any] = None) -> None:
         ...
 
     @classmethod
@@ -1908,27 +1905,27 @@ class AsyncPublicResourceLinkObject(PublicResourceLinkObject, AsyncResourceObjec
 
 class ResourceListObject(YaDiskObject):
     sort: Optional[str]
-    items: Optional[List[ResourceObject]]
+    items: Optional[list[ResourceObject]]
     limit: Optional[int]
     offset: Optional[int]
     path: Optional[str]
     total: Optional[int]
 
-    def __init__(self, resource_list: Optional[Dict] = None, yadisk: Optional[Any] = None) -> None:
+    def __init__(self, resource_list: Optional[dict] = None, yadisk: Optional[Any] = None) -> None:
         ...
 
 
 class SyncResourceListObject(ResourceListObject):
-    items: Optional[List[SyncResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[SyncResourceObject]]  # type: ignore[assignment]
 
-    def __init__(self, resource_list: Optional[Dict] = None, yadisk: Optional[Any] = None) -> None:
+    def __init__(self, resource_list: Optional[dict] = None, yadisk: Optional[Any] = None) -> None:
         ...
 
 
 class AsyncResourceListObject(ResourceListObject):
-    items: Optional[List[AsyncResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[AsyncResourceObject]]  # type: ignore[assignment]
 
-    def __init__(self, resource_list: Optional[Dict] = None, yadisk: Optional[Any] = None) -> None:
+    def __init__(self, resource_list: Optional[dict] = None, yadisk: Optional[Any] = None) -> None:
         ...
 
 
@@ -1936,7 +1933,7 @@ class ResourceUploadLinkObject(LinkObject):
     operation_id: Optional[str]
 
     def __init__(self,
-                 resource_upload_link: Optional[Dict] = None,
+                 resource_upload_link: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
@@ -1950,7 +1947,7 @@ class ShareInfoObject(YaDiskObject):
     is_owned: Optional[bool]
     rights: Optional[str]
 
-    def __init__(self, share_info: Optional[Dict] = None, yadisk: Optional[Any] = None) -> None:
+    def __init__(self, share_info: Optional[dict] = None, yadisk: Optional[Any] = None) -> None:
         ...
 
 
@@ -1961,7 +1958,7 @@ class PublicResourceObject(ResourceObject):
     _embedded: Optional["PublicResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
     owner: Optional[UserPublicInfoObject]
 
-    def __init__(self, public_resource: Optional[Dict] = None, yadisk: Optional[Any] = None) -> None:
+    def __init__(self, public_resource: Optional[dict] = None, yadisk: Optional[Any] = None) -> None:
         ...
 
 
@@ -1969,7 +1966,7 @@ class SyncPublicResourceObject(PublicResourceObject, ResourceObjectMethodsMixin)
     embedded: Optional["SyncPublicResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
     _embedded: Optional["SyncPublicResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
 
-    def __init__(self, public_resource: Optional[Dict] = None, yadisk: Optional[Any] = None) -> None:
+    def __init__(self, public_resource: Optional[dict] = None, yadisk: Optional[Any] = None) -> None:
         ...
 
 
@@ -1977,31 +1974,31 @@ class AsyncPublicResourceObject(PublicResourceObject, AsyncResourceObjectMethods
     embedded: Optional["AsyncPublicResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
     _embedded: Optional["AsyncPublicResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
 
-    def __init__(self, public_resource: Optional[Dict] = None, yadisk: Optional[Any] = None) -> None:
+    def __init__(self, public_resource: Optional[dict] = None, yadisk: Optional[Any] = None) -> None:
         ...
 
 
 class PublicResourceListObject(ResourceListObject):
     public_key: Optional[str]
-    items: Optional[List[PublicResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[PublicResourceObject]]  # type: ignore[assignment]
 
     def __init__(self,
-                 public_resource_list: Optional[Dict] = None,
+                 public_resource_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
 
 class SyncPublicResourceListObject(PublicResourceListObject):
-    items: Optional[List[SyncPublicResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[SyncPublicResourceObject]]  # type: ignore[assignment]
 
-    def __init__(self, public_resource_list: Optional[Dict] = None, yadisk: Optional[Any] = None) -> None:
+    def __init__(self, public_resource_list: Optional[dict] = None, yadisk: Optional[Any] = None) -> None:
         ...
 
 
 class AsyncPublicResourceListObject(PublicResourceListObject):
-    items: Optional[List[AsyncPublicResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[AsyncPublicResourceObject]]  # type: ignore[assignment]
 
-    def __init__(self, public_resource_list: Optional[Dict] = None, yadisk: Optional[Any] = None) -> None:
+    def __init__(self, public_resource_list: Optional[dict] = None, yadisk: Optional[Any] = None) -> None:
         ...
 
 
@@ -2012,7 +2009,7 @@ class TrashResourceObject(ResourceObject):
     deleted: Optional["datetime.datetime"]
 
     def __init__(self,
-                 trash_resource: Optional[Dict] = None,
+                 trash_resource: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
@@ -2022,7 +2019,7 @@ class SyncTrashResourceObject(TrashResourceObject):
     _embedded: Optional["SyncTrashResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
 
     def __init__(self,
-                 trash_resource: Optional[Dict] = None,
+                 trash_resource: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
@@ -2041,10 +2038,10 @@ class SyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncTrashResourceObject":
         ...
@@ -2058,10 +2055,10 @@ class SyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -2075,10 +2072,10 @@ class SyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -2092,10 +2089,10 @@ class SyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -2109,10 +2106,10 @@ class SyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -2133,10 +2130,10 @@ class SyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncTrashResourceObject, None, None]:
         ...
@@ -2156,10 +2153,10 @@ class SyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -2179,10 +2176,10 @@ class SyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Optional[SyncOperationLinkObject]:
         ...
@@ -2203,10 +2200,10 @@ class SyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -2227,10 +2224,10 @@ class SyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
         ...
@@ -2252,10 +2249,10 @@ class SyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -2277,10 +2274,10 @@ class SyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
         ...
@@ -2291,7 +2288,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
     _embedded: Optional["AsyncTrashResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
 
     def __init__(self,
-                 trash_resource: Optional[Dict] = None,
+                 trash_resource: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
@@ -2310,9 +2307,9 @@ class AsyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncTrashResourceObject":
         ...
@@ -2326,9 +2323,9 @@ class AsyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -2342,9 +2339,9 @@ class AsyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -2358,9 +2355,9 @@ class AsyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -2374,9 +2371,9 @@ class AsyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -2397,9 +2394,9 @@ class AsyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncGenerator[AsyncTrashResourceObject, None]:
         # This line here is needed so that the type checker knows that this is
@@ -2421,9 +2418,9 @@ class AsyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -2443,9 +2440,9 @@ class AsyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Optional[AsyncOperationLinkObject]:
         ...
@@ -2466,9 +2463,9 @@ class AsyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -2489,9 +2486,9 @@ class AsyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -2513,9 +2510,9 @@ class AsyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -2537,37 +2534,37 @@ class AsyncTrashResourceObject(TrashResourceObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
 
 
 class TrashResourceListObject(ResourceListObject):
-    items: Optional[List[TrashResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[TrashResourceObject]]  # type: ignore[assignment]
 
     def __init__(self,
-                 trash_resource_list: Optional[Dict] = None,
+                 trash_resource_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
 
 class SyncTrashResourceListObject(TrashResourceListObject):
-    items: Optional[List[SyncTrashResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[SyncTrashResourceObject]]  # type: ignore[assignment]
 
     def __init__(self,
-                 trash_resource_list: Optional[Dict] = None,
+                 trash_resource_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
 
 class AsyncTrashResourceListObject(TrashResourceListObject):
-    items: Optional[List[AsyncTrashResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[AsyncTrashResourceObject]]  # type: ignore[assignment]
 
     def __init__(self,
-                 trash_resource_list: Optional[Dict] = None,
+                 trash_resource_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None) -> None:
         ...
 
@@ -2580,11 +2577,11 @@ class PublicSettingsObject(YaDiskObject):
     password_verbose: Optional["PasswordVerboseObject"]
     external_organization_id: Optional[str]
     external_organization_id_verbose: Optional["ExternalOrganizationIdVerboseObject"]
-    accesses: Optional[List["PublicAccessObject"]]
+    accesses: Optional[list["PublicAccessObject"]]
 
     def __init__(
         self,
-        public_settings: Optional[Dict] = None,
+        public_settings: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         ...
@@ -2596,7 +2593,7 @@ class AvailableUntilVerboseObject(YaDiskObject):
 
     def __init__(
         self,
-        available_until_verbose: Optional[Dict] = None,
+        available_until_verbose: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         ...
@@ -2608,7 +2605,7 @@ class PasswordVerboseObject(YaDiskObject):
 
     def __init__(
         self,
-        password_verbose: Optional[Dict] = None,
+        password_verbose: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         ...
@@ -2620,18 +2617,18 @@ class ExternalOrganizationIdVerboseObject(YaDiskObject):
 
     def __init__(
         self,
-        external_organization_id_verbose: Optional[Dict] = None,
+        external_organization_id_verbose: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         ...
 
 
 class PublicAccessObject(YaDiskObject):
-    macros: Optional[List[Union[Literal["all", "employees"], str]]]
+    macros: Optional[list[Union[Literal["all", "employees"], str]]]
     type: Optional[Union[Literal["macro", "user", "group", "department"], str]]
     org_id: Optional[int]
     id: Optional[str]
-    rights: Optional[List[
+    rights: Optional[list[
         Union[
             Literal[
                 "read",
@@ -2646,35 +2643,35 @@ class PublicAccessObject(YaDiskObject):
 
     def __init__(
         self,
-        public_access: Optional[Dict] = None,
+        public_access: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         ...
 
 
 class PublicAvailableSettingsObject(YaDiskObject):
-    permissions: Optional[List[str]]
+    permissions: Optional[list[str]]
     address_access_sharing: Optional[Union[Literal["all", "inner"], str]]
     use_sharing: Optional[bool]
     macro_sharing: Optional[Union[Literal["all", "inner"], str]]
-    default: Optional[List["PublicDefaultObject"]]
+    default: Optional[list["PublicDefaultObject"]]
 
     def __init__(
         self,
-        public_available_settings: Optional[Dict] = None,
+        public_available_settings: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         ...
 
 
 class PublicDefaultObject(YaDiskObject):
-    macros: Optional[List[str]]
+    macros: Optional[list[str]]
     org_id: Optional[int]
-    rights: Optional[List[str]]
+    rights: Optional[list[str]]
 
     def __init__(
         self,
-        public_default: Optional[Dict] = None,
+        public_default: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         ...

@@ -17,7 +17,6 @@
 # along with this library; if not, see <http://www.gnu.org/licenses/>.
 
 from typing import Optional, Any
-from .._typing_compat import Dict, Tuple, Type
 
 from ._yadisk_object import YaDiskObject
 from ._link_object import LinkObject
@@ -51,10 +50,10 @@ class SyncOperationLinkObject(OperationLinkObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> OperationStatus: ...
 
@@ -67,10 +66,10 @@ class SyncOperationLinkObject(OperationLinkObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> None:
         ...
@@ -84,9 +83,9 @@ class AsyncOperationLinkObject(OperationLinkObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> OperationStatus: ...
 
@@ -99,9 +98,9 @@ class AsyncOperationLinkObject(OperationLinkObject):
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        aiohttp_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        aiohttp_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> None:
         ...

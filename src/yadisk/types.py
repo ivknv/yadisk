@@ -16,11 +16,11 @@
 # You should have received a copy of the GNU Lesser General Public License
 # along with this library; if not, see <http://www.gnu.org/licenses/>.
 
-from typing import Any, Optional, TypedDict, Union, TYPE_CHECKING, Protocol, BinaryIO, Literal
-from ._typing_compat import (
-    Dict, List, Tuple, Callable, Awaitable,
-    Iterator, AsyncIterator, Mapping, TypeAlias
+from typing import (
+    Any, Optional, TypedDict, Union, TYPE_CHECKING, Protocol, BinaryIO,
+    Literal, TypeAlias
 )
+from collections.abc import Callable, Awaitable, Iterator, AsyncIterator, Mapping
 
 if TYPE_CHECKING:  # pragma: no cover
     from ._session import Session, Response
@@ -61,7 +61,7 @@ __all__ = [
 ]
 
 #: JSON data (parsed)
-JSON: TypeAlias = Union[Dict, List, str, int, float, None]
+JSON: TypeAlias = Union[dict, list, str, int, float, None]
 
 #: Request timeout (in seconds). Can be a single number, None or a tuple.
 #: If the timeout is specified as a tuple, then the first value is the
@@ -73,7 +73,7 @@ JSON: TypeAlias = Union[Dict, List, str, int, float, None]
 TimeoutParameter: TypeAlias = Optional[
     Union[
         float,
-        Tuple[Optional[float], Optional[float]]
+        tuple[Optional[float], Optional[float]]
     ]
 ]
 
@@ -297,7 +297,7 @@ class PublicSettings(TypedDict, total=False):
     password_verbose: "PasswordVerbose"
     external_organization_id: str
     external_organization_id_verbose: "ExternalOrganizationIdVerbose"
-    accesses: List["PublicSettingsAccess"]
+    accesses: list["PublicSettingsAccess"]
 
 
 class AvailableUntilVerbose(TypedDict):
@@ -358,12 +358,12 @@ class PublicSettingsAccess(TypedDict, total=False):
         - `read_with_password_without_download`: read access with password and without download
     """
 
-    macros: List[Union[Literal["employees"], Literal["all"]]]
+    macros: list[Union[Literal["employees"], Literal["all"]]]
     org_id: int
-    user_ids: List[str]
-    group_ids: List[int]
-    department_ids: List[int]
-    rights: List[
+    user_ids: list[str]
+    group_ids: list[int]
+    department_ids: list[int]
+    rights: list[
         Union[
             Literal["write"],
             Literal["read"],
