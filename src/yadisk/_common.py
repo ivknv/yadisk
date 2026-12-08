@@ -20,7 +20,7 @@ import datetime
 import inspect
 
 from typing import Literal, Optional, TypeVar, Any, Union
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from urllib.parse import urlencode
 
 from .types import TimeoutParameter
@@ -180,17 +180,17 @@ def is_default_timeout(timeout: TimeoutParameter) -> bool:
 
 def get_auth_url(
     client_id:             str,
-    type:                  Union[Literal["code"], Literal["token"]],
-    device_id:             Optional[str] = None,
-    device_name:           Optional[str] = None,
-    redirect_uri:          Optional[str] = None,
-    login_hint:            Optional[str] = None,
-    scope:                 Optional[str] = None,
-    optional_scope:        Optional[str] = None,
+    type:                  Literal["code"] | Literal["token"],
+    device_id:             str | None = None,
+    device_name:           str | None = None,
+    redirect_uri:          str | None = None,
+    login_hint:            str | None = None,
+    scope:                 str | Iterable[str] | None = None,
+    optional_scope:        str | Iterable[str] | None = None,
     force_confirm:         bool = True,
-    state:                 Optional[str] = None,
-    code_challenge:        Optional[str] = None,
-    code_challenge_method: Optional[Union[Literal["plain"], Literal["S256"]]] = None,
+    state:                 str | None = None,
+    code_challenge:        str | None = None,
+    code_challenge_method: Literal["plain"] | Literal["S256"] | None = None,
     display:               None = None
 ) -> str:
     if type not in ("code", "token"):
@@ -216,10 +216,16 @@ def get_auth_url(
         params["login_hint"] = login_hint
 
     if scope is not None:
-        params["scope"] = " ".join(scope)
+        if not isinstance(scope, str):
+            scope = " ".join(scope)
+
+        params["scope"] = scope
 
     if optional_scope is not None:
-        params["optional_scope"] = " ".join(optional_scope)
+        if not isinstance(optional_scope, str):
+            optional_scope = " ".join(optional_scope)
+
+        params["optional_scope"] = optional_scope
 
     if state is not None:
         params["state"] = state

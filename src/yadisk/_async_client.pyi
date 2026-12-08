@@ -65,33 +65,33 @@ class AsyncClient:
 
     def get_auth_url(
         self,
-        type:                  Union[Literal["code"], Literal["token"]],
-        device_id:             Optional[str] = None,
-        device_name:           Optional[str] = None,
-        redirect_uri:          Optional[str] = None,
-        login_hint:            Optional[str] = None,
-        scope:                 Optional[str] = None,
-        optional_scope:        Optional[str] = None,
+        type:                  Literal["code"] | Literal["token"],
+        device_id:             str | None = None,
+        device_name:           str | None = None,
+        redirect_uri:          str | None = None,
+        login_hint:            str | None = None,
+        scope:                 str | Iterable[str] | None = None,
+        optional_scope:        str | Iterable[str] | None = None,
         force_confirm:         bool = True,
-        state:                 Optional[str] = None,
-        code_challenge:        Optional[str] = None,
-        code_challenge_method: Optional[Union[Literal["plain"], Literal["S256"]]] = None,
+        state:                 str | None = None,
+        code_challenge:        str | None = None,
+        code_challenge_method: Literal["plain"] | Literal["S256"] | None = None,
         display:               None = None
     ) -> str:
         ...
 
     def get_code_url(
         self,
-        device_id:             Optional[str] = None,
-        device_name:           Optional[str] = None,
-        redirect_uri:          Optional[str] = None,
-        login_hint:            Optional[str] = None,
-        scope:                 Optional[str] = None,
-        optional_scope:        Optional[str] = None,
+        device_id:             str | None = None,
+        device_name:           str | None = None,
+        redirect_uri:          str | None = None,
+        login_hint:            str | None = None,
+        scope:                 str | Iterable[str] | None = None,
+        optional_scope:        str | Iterable[str] | None = None,
         force_confirm:         bool = True,
-        state:                 Optional[str] = None,
-        code_challenge:        Optional[str] = None,
-        code_challenge_method: Optional[Union[Literal["plain"], Literal["S256"]]] = None,
+        state:                 str | None = None,
+        code_challenge:        str | None = None,
+        code_challenge_method: Literal["plain"] | Literal["S256"] | None = None,
         display:               None = None
     ) -> str: ...
 
