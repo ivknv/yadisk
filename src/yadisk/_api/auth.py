@@ -23,6 +23,7 @@ from ..types import JSON
 from .. import settings
 
 from typing import Optional, Union, Literal, TYPE_CHECKING
+from collections.abc import Iterable
 
 from urllib.parse import urlencode
 
@@ -198,8 +199,8 @@ class GetDeviceCodeRequest(APIRequest):
         :param client_id: application ID
         :param device_id: unique device ID (between 6 and 50 characters)
         :param device_name: device name, should not be longer than 100 characters
-        :param scope: `str`, list of permissions for the application
-        :param optional_scope: `str`, list of optional permissions for the application
+        :param scope: `str`, a list of strings or None, list of permissions for the application
+        :param optional_scope: `str`, a list of strings or None, list of optional permissions for the application
     """
 
     method = "POST"
@@ -212,8 +213,8 @@ class GetDeviceCodeRequest(APIRequest):
         client_id:      str,
         device_id:      Optional[str] = None,
         device_name:    Optional[str] = None,
-        scope:          Optional[str] = None,
-        optional_scope: Optional[str] = None,
+        scope:          str | Iterable[str] | None = None,
+        optional_scope: str | Iterable[str] | None = None,
         **kwargs
     ):
         APIRequest.__init__(self, session, **kwargs)
@@ -226,10 +227,16 @@ class GetDeviceCodeRequest(APIRequest):
         if device_name:
             data["device_name"] = device_name
 
-        if scope:
+        if scope is not None:
+            if not isinstance(scope, str):
+                scope = " ".join(scope)
+
             data["scope"] = scope
 
-        if optional_scope:
+        if optional_scope is not None:
+            if not isinstance(optional_scope, str):
+                optional_scope = " ".join(optional_scope)
+
             data["optional_scope"] = optional_scope
 
         self.data = urlencode(data).encode("utf8")

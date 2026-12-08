@@ -479,8 +479,8 @@ class Client:
 
             :param device_id: unique device ID (between 6 and 50 characters)
             :param device_name: device name, should not be longer than 100 characters
-            :param scope: `str`, list of permissions for the application
-            :param optional_scope: `str`, list of optional permissions for the application
+            :param scope: `str`, a list of strings or None, list of permissions for the application
+            :param optional_scope: `str`, a list of strings or None, list of optional permissions for the application
             :param timeout: `float` or `tuple`, request timeout
             :param headers: `dict` or `None`, additional request headers
             :param n_retries: `int`, maximum number of retries
