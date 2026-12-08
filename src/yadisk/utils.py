@@ -19,7 +19,6 @@
 import asyncio
 from collections import defaultdict
 import inspect
-import sys
 import time
 
 from .objects import ErrorObject
@@ -37,14 +36,6 @@ __all__ = ["CaseInsensitiveDict", "async_auto_retry", "auto_retry", "get_excepti
 class _UnexpectedRequestError(YaDiskError):
     # Used for testing (see tests/disk_gateway.py)
     pass
-
-
-if sys.version_info >= (3, 11) and hasattr(Exception, "add_note"):
-    def _add_exception_note(exc: Exception, note: str) -> None:
-        exc.add_note(note)
-else:
-    def _add_exception_note(exc: Exception, note: str) -> None:
-        pass
 
 
 EXCEPTION_MAP: dict[int, dict[str, type[YaDiskError]]] = {
@@ -209,7 +200,7 @@ def auto_retry(
                 )
 
                 if i:
-                    _add_exception_note(e, f"Got the error after {i} retry attempts")
+                    e.add_note(f"Got the error after {i} retry attempts")
 
                 raise
 
@@ -279,7 +270,7 @@ async def async_auto_retry(
                 )
 
                 if i:
-                    _add_exception_note(e, f"Got the error after {i} retry attempts")
+                    e.add_note(f"Got the error after {i} retry attempts")
 
                 raise
 
