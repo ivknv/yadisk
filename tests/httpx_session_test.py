@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from unittest.mock import Mock
+from typing import Any
+from unittest.mock import AsyncMock, Mock
 
 import httpx
 import pytest
@@ -11,6 +12,8 @@ from yadisk.exceptions import (
 from yadisk.sessions._httpx_common import (
     convert_args_for_httpx, convert_httpx_exception, convert_timeout
 )
+from yadisk.sessions.async_httpx_session import AsyncHTTPXResponse, AsyncHTTPXSession
+from yadisk.sessions.httpx_session import HTTPXResponse, HTTPXSession
 from yadisk.types import TimeoutParameter
 
 
@@ -101,3 +104,68 @@ def test_convert_args_for_httpx_overrides() -> None:
         "auth": ("user", "password"),
         "follow_redirects": False,
     }
+
+
+def test_response_json_error() -> None:
+    response = Mock(status_code=200)
+    response.read.side_effect = httpx.ConnectError("test")
+
+    with pytest.raises(YaDiskConnectionError, match="test"):
+        HTTPXResponse(response).json()
+
+
+def test_response_json_stream_consumed() -> None:
+    response = Mock(status_code=200)
+    response.read.side_effect = httpx.StreamConsumed()
+
+    with pytest.raises(ValueError, match="Could not parse JSON"):
+        HTTPXResponse(response).json()
+
+
+def test_response_download_error() -> None:
+    response = Mock(status_code=200)
+    response.iter_bytes.side_effect = httpx.TimeoutException("test")
+
+    with pytest.raises(RequestTimeoutError, match="test"):
+        HTTPXResponse(response).download(lambda chunk: None)
+
+
+def test_send_request_error() -> None:
+    session: Any = object.__new__(HTTPXSession)
+    session._client = Mock(timeout=httpx.Timeout(10))
+    session._client.build_request.side_effect = httpx.ConnectError("test")
+
+    with pytest.raises(YaDiskConnectionError, match="test"):
+        session.send_request("GET", "http://example.com")
+
+
+@pytest.mark.anyio
+async def test_async_response_json_error() -> None:
+    response = Mock(status_code=200)
+    response.aread = AsyncMock(side_effect=httpx.ConnectError("test"))
+
+    with pytest.raises(YaDiskConnectionError, match="test"):
+        await AsyncHTTPXResponse(response).json()
+
+
+@pytest.mark.anyio
+async def test_async_response_download_error() -> None:
+    async def chunks():
+        yield b"chunk"
+        raise httpx.TimeoutException("test")
+
+    response = Mock(status_code=200)
+    response.aiter_bytes.return_value = chunks()
+
+    with pytest.raises(RequestTimeoutError, match="test"):
+        await AsyncHTTPXResponse(response).download(lambda chunk: None)
+
+
+@pytest.mark.anyio
+async def test_async_send_request_error() -> None:
+    session: Any = object.__new__(AsyncHTTPXSession)
+    session._session = Mock(timeout=httpx.Timeout(10))
+    session._session.build_request.side_effect = httpx.ConnectError("test")
+
+    with pytest.raises(YaDiskConnectionError, match="test"):
+        await session.send_request("GET", "http://example.com")
