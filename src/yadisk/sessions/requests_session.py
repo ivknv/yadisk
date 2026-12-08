@@ -120,15 +120,6 @@ class RequestsSession(Session):
 
         return self._local.session
 
-    def _close_local(self) -> None:
-        if not hasattr(self._local, "session"):
-            return
-
-        session = self._local.session
-
-        session.close()
-        self._sessions.remove(session)
-
     def send_request(
         self,
         method: HTTPMethod,
