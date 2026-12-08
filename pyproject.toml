@@ -54,6 +54,7 @@ requests       = ["requests"]
 
 [tool.mypy]
 packages = ["yadisk", "tests"]
+python_version = "3.11"
 
 [tool.pyright]
 reportInvalidTypeForm = "none"
@@ -61,7 +62,7 @@ reportInvalidTypeForm = "none"
 [tool.ruff]
 line-length = 120
 indent-width = 4
-target-version = "py38"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W", "B", "PIE", "RUF"]

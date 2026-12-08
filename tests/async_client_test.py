@@ -707,7 +707,7 @@ class TestAsyncClient:
 
         last_uploaded = await async_client.get_last_uploaded(limit=3)
 
-        for uploaded_file, (filename, content) in zip(last_uploaded, files_to_upload[::-1]):
+        for uploaded_file, (filename, content) in zip(last_uploaded, files_to_upload[::-1], strict=True):
             assert uploaded_file.path == "disk:" + posixpath.join(disk_root, filename)
 
             output = BytesIO()
@@ -742,7 +742,7 @@ class TestAsyncClient:
 
         public_files = [i async for i in public_directory.public_listdir(sort="modified")]
 
-        for file, (filename, content) in zip(public_files, files_to_upload):
+        for file, (filename, content) in zip(public_files, files_to_upload, strict=True):
             assert file.name == filename
             assert await async_client.is_public_file(public_directory.public_key, path=file.path)
 

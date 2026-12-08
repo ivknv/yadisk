@@ -642,7 +642,8 @@ class TestClient:
         for filename, content in files_to_upload:
             client.upload(BytesIO(content), posixpath.join(disk_root, filename))
 
-        for uploaded_file, (filename, content) in zip(client.get_last_uploaded(limit=3), files_to_upload[::-1]):
+        last_uploaded = client.get_last_uploaded(limit=3)
+        for uploaded_file, (filename, content) in zip(last_uploaded, files_to_upload[::-1], strict=True):
             assert uploaded_file.path == "disk:" + posixpath.join(disk_root, filename)
 
             output = BytesIO()
@@ -673,7 +674,7 @@ class TestClient:
 
         public_files = list(public_directory.public_listdir(sort="modified"))
 
-        for file, (filename, content) in zip(public_files, files_to_upload):
+        for file, (filename, content) in zip(public_files, files_to_upload, strict=True):
             assert file.name == filename
             assert client.is_public_file(public_directory.public_key, path=file.path)
 
