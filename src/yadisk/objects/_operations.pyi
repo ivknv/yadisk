@@ -53,6 +53,7 @@ class SyncOperationLinkObject(OperationLinkObject):
         retry_on: tuple[type[Exception], ...] = tuple(),
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> OperationStatus: ...
@@ -69,6 +70,7 @@ class SyncOperationLinkObject(OperationLinkObject):
         retry_on: tuple[type[Exception], ...] = tuple(),
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> None:
@@ -86,6 +88,7 @@ class AsyncOperationLinkObject(OperationLinkObject):
         retry_on: tuple[type[Exception], ...] = tuple(),
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> OperationStatus: ...
 
@@ -101,6 +104,7 @@ class AsyncOperationLinkObject(OperationLinkObject):
         retry_on: tuple[type[Exception], ...] = tuple(),
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> None:
         ...

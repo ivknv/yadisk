@@ -17,6 +17,9 @@ Synchronous Implementations
 .. autoclass:: yadisk.sessions.httpx_session.HTTPXSession
    :show-inheritance:
 
+.. autoclass:: yadisk.sessions.httpx2_session.HTTPX2Session
+   :show-inheritance:
+
 .. autoclass:: yadisk.sessions.pycurl_session.PycURLSession
    :show-inheritance:
 
@@ -27,6 +30,9 @@ Asynchronous Implementations
    :show-inheritance:
 
 .. autoclass:: yadisk.sessions.async_httpx_session.AsyncHTTPXSession
+   :show-inheritance:
+
+.. autoclass:: yadisk.sessions.async_httpx2_session.AsyncHTTPX2Session
    :show-inheritance:
 
 Importing Session Classes

@@ -27,13 +27,15 @@ __all__ = ["import_async_session", "import_session"]
 
 sessions = {
     "httpx":    ("sessions.httpx_session",    "HTTPXSession"),
+    "httpx2":   ("sessions.httpx2_session",   "HTTPX2Session"),
     "pycurl":   ("sessions.pycurl_session",   "PycURLSession"),
     "requests": ("sessions.requests_session", "RequestsSession")
 }
 
 async_sessions = {
-    "aiohttp": ("sessions.aiohttp_session",     "AIOHTTPSession"),
-    "httpx":   ("sessions.async_httpx_session", "AsyncHTTPXSession")
+    "aiohttp": ("sessions.aiohttp_session",      "AIOHTTPSession"),
+    "httpx":   ("sessions.async_httpx_session",  "AsyncHTTPXSession"),
+    "httpx2":  ("sessions.async_httpx2_session", "AsyncHTTPX2Session"),
 }
 
 
@@ -44,6 +46,7 @@ def import_session(name: "SessionName") -> type["Session"]:
         The following sessions are available:
 
           * :code:`"httpx"` - :any:`HTTPXSession`
+          * :code:`"httpx2"` - :any:`HTTPX2Session`
           * :code:`"pycurl"` - :any:`PycURLSession`
           * :code:`"requests"` - :any:`RequestsSession`
 
@@ -76,6 +79,7 @@ def import_async_session(name: "AsyncSessionName") -> type["AsyncSession"]:
 
           * :code:`"aiohttp"` - :any:`AIOHTTPSession`
           * :code:`"httpx"` - :any:`AsyncHTTPXSession`
+          * :code:`"httpx2"` - :any:`AsyncHTTPX2Session`
 
         :raises ImportError: could not import module
         :raises ValueError: unknown name

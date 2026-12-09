@@ -420,6 +420,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -457,6 +458,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -489,6 +491,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -520,6 +523,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -552,6 +556,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -583,6 +588,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -624,6 +630,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -665,6 +672,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -702,6 +710,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -750,6 +759,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -793,6 +803,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -837,6 +848,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -878,6 +890,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -928,6 +941,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -988,6 +1002,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1036,6 +1051,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1070,6 +1086,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1109,6 +1126,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1146,6 +1164,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1186,6 +1205,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1227,6 +1247,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1268,6 +1289,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1311,6 +1333,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1372,6 +1395,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1442,6 +1466,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1515,6 +1540,7 @@ class ResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1573,6 +1599,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1609,6 +1636,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1640,6 +1668,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -1670,6 +1699,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1701,6 +1731,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -1731,6 +1762,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -1771,6 +1803,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1812,6 +1845,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1846,6 +1880,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -1893,6 +1928,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -1939,6 +1975,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -1982,6 +2019,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -2022,6 +2060,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2079,6 +2118,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2140,6 +2180,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2183,6 +2224,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2216,6 +2258,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2254,6 +2297,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2290,6 +2334,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2329,6 +2374,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2369,6 +2415,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -2409,6 +2456,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises DirectoryExistsError: destination path already exists
@@ -2451,6 +2499,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2516,6 +2565,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2585,6 +2635,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2662,6 +2713,7 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -3549,6 +3601,7 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3581,6 +3634,7 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3612,6 +3666,7 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3644,6 +3699,7 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3675,6 +3731,7 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3716,6 +3773,7 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3755,6 +3813,7 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3817,6 +3876,7 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3918,6 +3978,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -3949,6 +4010,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -3979,6 +4041,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -4010,6 +4073,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -4040,6 +4104,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -4080,6 +4145,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -4119,6 +4185,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -4185,6 +4252,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk

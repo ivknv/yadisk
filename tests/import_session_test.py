@@ -18,7 +18,11 @@ def available_async_session_names() -> list[str]:
 
 @pytest.mark.parametrize(
     "name, expected_class_name",
-    [("requests", "RequestsSession"), ("httpx", "HTTPXSession"), ("pycurl", ("PycURLSession"))]
+    [
+        ("requests", "RequestsSession"),
+        ("httpx", "HTTPXSession"),
+        ("httpx2", "HTTPX2Session"),
+        ("pycurl", ("PycURLSession"))]
 )
 def test_import_session(
     name: yadisk.types.SessionName,
@@ -31,7 +35,11 @@ def test_import_session(
 
 @pytest.mark.parametrize(
     "name, expected_class_name",
-    [("aiohttp", "AIOHTTPSession"), ("httpx", "AsyncHTTPXSession")]
+    [
+        ("aiohttp", "AIOHTTPSession"),
+        ("httpx", "AsyncHTTPXSession"),
+        ("httpx2", "AsyncHTTPX2Session")
+    ]
 )
 def test_import_async_session(
     name: yadisk.types.AsyncSessionName,

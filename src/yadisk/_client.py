@@ -488,6 +488,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -517,6 +518,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -554,6 +556,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -590,6 +593,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -629,6 +633,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -663,6 +668,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -702,6 +708,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -738,6 +745,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -772,6 +780,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -794,6 +803,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -817,6 +827,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -842,6 +853,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -873,6 +885,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -907,6 +920,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -962,6 +976,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1106,6 +1121,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1143,6 +1159,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1165,6 +1182,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1296,6 +1314,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1332,6 +1351,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
         """
@@ -1361,6 +1381,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1400,6 +1421,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1436,6 +1458,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1487,6 +1510,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1521,6 +1545,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1560,6 +1585,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1615,6 +1641,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1667,6 +1694,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1720,6 +1748,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1780,6 +1809,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1821,6 +1851,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1854,6 +1885,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1888,6 +1920,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1919,6 +1952,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1951,6 +1985,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1999,6 +2034,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2052,6 +2088,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2087,6 +2124,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2123,6 +2161,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2148,6 +2187,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2172,6 +2212,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2198,6 +2239,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2234,6 +2276,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2258,6 +2301,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2281,6 +2325,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2306,6 +2351,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2336,6 +2382,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2377,6 +2424,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2433,6 +2481,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2486,6 +2535,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2547,6 +2597,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2597,6 +2648,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2638,6 +2690,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2680,6 +2733,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2710,6 +2764,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2757,6 +2812,7 @@ class Client:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 

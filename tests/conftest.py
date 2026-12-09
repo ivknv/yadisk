@@ -146,7 +146,7 @@ def record_or_replay(
         yield
 
 
-@pytest.fixture(scope="class", params=["requests", "httpx", "pycurl"])
+@pytest.fixture(scope="class", params=["requests", "httpx", "httpx2", "pycurl"])
 def client(
     request: pytest.FixtureRequest,
     gateway_host: str,
@@ -192,7 +192,7 @@ def client(
         yield client
 
 
-@pytest.fixture(scope="class", params=["aiohttp", "httpx"])
+@pytest.fixture(scope="class", params=["aiohttp", "httpx", "httpx2"])
 async def async_client(
     request: pytest.FixtureRequest,
     gateway_host: str,

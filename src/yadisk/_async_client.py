@@ -552,6 +552,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises InvalidClientError: invalid client ID or client secret
@@ -579,6 +580,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises BadVerificationCodeError: confirmation code has invalid format
@@ -616,6 +618,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises AuthorizationPendingError: user has not authorized the application yet
@@ -651,6 +654,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises InvalidGrantError: invalid or expired refresh token or it
@@ -689,6 +693,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises InvalidGrantError: specified token doesn't belong to this application
@@ -727,6 +732,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -762,6 +768,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -793,6 +800,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -814,6 +822,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -836,6 +845,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -860,6 +870,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -895,6 +906,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -929,6 +941,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -985,6 +998,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -1130,6 +1144,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -1164,6 +1179,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises InsufficientStorageError: cannot upload file due to lack of storage space
@@ -1188,6 +1204,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1309,6 +1326,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1342,6 +1360,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
         """
 
@@ -1378,6 +1397,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1416,6 +1436,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -1451,6 +1472,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises DirectoryExistsError: destination path already exists
@@ -1495,6 +1517,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :returns: `bool`
@@ -1538,6 +1561,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1573,6 +1597,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -1611,6 +1636,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1664,6 +1690,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1717,6 +1744,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1769,6 +1797,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1828,6 +1857,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1868,6 +1898,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1902,6 +1933,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1935,6 +1967,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1965,6 +1998,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1996,6 +2030,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2043,6 +2078,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2090,6 +2126,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2126,6 +2163,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2161,6 +2199,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2186,6 +2225,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2209,6 +2249,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2234,6 +2275,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2269,6 +2311,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2293,6 +2336,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2315,6 +2359,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2339,6 +2384,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2368,6 +2414,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2406,9 +2453,9 @@ class AsyncClient:
             :param n_retries: `int`, maximum number of retries
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
-            :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
-            :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
-            :param curl_options: `dict`, additional options for :any:`PycURLSession`
+            :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
+            :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2465,6 +2512,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2523,6 +2571,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2584,6 +2633,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2640,6 +2690,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -2680,6 +2731,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2723,6 +2775,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2751,6 +2804,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises OperationNotFoundError: requested operation was not found
@@ -2799,6 +2853,7 @@ class AsyncClient:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises OperationNotFoundError: requested operation was not found

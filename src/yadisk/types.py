@@ -257,10 +257,15 @@ HTTPMethod: TypeAlias = Union[
 ]
 
 #: Valid session name (see :doc:`/api_reference/sessions`)
-SessionName: TypeAlias = Union[Literal["httpx"], Literal["pycurl"], Literal["requests"]]
+SessionName: TypeAlias = (
+    Literal["httpx"] |
+    Literal["httpx2"] |
+    Literal["pycurl"] |
+    Literal["requests"]
+)
 
 #: Valid asynchronous session name (see :doc:`/api_reference/sessions`)
-AsyncSessionName: TypeAlias = Union[Literal["aiohttp"], Literal["httpx"]]
+AsyncSessionName: TypeAlias = Literal["aiohttp"] | Literal["httpx"] | Literal["httpx2"]
 
 #: Yandex.Disk's asynchronous operation status
 OperationStatus: TypeAlias = Union[Literal["in-progress"], Literal["success"], Literal["failed"]]
