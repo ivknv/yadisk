@@ -1,7 +1,5 @@
 -e .[async-files,aiohttp,httpx,pycurl,requests]
 
-httpx==0.29.0
-
 # Stub packages
 types-aiofiles
 types-requests

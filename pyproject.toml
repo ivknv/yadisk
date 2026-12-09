@@ -52,6 +52,34 @@ requests       = ["requests"]
 "Documentation (RU)" = "https://yadisk.readthedocs.io/ru/latest"
 "Bug tracker" = "https://github.com/ivknv/yadisk/issues"
 
+[dependency-groups]
+dev = [
+    # Stub packages
+    "types-aiofiles",
+    "types-requests",
+    "types-pycurl",
+
+    # Tests
+    "pytest>=9.2.0",
+    "pytest-mock>=3.17.0",
+    "pytest-cov>=7.1.0",
+    "anyio>=4.16.0",
+    "starlette>=1.10.0",
+    "uvicorn>=0.56.0",
+
+    # Linting
+    "mypy>=2.4.1",
+    "ruff>=0.17.6"
+]
+docs = [
+    "sphinx>=9.0.4",
+    "sphinx-intl>=2.4.0",
+    "sphinx_rtd_theme>=3.1.0"
+]
+
+[tool.uv]
+package = true
+
 [tool.mypy]
 packages = ["yadisk", "tests"]
 python_version = "3.11"
