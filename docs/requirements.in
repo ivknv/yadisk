@@ -1,6 +1,0 @@
-# It is expected that the install command is running from the parent directory
--e .[async_files,aiohttp,httpx,pycurl,requests]
-
-sphinx==9.0.4
-sphinx-intl==2.4.0
-sphinx_rtd_theme==3.1.0

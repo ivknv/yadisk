@@ -1,17 +1,15 @@
 [build-system]
-requires = ["setuptools"]
-build-backend = "setuptools.build_meta"
-
-[tool.setuptools]
-package-dir = {"" = "src"}
+requires = ["uv_build>=0.13.13,<0.14"]
+build-backend = "uv_build"
 
 [project]
 name = "yadisk"
-dynamic = ["version"]
+version = "3.4.1"
 description = "Библиотека-клиент REST API Яндекс.Диска / Yandex.Disk REST API client library"
 readme = "README.rst"
 requires-python = ">=3.11"
 license = "LGPL-3.0-or-later"
+license-files = ["COPYING", "COPYING.lesser"]
 keywords = ["yandex.disk", "yandex", "rest"]
 authors = [
     {name = "Ivan Konovalov", email = "ivknv0@gmail.com"}
@@ -34,9 +32,6 @@ classifiers = [
 ]
 dependencies = []
 
-[tool.setuptools.dynamic]
-version = {attr = "yadisk.__version__"}
-
 [project.optional-dependencies]
 sync_defaults  = ["requests"]
 async_defaults = ["aiofiles", "httpx"]
@@ -51,6 +46,51 @@ requests       = ["requests"]
 "Documentation (EN)" = "https://yadisk.readthedocs.io/en/latest"
 "Documentation (RU)" = "https://yadisk.readthedocs.io/ru/latest"
 "Bug tracker" = "https://github.com/ivknv/yadisk/issues"
+
+[dependency-groups]
+test = [
+    "pytest>=9.2.0",
+    "pytest-mock>=3.17.0",
+    "pytest-cov>=7.1.0",
+    "anyio>=4.16.0",
+    "starlette>=1.10.0",
+    "uvicorn>=0.56.0"
+]
+docs = [
+    "yadisk[async_files,aiohttp,httpx,pycurl,requests]",
+    "sphinx>=9.0.4",
+    "sphinx-intl>=2.4.0",
+    "sphinx_rtd_theme>=3.1.0"
+]
+lint = [
+    # Stub packages
+    "types-aiofiles",
+    "types-requests",
+    "types-pycurl",
+
+    # Linting and type checking
+    "mypy>=2.4.1",
+    "ruff>=0.17.6"
+]
+dev = [
+    "yadisk[async_files,aiohttp,httpx,pycurl,requests]",
+    { include-group = "test" },
+    { include-group = "lint" },
+    { include-group = "docs" }
+]
+
+[tool.uv]
+package = true
+
+[tool.uv.build-backend]
+module-root = "src"
+source-include = [
+    "tests/**",
+    "CONTRIBUTING.rst",
+    "CONTRIBUTORS.rst",
+    "README.en.rst",
+    "README.ru.rst",
+]
 
 [tool.mypy]
 packages = ["yadisk", "tests"]

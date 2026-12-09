@@ -4,9 +4,11 @@ dist/
 build/
 yadisk.egg-info/
 docs/_build
-.venv/
+.venv
+.venv-*
 pyrightconfig.json
 .vim/
 .coverage
 .tool-versions
+.python-version
 *.mo
