@@ -27,29 +27,35 @@ jobs:
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
     runs-on: ${{ matrix.os }}
+
+    env:
+      UV_LOCKED: "1"
+      UV_NO_SYNC: "1"
+
     steps:
     - uses: actions/checkout@v7
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v7
+    - uses: astral-sh/setup-uv@v10.4.2
+      name: Set up Python ${{ matrix.python-version }} and uv
       with:
+        version: "0.13.13"
         python-version: ${{ matrix.python-version }}
+        enable-cache: true
+
     - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements-dev.txt
+      run: uv sync
     - name: Lint with ruff
-      run: ruff check
+      run: uv run ruff check
     - name: Lint with mypy
-      run: mypy
+      run: uv run mypy
     - name: Build the package
-      run: python -m build
+      run: uv build
     - name: Install the built wheel
       shell: bash
       run: |
         # Use the wheel to prevent broken releases, instead of the editable install
-        pip uninstall -y yadisk
-        pip install dist/yadisk-*.whl
-    - name: Run pre-recored tests
+        uv pip uninstall yadisk
+        uv pip install --no-deps dist/yadisk-*.whl
+    - name: Run pre-recorded tests
       shell: bash
       env:
         PYTHON_YADISK_APP_ID: ${{ vars.PYTHON_YADISK_APP_ID }}
@@ -62,10 +68,10 @@ jobs:
       run: |
         if [[ "${{ matrix.os }}" == "windows-latest" ]]; then
           # running with --cov fails on Windows in CI
-          pytest -v --log-cli-level=WARNING tests
+          uv run pytest -v --log-cli-level=WARNING tests
         else
-          source_path=$(python -c 'import importlib.util, os; print(os.path.dirname(importlib.util.find_spec("yadisk").origin))')
-          pytest --cov="$source_path" -v --log-cli-level=WARNING tests
+          source_path=$(uv run python -c 'import importlib.util, os; print(os.path.dirname(importlib.util.find_spec("yadisk").origin))')
+          uv run pytest --cov="$source_path" -v --log-cli-level=WARNING tests
         fi
     - name: Upload coverage
       if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.15'
