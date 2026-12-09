@@ -96,21 +96,21 @@ class AsyncHTTPX2Session(AsyncSession):
     """
 
     def __init__(self, *args, **kwargs):
-        self._session = httpx2.AsyncClient(*args, **kwargs)
-        self._session.follow_redirects = True
+        self._client = httpx2.AsyncClient(*args, **kwargs)
+        self._client.follow_redirects = True
 
     @property
-    def httpx2_session(self) -> httpx2.AsyncClient:
-        return self._session
+    def httpx2_client(self) -> httpx2.AsyncClient:
+        return self._client
 
     async def send_request(self, method: HTTPMethod, url: str, **kwargs) -> AsyncResponse:
-        request_kwargs, send_kwargs = convert_args_for_httpx2(self._session, kwargs)
+        request_kwargs, send_kwargs = convert_args_for_httpx2(self._client, kwargs)
 
         try:
-            request = self._session.build_request(method, url, **request_kwargs)
-            return AsyncHTTPX2Response(await self._session.send(request, **send_kwargs))
+            request = self._client.build_request(method, url, **request_kwargs)
+            return AsyncHTTPX2Response(await self._client.send(request, **send_kwargs))
         except httpx2.HTTPError as e:
             raise convert_httpx2_exception(e) from e
 
     async def close(self) -> None:
-        await self._session.aclose()
+        await self._client.aclose()
