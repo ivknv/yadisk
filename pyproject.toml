@@ -48,7 +48,9 @@ requests       = ["requests"]
 "Bug tracker" = "https://github.com/ivknv/yadisk/issues"
 
 [dependency-groups]
+all-extras = ["yadisk[async_files,aiohttp,httpx,pycurl,requests]"]
 test = [
+    { include-group = "all-extras" },
     "pytest>=9.2.0",
     "pytest-mock>=3.17.0",
     "pytest-cov>=7.1.0",
@@ -57,7 +59,7 @@ test = [
     "uvicorn>=0.56.0"
 ]
 docs = [
-    "yadisk[async_files,aiohttp,httpx,pycurl,requests]",
+    { include-group = "all-extras" },
     "sphinx>=9.0.4",
     "sphinx-intl>=2.4.0",
     "sphinx_rtd_theme>=3.1.0"
@@ -73,7 +75,7 @@ lint = [
     "ruff>=0.17.6"
 ]
 dev = [
-    "yadisk[async_files,aiohttp,httpx,pycurl,requests]",
+    { include-group = "all-extras" },
     { include-group = "test" },
     { include-group = "lint" },
     { include-group = "docs" }
