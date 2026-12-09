@@ -72,10 +72,14 @@ jobs:
           source_path=$(uv run python -c 'import importlib.util, os; print(os.path.dirname(importlib.util.find_spec("yadisk").origin))')
           uv run pytest --cov="$source_path" -v --log-cli-level=WARNING tests
         fi
+    - name: Convert .coverage to xml
+      if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.15'
+      run: uvx coverage xml
+
     - name: Upload coverage
       if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.15'
       uses: coverallsapp/github-action@v2
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
-        file: .coverage
-        format: python
+        file: coverage.xml
+        format: cobertura
