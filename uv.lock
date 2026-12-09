@@ -1886,11 +1886,17 @@ dev = [
     { name = "pytest-cov" },
     { name = "pytest-mock" },
     { name = "ruff" },
+    { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
+    { name = "sphinx-intl" },
+    { name = "sphinx-rtd-theme" },
     { name = "starlette" },
     { name = "types-aiofiles" },
     { name = "types-pycurl" },
     { name = "types-requests" },
     { name = "uvicorn" },
+    { name = "yadisk", extra = ["aiohttp", "async-files", "httpx", "pycurl", "requests"] },
 ]
 docs = [
     { name = "sphinx", version = "9.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -1898,6 +1904,21 @@ docs = [
     { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
     { name = "sphinx-intl" },
     { name = "sphinx-rtd-theme" },
+]
+lint = [
+    { name = "mypy" },
+    { name = "ruff" },
+    { name = "types-aiofiles" },
+    { name = "types-pycurl" },
+    { name = "types-requests" },
+]
+test = [
+    { name = "anyio" },
+    { name = "pytest" },
+    { name = "pytest-cov" },
+    { name = "pytest-mock" },
+    { name = "starlette" },
+    { name = "uvicorn" },
 ]
 
 [package.metadata]
@@ -1921,16 +1942,35 @@ dev = [
     { name = "pytest-cov", specifier = ">=7.1.0" },
     { name = "pytest-mock", specifier = ">=3.17.0" },
     { name = "ruff", specifier = ">=0.17.6" },
+    { name = "sphinx", specifier = ">=9.0.4" },
+    { name = "sphinx-intl", specifier = ">=2.4.0" },
+    { name = "sphinx-rtd-theme", specifier = ">=3.1.0" },
     { name = "starlette", specifier = ">=1.10.0" },
     { name = "types-aiofiles" },
     { name = "types-pycurl" },
     { name = "types-requests" },
     { name = "uvicorn", specifier = ">=0.56.0" },
+    { name = "yadisk", extras = ["async-files", "aiohttp", "httpx", "pycurl", "requests"] },
 ]
 docs = [
     { name = "sphinx", specifier = ">=9.0.4" },
     { name = "sphinx-intl", specifier = ">=2.4.0" },
     { name = "sphinx-rtd-theme", specifier = ">=3.1.0" },
+]
+lint = [
+    { name = "mypy", specifier = ">=2.4.1" },
+    { name = "ruff", specifier = ">=0.17.6" },
+    { name = "types-aiofiles" },
+    { name = "types-pycurl" },
+    { name = "types-requests" },
+]
+test = [
+    { name = "anyio", specifier = ">=4.16.0" },
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "pytest-cov", specifier = ">=7.1.0" },
+    { name = "pytest-mock", specifier = ">=3.17.0" },
+    { name = "starlette", specifier = ">=1.10.0" },
+    { name = "uvicorn", specifier = ">=0.56.0" },
 ]
 
 [[package]]
