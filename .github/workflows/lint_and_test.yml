@@ -29,7 +29,6 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     env:
-      UV_LOCKED: "1"
       UV_NO_SYNC: "1"
 
     steps:
@@ -42,7 +41,7 @@ jobs:
         enable-cache: true
 
     - name: Install dependencies
-      run: uv sync
+      run: uv sync --locked
     - name: Lint with ruff
       run: uv run ruff check
     - name: Lint with mypy
