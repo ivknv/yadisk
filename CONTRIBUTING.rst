@@ -68,25 +68,20 @@ branch is used for work in progress. All changes have to go through the
 Setting up the development environment
 **************************************
 
-Assuming you already have the appropriate Python version installed, first,
-setup the virtualenv:
+This project uses `uv <https://docs.astral.sh/uv/>`_ to manage the development
+environment and dependencies. After installing uv, you can run the commands
+below with :code:`uv run`; uv will create the environment and install the
+required dependencies automatically.
+
+To install all the development dependencies, run:
 
 .. code:: bash
 
-   # Optional: use .venv/$PYTHON_VERSION to manage venvs for multiple Python versions
-   python3 -m venv .venv
+   uv sync
 
-After setting up the virtualenv you can activate it and install all the
-development dependencies and tools:
-
-.. code:: bash
-
-   # Enter the created virtual environment
-   source .venv/bin/activate
-
-   # Now install development dependencies and tools, including the tools needed
-   # to build the documentation
-   pip install -r requirements-dev.txt
+This installs the :code:`dev` dependency group from :code:`pyproject.toml`,
+which includes all the dependencies need for running tests, linting and
+building documentation.
 
 Linting
 *******
@@ -95,8 +90,8 @@ Before committing changes run linting tools and fix reported errors:
 
 .. code:: bash
 
-   ruff check
-   mypy
+   uv run ruff check
+   uv run mypy
 
 Both :code:`ruff` and :code:`mypy` are configured in :code:`pyproject.toml`.
 
@@ -166,9 +161,9 @@ To only **replay**, set :code:`PYTHON_YADISK_RECORDING_ENABLED=0` and
 
 .. code:: bash
 
-   pytest -vx tests
+   uv run pytest -vx tests
    # or the same thing more explicitly
-   PYTHON_YADISK_RECORDING_ENABLED=0 PYTHON_YADISK_REPLAY_ENABLED=1 pytest -vx tests
+   PYTHON_YADISK_RECORDING_ENABLED=0 PYTHON_YADISK_REPLAY_ENABLED=1 uv run pytest -vx tests
 
 .. note::
 
@@ -190,7 +185,7 @@ To **record** tests, set :code:`PYTHON_YADISK_RECORDING_ENABLED=1` and
 
 .. code:: bash
 
-   PYTHON_YADISK_RECORDING_ENABLED=1 PYTHON_YADISK_REPLAY_ENABLED=0 pytest -vx tests
+   PYTHON_YADISK_RECORDING_ENABLED=1 PYTHON_YADISK_REPLAY_ENABLED=0 uv run pytest -vx tests
 
 The recorded JSON files are stored in :code:`tests/recorded/{sync,async}`.
 
@@ -210,7 +205,7 @@ It is also possible to run tests without recording or replay:
 
 .. code:: bash
 
-   PYTHON_YADISK_RECORDING_ENABLED=0 PYTHON_YADISK_REPLAY_ENABLED=0 pytest -vx tests
+   PYTHON_YADISK_RECORDING_ENABLED=0 PYTHON_YADISK_REPLAY_ENABLED=0 uv run pytest -vx tests
 
 Documentation
 *************
@@ -225,12 +220,12 @@ It is published at `Read the Docs (en)`_ and `Read the Docs (ru)`_
 Building documentation
 ----------------------
 
-To build the documentation in HTML
-format, go the :code:`docs/` directory and run the following command:
+To build the documentation in HTML format, go to the :code:`docs/` directory
+and run the following command:
 
 .. code:: bash
 
-   make html
+   uv run make html
 
 This will build the documentation in English. The resulting files can be found
 in the :code:`docs/_build/html` directory.
@@ -239,7 +234,7 @@ To build documentation in Russian, run the following command:
 
 .. code:: bash
 
-   make -e SPHINXOPTS='-D language=ru' html
+   uv run make -e SPHINXOPTS='-D language=ru' html
 
 Translation
 -----------
@@ -249,11 +244,11 @@ Translation
 The translation workflow looks something like this:
 
 #. Extract translatable messages with
-   :code:`make gettext`
-#. Generate :code:`.po` files with :code:`sphinx-intl update -p _build/gettext -l ru`
+   :code:`uv run make gettext`
+#. Generate :code:`.po` files with :code:`uv run sphinx-intl update -p _build/gettext -l ru`
    (can be found in :code:`locales/ru/LC_MESSAGES`)
 #. Translate :code:`.po` files
-#. Build translated documentation with :code:`make -e SPHINXOPTS='-D language=ru' html`
+#. Build translated documentation with :code:`uv run make -e SPHINXOPTS='-D language=ru' html`
 
 See `Sphinx/Internationalization`_ for more instructions.
 
@@ -265,7 +260,7 @@ command:
 
 .. code:: bash
 
-   python -m build
+   uv build
 
 Afterwards you should have the built wheel and source archive in the :code:`dist/`
 directory.
@@ -301,6 +296,6 @@ This is the general workflow for publishing a new release:
 #. Run tests and linting with Github Actions, ensure there are no errors
 #. Check that the documentation is not broken at `Read the Docs (dev, en)`_ and `Read the Docs (dev, ru)`_
 #. Create a PR and merge changes to :code:`master`
-#. Build the package (wheel and source archive)
-#. Upload the built package to PyPI
+#. Build the package with :code:`uv build` (wheel and source archive)
+#. Upload the built package to PyPI with :code:`uv publish`
 #. Add a new release on Github
