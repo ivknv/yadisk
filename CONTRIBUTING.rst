@@ -283,6 +283,7 @@ This is the general workflow for publishing a new release:
 #. Bump version number in several files (follow semantic versioning):
 
    #. :code:`__version__` in :code:`src/yadisk/__init__.py`
+   #. :code:`version` in :code:`pyproject.toml`
    #. :code:`version` in :code:`docs/conf.py`
 
 #. Write the release notes and translate them, put them in the following files:
