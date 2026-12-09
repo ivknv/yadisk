@@ -1,17 +1,15 @@
 [build-system]
-requires = ["setuptools"]
-build-backend = "setuptools.build_meta"
-
-[tool.setuptools]
-package-dir = {"" = "src"}
+requires = ["uv_build>=0.13.13,<0.14"]
+build-backend = "uv_build"
 
 [project]
 name = "yadisk"
-dynamic = ["version"]
+version = "3.4.1"
 description = "Библиотека-клиент REST API Яндекс.Диска / Yandex.Disk REST API client library"
 readme = "README.rst"
 requires-python = ">=3.11"
 license = "LGPL-3.0-or-later"
+license-files = ["COPYING", "COPYING.lesser"]
 keywords = ["yandex.disk", "yandex", "rest"]
 authors = [
     {name = "Ivan Konovalov", email = "ivknv0@gmail.com"}
@@ -33,9 +31,6 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules"
 ]
 dependencies = []
-
-[tool.setuptools.dynamic]
-version = {attr = "yadisk.__version__"}
 
 [project.optional-dependencies]
 sync_defaults  = ["requests"]
@@ -79,6 +74,16 @@ docs = [
 
 [tool.uv]
 package = true
+
+[tool.uv.build-backend]
+module-root = "src"
+source-include = [
+    "tests/**",
+    "CONTRIBUTING.rst",
+    "CONTRIBUTORS.rst",
+    "README.en.rst",
+    "README.ru.rst",
+]
 
 [tool.mypy]
 packages = ["yadisk", "tests"]
