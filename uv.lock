@@ -1904,6 +1904,7 @@ docs = [
     { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
     { name = "sphinx-intl" },
     { name = "sphinx-rtd-theme" },
+    { name = "yadisk", extra = ["aiohttp", "async-files", "httpx", "pycurl", "requests"] },
 ]
 lint = [
     { name = "mypy" },
@@ -1956,6 +1957,7 @@ docs = [
     { name = "sphinx", specifier = ">=9.0.4" },
     { name = "sphinx-intl", specifier = ">=2.4.0" },
     { name = "sphinx-rtd-theme", specifier = ">=3.1.0" },
+    { name = "yadisk", extras = ["async-files", "aiohttp", "httpx", "pycurl", "requests"] },
 ]
 lint = [
     { name = "mypy", specifier = ">=2.4.1" },
