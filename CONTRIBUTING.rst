@@ -280,7 +280,7 @@ This is the general workflow for publishing a new release:
 #. Push changes
 #. Run tests and linting with Github Actions, ensure there are no errors
 #. Check that the documentation is not broken at `Read the Docs (dev, en)`_ and `Read the Docs (dev, ru)`_
-#. Bump version number in several files (follow semantic versioning):
+#. Bump version number in several files (follow semantic versioning) by running :code:`python3 scripts/update_version.py "<new-version>"`:
 
    #. :code:`__version__` in :code:`src/yadisk/__init__.py`
    #. :code:`version` in :code:`pyproject.toml`
