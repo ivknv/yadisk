@@ -89,9 +89,8 @@ class AsyncHTTPX2Session(AsyncSession):
                        "/my_file.txt",
                        n_retries=5,
                        httpx2_args={
-                           "proxy": "http://localhost:11234",
-                           "verify": False,
-                           "max_redirects": 10
+                           "extensions": {},
+                           "follow_redirects": False,
                        }
                     )
     """
