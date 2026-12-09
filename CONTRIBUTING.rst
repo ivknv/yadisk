@@ -139,7 +139,7 @@ In order to run most tests you need to configure a set of environment variables:
 .. note::
 
    Be very careful with the location of :code:`PYTHON_YADISK_TEST_ROOT`.
-   Specifing the wrong directory may lead to **permanent loss of data in
+   Specifying the wrong directory may lead to **permanent loss of data in
    that folder**.
 
 .. note::
