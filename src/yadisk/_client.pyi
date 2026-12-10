@@ -17,7 +17,7 @@
 # along with this library; if not, see <http://www.gnu.org/licenses/>.
 
 from typing import Optional, Any, Union, Literal, overload
-from ._typing_compat import Dict, Generator, Iterable, List, Tuple, Type
+from collections.abc import Generator, Iterable
 
 from .objects import (
     DeviceCodeObject, TokenObject, TokenRevokeStatusObject,
@@ -39,7 +39,7 @@ class Client:
     id: str
     secret: str
     token: str
-    default_args: Dict[str, Any]
+    default_args: dict[str, Any]
     session: Session
     open_file: OpenFileCallback
 
@@ -51,7 +51,7 @@ class Client:
         secret: str = "",
         token:  str = "",
         *,
-        default_args:    Optional[Dict[str, Any]] = None,
+        default_args:    Optional[dict[str, Any]] = None,
         session:         Optional[Union[Session, SessionName]] = None,
         open_file:       Optional[OpenFileCallback] = None,
         session_factory: Optional[SessionFactory] = None
@@ -64,33 +64,33 @@ class Client:
 
     def get_auth_url(
         self,
-        type:                  Union[Literal["code"], Literal["token"]],
-        device_id:             Optional[str] = None,
-        device_name:           Optional[str] = None,
-        redirect_uri:          Optional[str] = None,
-        login_hint:            Optional[str] = None,
-        scope:                 Optional[str] = None,
-        optional_scope:        Optional[str] = None,
+        type:                  Literal["code"] | Literal["token"],
+        device_id:             str | None = None,
+        device_name:           str | None = None,
+        redirect_uri:          str | None = None,
+        login_hint:            str | None = None,
+        scope:                 str | Iterable[str] | None = None,
+        optional_scope:        str | Iterable[str] | None = None,
         force_confirm:         bool = True,
-        state:                 Optional[str] = None,
-        code_challenge:        Optional[str] = None,
-        code_challenge_method: Optional[Union[Literal["plain"], Literal["S256"]]] = None,
+        state:                 str | None = None,
+        code_challenge:        str | None = None,
+        code_challenge_method: Literal["plain"] | Literal["S256"] | None = None,
         display:               None = None
     ) -> str:
         ...
 
     def get_code_url(
         self,
-        device_id:             Optional[str] = None,
-        device_name:           Optional[str] = None,
-        redirect_uri:          Optional[str] = None,
-        login_hint:            Optional[str] = None,
-        scope:                 Optional[str] = None,
-        optional_scope:        Optional[str] = None,
+        device_id:             str | None = None,
+        device_name:           str | None = None,
+        redirect_uri:          str | None = None,
+        login_hint:            str | None = None,
+        scope:                 str | Iterable[str] | None = None,
+        optional_scope:        str | Iterable[str] | None = None,
         force_confirm:         bool = True,
-        state:                 Optional[str] = None,
-        code_challenge:        Optional[str] = None,
-        code_challenge_method: Optional[Union[Literal["plain"], Literal["S256"]]] = None,
+        state:                 str | None = None,
+        code_challenge:        str | None = None,
+        code_challenge_method: Literal["plain"] | Literal["S256"] | None = None,
         display:               None = None
     ) -> str: ...
 
@@ -99,16 +99,18 @@ class Client:
         *,
         device_id: Optional[str] = None,
         device_name: Optional[str] = None,
-        scope: Optional[str] = None,
-        optional_scope: Optional[str] = None,
+        scope: str | Iterable[str] | None = None,
+        optional_scope: str | Iterable[str] | None = None,
         headers: Optional[Headers] = None,
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> DeviceCodeObject: ...
 
@@ -124,10 +126,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> TokenObject:
         ...
@@ -143,10 +147,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> TokenObject:
         ...
@@ -160,10 +166,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> TokenObject:
         ...
@@ -177,10 +185,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> TokenRevokeStatusObject:
         ...
@@ -194,10 +204,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -211,10 +223,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> DiskInfoObject:
         ...
@@ -234,10 +248,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceObject:
         ...
@@ -251,10 +267,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -268,10 +286,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -285,10 +305,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -302,10 +324,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -326,10 +350,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncResourceObject, None, None]:
         ...
@@ -345,10 +371,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -365,10 +393,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> ResourceUploadLinkObject:
         ...
@@ -385,10 +415,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
         ...
@@ -403,10 +435,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> None:
         ...
@@ -420,10 +454,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -438,10 +474,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
         ...
@@ -456,10 +494,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> None:
         ...
@@ -480,10 +520,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -504,10 +546,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Optional[SyncOperationLinkObject]:
         ...
@@ -522,10 +566,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
         ...
@@ -540,10 +586,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
         ...
@@ -563,10 +611,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncTrashResourceObject:
         ...
@@ -580,10 +630,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -605,10 +657,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -630,10 +684,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
         ...
@@ -655,10 +711,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -680,10 +738,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
         ...
@@ -705,10 +765,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -730,10 +792,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
         ...
@@ -755,10 +819,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -780,10 +846,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
         ...
@@ -803,10 +871,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -826,10 +896,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Optional[SyncOperationLinkObject]:
         ...
@@ -846,10 +918,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
         ...
@@ -864,10 +938,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
         ...
@@ -881,10 +957,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> PublicSettingsObject:
         ...
@@ -897,10 +975,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> PublicAvailableSettingsObject:
         ...
@@ -914,10 +994,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> None:
         ...
@@ -940,10 +1022,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -966,10 +1050,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
         ...
@@ -990,10 +1076,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncPublicResourceObject:
         ...
@@ -1014,10 +1102,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -1039,10 +1129,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncPublicResourceObject, None, None]:
         ...
@@ -1057,10 +1149,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -1075,10 +1169,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -1093,10 +1189,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -1117,10 +1215,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncTrashResourceObject, None, None]:
         ...
@@ -1134,10 +1234,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -1151,10 +1253,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -1168,10 +1272,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -1189,10 +1295,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncPublicResourcesListObject:
         ...
@@ -1211,10 +1319,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncPublicResourceObject, None, None]:
         ...
@@ -1230,10 +1340,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceObject:
         ...
@@ -1253,10 +1365,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncResourceObject, None, None]:
         ...
@@ -1273,12 +1387,14 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
-    ) -> List[SyncResourceObject]:
+    ) -> list[SyncResourceObject]:
         ...
 
     def upload_url(
@@ -1296,10 +1412,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
         ...
@@ -1313,10 +1431,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -1332,10 +1452,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncPublicResourceLinkObject:
         ...
@@ -1349,10 +1471,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> OperationStatus:
         ...
@@ -1368,10 +1492,12 @@ class Client:
         timeout: TimeoutParameter = ...,
         n_retries: Optional[int] = None,
         retry_interval: Optional[float] = None,
-        retry_on: Tuple[Type[Exception], ...] = tuple(),
-        requests_args: Optional[Dict[str, Any]] = None,
-        httpx_args: Optional[Dict[str, Any]] = None,
-        curl_options: Optional[Dict[int, Any]] = None,
+        retry_on: tuple[type[Exception], ...] = tuple(),
+        requests_args: Optional[dict[str, Any]] = None,
+        httpx_args: Optional[dict[str, Any]] = None,
+        httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> None:
         ...

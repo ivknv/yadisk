@@ -26,7 +26,6 @@ from ..exceptions import (
 from .._async_session import AsyncSession, AsyncResponse
 from .._common import is_async_func
 from ..utils import CaseInsensitiveDict
-from .._typing_compat import Dict
 from ..types import (
     JSON, AsyncConsumeCallback, Headers, TimeoutParameter, HTTPMethod, AsyncPayload
 )
@@ -154,12 +153,12 @@ class AIOHTTPSession(AsyncSession):
         method: HTTPMethod,
         url: str,
         *,
-        params: Optional[Dict[str, Any]] = None,
+        params: Optional[dict[str, Any]] = None,
         data: Optional[AsyncPayload] = None,
         headers: Optional[Headers] = None,
         **kwargs
     ) -> AsyncResponse:
-        converted_kwargs: Dict[str, Any] = {
+        converted_kwargs: dict[str, Any] = {
             "params": params,
             "data": data,
             "headers": headers

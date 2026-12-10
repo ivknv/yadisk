@@ -18,7 +18,6 @@
 
 from typing import Optional, Any, TypeVar
 from .exceptions import YaDiskError
-from ._typing_compat import Dict
 from .utils import get_exception
 from .objects import ErrorObject
 from .types import (
@@ -59,7 +58,7 @@ class Response:
 
             :returns: `dict`, `list`, `str`, `int`, `float` or `None`
         """
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
 
     def download(self, consume_callback: ConsumeCallback) -> None:
         """
@@ -73,7 +72,7 @@ class Response:
 
             :raises RequestError: could not receive the response's body
         """
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
 
     def get_exception(self) -> YaDiskError:
         """
@@ -98,7 +97,7 @@ class Response:
             .. note::
                This is an abstract method that needs to be implemented.
         """
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
 
     def __enter__(self: _Self) -> _Self:
         return self
@@ -122,7 +121,7 @@ class Session:
                      method: HTTPMethod,
                      url: str,
                      *,
-                     params:  Optional[Dict[str, Any]] = None,
+                     params:  Optional[dict[str, Any]] = None,
                      data:    Optional[Payload] = None,
                      timeout: TimeoutParameter = ...,
                      headers: Optional[Headers] = None,
@@ -149,7 +148,7 @@ class Session:
 
             :returns: :any:`Response`, response object
         """
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
 
     def close(self) -> None:
         """
@@ -158,7 +157,7 @@ class Session:
             .. note::
                This is an abstract method that needs to be implemented.
         """
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
 
     def __enter__(self: _Self) -> _Self:
         return self

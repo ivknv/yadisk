@@ -19,12 +19,12 @@
 import datetime
 import inspect
 
-from ._typing_compat import Callable, List
+from typing import Literal, Optional, TypeVar, Any, Union
+from collections.abc import Callable, Iterable
+from urllib.parse import urlencode
+
+from .types import TimeoutParameter
 from . import settings
-
-from typing import Optional, TypeVar, Any, Union
-
-from .types import TimeoutParameter, Tuple
 
 __all__ = [
     "bool_or_error",
@@ -46,8 +46,8 @@ __all__ = [
 T = TypeVar("T", bound=Callable)
 
 
-def typed_list(datatype: T) -> Callable[[Optional[List]], List[T]]:
-    def list_factory(iterable: Optional[List] = None) -> List[T]:
+def typed_list(datatype: T) -> Callable[[Optional[list]], list[T]]:
+    def list_factory(iterable: Optional[list] = None) -> list[T]:
         if iterable is None:
             return []
 
@@ -150,7 +150,7 @@ def ensure_path_has_scheme(path: str, default_scheme: str = "disk") -> str:
     return default_scheme + ":/" + path
 
 
-def remove_path_scheme(path: str) -> Tuple[str, str]:
+def remove_path_scheme(path: str) -> tuple[str, str]:
     """
         Remove scheme from path.
 
@@ -176,3 +176,64 @@ def is_async_func(func: Any) -> bool:
 
 def is_default_timeout(timeout: TimeoutParameter) -> bool:
     return timeout is ...
+
+
+def get_auth_url(
+    client_id:             str,
+    type:                  Literal["code"] | Literal["token"],
+    device_id:             str | None = None,
+    device_name:           str | None = None,
+    redirect_uri:          str | None = None,
+    login_hint:            str | None = None,
+    scope:                 str | Iterable[str] | None = None,
+    optional_scope:        str | Iterable[str] | None = None,
+    force_confirm:         bool = True,
+    state:                 str | None = None,
+    code_challenge:        str | None = None,
+    code_challenge_method: Literal["plain"] | Literal["S256"] | None = None,
+    display:               None = None
+) -> str:
+    if type not in ("code", "token"):
+        raise ValueError("type must be either 'code' or 'token'")
+
+    if code_challenge_method not in (None, "plain", "S256"):
+        raise ValueError("code_challenge_method must be either 'plain' or 'S256'")
+
+    params = {"response_type": type,
+              "client_id":     client_id,
+              "force_confirm": "yes" if force_confirm else "no"}
+
+    if device_id is not None:
+        params["device_id"] = device_id
+
+    if device_name is not None:
+        params["device_name"] = device_name
+
+    if redirect_uri is not None:
+        params["redirect_uri"] = redirect_uri
+
+    if login_hint is not None:
+        params["login_hint"] = login_hint
+
+    if scope is not None:
+        if not isinstance(scope, str):
+            scope = " ".join(scope)
+
+        params["scope"] = scope
+
+    if optional_scope is not None:
+        if not isinstance(optional_scope, str):
+            optional_scope = " ".join(optional_scope)
+
+        params["optional_scope"] = optional_scope
+
+    if state is not None:
+        params["state"] = state
+
+    if code_challenge is not None:
+        params["code_challenge"] = code_challenge
+
+    if code_challenge_method is not None:
+        params["code_challenge_method"] = code_challenge_method
+
+    return "https://oauth.yandex.ru/authorize?" + urlencode(params)

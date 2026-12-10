@@ -17,7 +17,6 @@
 # along with this library; if not, see <http://www.gnu.org/licenses/>.
 
 from typing import TYPE_CHECKING
-from ._typing_compat import Type
 
 if TYPE_CHECKING:  # pragma: no cover
     from ._session import Session
@@ -28,25 +27,31 @@ __all__ = ["import_async_session", "import_session"]
 
 sessions = {
     "httpx":    ("sessions.httpx_session",    "HTTPXSession"),
+    "httpx2":   ("sessions.httpx2_session",   "HTTPX2Session"),
     "pycurl":   ("sessions.pycurl_session",   "PycURLSession"),
-    "requests": ("sessions.requests_session", "RequestsSession")
+    "requests": ("sessions.requests_session", "RequestsSession"),
+    "niquests": ("sessions.niquests_session", "NiquestsSession")
 }
 
 async_sessions = {
-    "aiohttp": ("sessions.aiohttp_session",     "AIOHTTPSession"),
-    "httpx":   ("sessions.async_httpx_session", "AsyncHTTPXSession")
+    "aiohttp":  ("sessions.aiohttp_session",        "AIOHTTPSession"),
+    "httpx":    ("sessions.async_httpx_session",    "AsyncHTTPXSession"),
+    "httpx2":   ("sessions.async_httpx2_session",   "AsyncHTTPX2Session"),
+    "niquests": ("sessions.async_niquests_session", "AsyncNiquestsSession")
 }
 
 
-def import_session(name: "SessionName") -> Type["Session"]:
+def import_session(name: "SessionName") -> type["Session"]:
     """
         Imports relevant session class based on provided name.
 
         The following sessions are available:
 
           * :code:`"httpx"` - :any:`HTTPXSession`
+          * :code:`"httpx2"` - :any:`HTTPX2Session`
           * :code:`"pycurl"` - :any:`PycURLSession`
           * :code:`"requests"` - :any:`RequestsSession`
+          * :code:`"niquests"` - :any:`NiquestsSession`
 
         :param name: `str`, session name
 
@@ -67,7 +72,7 @@ def import_session(name: "SessionName") -> Type["Session"]:
     )
 
 
-def import_async_session(name: "AsyncSessionName") -> Type["AsyncSession"]:
+def import_async_session(name: "AsyncSessionName") -> type["AsyncSession"]:
     """
         Imports relevant asynchronous session class based on provided name.
 
@@ -77,6 +82,8 @@ def import_async_session(name: "AsyncSessionName") -> Type["AsyncSession"]:
 
           * :code:`"aiohttp"` - :any:`AIOHTTPSession`
           * :code:`"httpx"` - :any:`AsyncHTTPXSession`
+          * :code:`"httpx2"` - :any:`AsyncHTTPX2Session`
+          * :code:`"niquests"` - :any:`AsyncNiquestsSession`
 
         :raises ImportError: could not import module
         :raises ValueError: unknown name

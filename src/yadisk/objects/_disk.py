@@ -18,7 +18,6 @@
 
 from functools import partial
 from ._yadisk_object import YaDiskObject
-from .._typing_compat import Dict
 from .._common import str_or_error, bool_or_error, int_or_error, yandex_date
 
 from typing import Any, Optional, NoReturn, TYPE_CHECKING
@@ -83,7 +82,7 @@ class DiskInfoObject(YaDiskObject):
     user:                                 "UserObject"
     will_be_overdrawn:                    Optional[bool]
 
-    def __init__(self, disk_info: Optional[Dict] = None, yadisk: Optional[Any] = None) -> None:
+    def __init__(self, disk_info: Optional[dict] = None, yadisk: Optional[Any] = None) -> None:
         YaDiskObject.__init__(
             self,
             {
@@ -156,7 +155,7 @@ class SystemFoldersObject(YaDiskObject):
 
     def __init__(
         self,
-        system_folders: Optional[Dict] = None,
+        system_folders: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         YaDiskObject.__init__(
@@ -205,7 +204,7 @@ class UserObject(YaDiskObject):
 
     def __init__(
         self,
-        user: Optional[Dict] = None,
+        user: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         YaDiskObject.__init__(
@@ -241,7 +240,7 @@ class UserPublicInfoObject(UserObject):
 
     def __init__(
         self,
-        public_user_info: Optional[Dict] = None,
+        public_user_info: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         UserObject.__init__(self, None, yadisk)

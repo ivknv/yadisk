@@ -39,7 +39,7 @@ from typing import (
     TYPE_CHECKING, Any, Literal, overload, Union, Protocol, Optional
 )
 
-from .._typing_compat import Generator, Dict, List, AsyncGenerator
+from collections.abc import Generator, AsyncGenerator
 
 if TYPE_CHECKING:  # pragma: no cover
     import datetime
@@ -111,7 +111,7 @@ class CommentIDsObject(YaDiskObject):
     public_resource: Optional[str]
 
     def __init__(self,
-                 comment_ids: Optional[Dict] = None,
+                 comment_ids: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         YaDiskObject.__init__(
             self,
@@ -140,7 +140,7 @@ class EXIFObject(YaDiskObject):
 
     def __init__(
         self,
-        exif: Optional[Dict] = None,
+        exif: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         YaDiskObject.__init__(
@@ -168,12 +168,12 @@ class FilesResourceListObject(YaDiskObject):
         :ivar offset: `int`, offset from the beginning of the list
     """
 
-    items: Optional[List["ResourceObject"]]
+    items: Optional[list["ResourceObject"]]
     limit: Optional[int]
     offset: Optional[int]
 
     def __init__(self,
-                 files_resource_list: Optional[Dict] = None,
+                 files_resource_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         YaDiskObject.__init__(
             self,
@@ -197,10 +197,10 @@ class SyncFilesResourceListObject(FilesResourceListObject):
         :ivar offset: `int`, offset from the beginning of the list
     """
 
-    items: Optional[List["SyncResourceObject"]]  # type: ignore[assignment]
+    items: Optional[list["SyncResourceObject"]]  # type: ignore[assignment]
 
     def __init__(self,
-                 files_resource_list: Optional[Dict] = None,
+                 files_resource_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         FilesResourceListObject.__init__(self, None, yadisk)
 
@@ -220,10 +220,10 @@ class AsyncFilesResourceListObject(FilesResourceListObject):
         :ivar offset: `int`, offset from the beginning of the list
     """
 
-    items: Optional[List["AsyncResourceObject"]]  # type: ignore[assignment]
+    items: Optional[list["AsyncResourceObject"]]  # type: ignore[assignment]
 
     def __init__(self,
-                 files_resource_list: Optional[Dict] = None,
+                 files_resource_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         FilesResourceListObject.__init__(self, None, yadisk)
 
@@ -242,11 +242,11 @@ class LastUploadedResourceListObject(YaDiskObject):
         :ivar limit: `int`, maximum number of elements in the list
     """
 
-    items: Optional[List["ResourceObject"]]
+    items: Optional[list["ResourceObject"]]
     limit: Optional[int]
 
     def __init__(self,
-                 last_uploaded_resources_list: Optional[Dict] = None,
+                 last_uploaded_resources_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         YaDiskObject.__init__(
             self,
@@ -267,10 +267,10 @@ class SyncLastUploadedResourceListObject(LastUploadedResourceListObject):
         :ivar limit: `int`, maximum number of elements in the list
     """
 
-    items: Optional[List["SyncResourceObject"]]  # type: ignore[assignment]
+    items: Optional[list["SyncResourceObject"]]  # type: ignore[assignment]
 
     def __init__(self,
-                 last_uploaded_resources_list: Optional[Dict] = None,
+                 last_uploaded_resources_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         LastUploadedResourceListObject.__init__(self, None, yadisk)
 
@@ -289,10 +289,10 @@ class AsyncLastUploadedResourceListObject(LastUploadedResourceListObject):
         :ivar limit: `int`, maximum number of elements in the list
     """
 
-    items: Optional[List["AsyncResourceObject"]]  # type: ignore[assignment]
+    items: Optional[list["AsyncResourceObject"]]  # type: ignore[assignment]
 
     def __init__(self,
-                 last_uploaded_resources_list: Optional[Dict] = None,
+                 last_uploaded_resources_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         LastUploadedResourceListObject.__init__(self, None, yadisk)
 
@@ -313,13 +313,13 @@ class PublicResourcesListObject(YaDiskObject):
         :ivar offset: `int`, offset from the beginning of the list
     """
 
-    items: Optional[List["PublicResourceObject"]]
+    items: Optional[list["PublicResourceObject"]]
     type: Optional[str]
     limit: Optional[int]
     offset: Optional[int]
 
     def __init__(self,
-                 public_resources_list: Optional[Dict] = None,
+                 public_resources_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         YaDiskObject.__init__(
             self,
@@ -345,10 +345,10 @@ class SyncPublicResourcesListObject(PublicResourcesListObject):
         :ivar offset: `int`, offset from the beginning of the list
     """
 
-    items: Optional[List["SyncPublicResourceObject"]]  # type: ignore[assignment]
+    items: Optional[list["SyncPublicResourceObject"]]  # type: ignore[assignment]
 
     def __init__(self,
-                 public_resources_list: Optional[Dict] = None,
+                 public_resources_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         PublicResourcesListObject.__init__(self, None, yadisk)
         self.set_field_type("items", typed_list(partial(SyncPublicResourceObject, yadisk=yadisk)))
@@ -369,10 +369,10 @@ class AsyncPublicResourcesListObject(PublicResourcesListObject):
         :ivar offset: `int`, offset from the beginning of the list
     """
 
-    items: Optional[List["AsyncPublicResourceObject"]]  # type: ignore[assignment]
+    items: Optional[list["AsyncPublicResourceObject"]]  # type: ignore[assignment]
 
     def __init__(self,
-                 public_resources_list: Optional[Dict] = None,
+                 public_resources_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         PublicResourcesListObject.__init__(self, None, yadisk)
         self.set_field_type("items", typed_list(partial(AsyncPublicResourceObject, yadisk=yadisk)))
@@ -419,7 +419,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -456,7 +458,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -488,7 +492,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -519,7 +525,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -551,7 +559,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -582,7 +592,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -623,7 +635,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -664,7 +678,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -701,7 +717,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -749,7 +767,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -792,7 +812,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -836,7 +858,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -877,7 +901,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -901,13 +927,13 @@ class ResourceObjectMethodsMixin:
     @overload
     def download(self: ResourceProtocol,
                  dst_path_or_file: FileOrPathDestination, /, **kwargs) -> "SyncResourceLinkObject":
-        pass
+        pass  # pragma: no cover
 
     @overload
     def download(self: ResourceProtocol,
                  relative_path: Optional[str],
                  dst_path_or_file: FileOrPathDestination, /, **kwargs) -> "SyncResourceLinkObject":
-        pass
+        pass  # pragma: no cover
 
     def download(self: ResourceProtocol, /, *args, **kwargs) -> "SyncResourceLinkObject":
         """
@@ -927,7 +953,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -961,14 +989,14 @@ class ResourceObjectMethodsMixin:
         return self._yadisk.download(str(src_path), dst_path_or_file, **kwargs)
 
     @overload
-    def patch(self: ResourceProtocol, properties: Dict, **kwargs) -> "SyncResourceObject":
-        pass
+    def patch(self: ResourceProtocol, properties: dict, **kwargs) -> "SyncResourceObject":
+        pass  # pragma: no cover
 
     @overload
     def patch(self: ResourceProtocol,
               relative_path: Union[str, None],
-              properties: Dict, **kwargs) -> "SyncResourceObject":
-        pass
+              properties: dict, **kwargs) -> "SyncResourceObject":
+        pass  # pragma: no cover
 
     def patch(self: ResourceProtocol, *args, **kwargs) -> "SyncResourceObject":
         """
@@ -987,7 +1015,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1035,7 +1065,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1069,7 +1101,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1108,7 +1142,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1134,7 +1170,7 @@ class ResourceObjectMethodsMixin:
         relative_path: Optional[str] = None,
         /,
         **kwargs
-    ) -> "PublicSettingsObject":
+    ) -> "PublicAvailableSettingsObject":
         """
             Get public settings of a shared resource for the current OAuth token owner.
 
@@ -1145,7 +1181,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1170,9 +1208,9 @@ class ResourceObjectMethodsMixin:
         self: ResourceProtocol,
         *args,
         **kwargs
-    ) -> "PublicSettingsObject":
+    ) -> "PublicAvailableSettingsObject":
         """
-            Get public settings of a shared resource for the current OAuth token owner.
+            Update public settings of a shared resource for the current OAuth token owner.
             This method takes 1 or 2 positional arguments:
             1. :code:`update_public_settings(public_settings, /, **kwargs)`
             2. :code:`update_public_settings(relative_path, public_settings, /, **kwargs)`
@@ -1185,7 +1223,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1226,7 +1266,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1267,7 +1309,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1310,7 +1354,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1340,13 +1386,13 @@ class ResourceObjectMethodsMixin:
     @overload
     def move(self: ResourceProtocol,
              dst_path: str, /, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     def move(self: ResourceProtocol,
              relative_path: Optional[str],
              dst_path: str, /, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     def move(self: ResourceProtocol, /, *args, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
         """
@@ -1371,7 +1417,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1408,13 +1456,13 @@ class ResourceObjectMethodsMixin:
     @overload
     def rename(self: ResourceProtocol,
                new_name: str, /, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     def rename(self: ResourceProtocol,
                relative_path: Optional[str],
                new_name: str, /, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     def rename(
         self: ResourceProtocol,
@@ -1441,7 +1489,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1479,13 +1529,13 @@ class ResourceObjectMethodsMixin:
     @overload
     def copy(self: ResourceProtocol,
              dst_path: str, /, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     def copy(self: ResourceProtocol,
              relative_path: Optional[str],
              dst_path: str, /, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     def copy(self: ResourceProtocol, /, *args, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
         """
@@ -1514,7 +1564,9 @@ class ResourceObjectMethodsMixin:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1573,6 +1625,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1609,6 +1663,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1640,6 +1696,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -1670,6 +1728,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1701,6 +1761,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -1731,6 +1793,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -1771,6 +1835,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1812,6 +1878,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1846,6 +1914,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -1893,6 +1963,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -1939,6 +2011,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -1982,6 +2056,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -2022,6 +2098,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2048,7 +2126,7 @@ class AsyncResourceObjectMethodsMixin:
         /,
         **kwargs
     ) -> "AsyncResourceLinkObject":
-        pass
+        pass  # pragma: no cover
 
     @overload
     async def download(
@@ -2058,7 +2136,7 @@ class AsyncResourceObjectMethodsMixin:
         /,
         **kwargs
     ) -> "AsyncResourceLinkObject":
-        pass
+        pass  # pragma: no cover
 
     async def download(self: ResourceProtocol, /, *args, **kwargs) -> "AsyncResourceLinkObject":
         """
@@ -2079,6 +2157,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2111,16 +2191,16 @@ class AsyncResourceObjectMethodsMixin:
         return await self._yadisk.download(str(src_path), dst_path_or_file, **kwargs)
 
     @overload
-    async def patch(self: ResourceProtocol, properties: Dict, **kwargs) -> "AsyncResourceObject":
-        pass
+    async def patch(self: ResourceProtocol, properties: dict, **kwargs) -> "AsyncResourceObject":
+        pass  # pragma: no cover
 
     @overload
     async def patch(
         self: ResourceProtocol,
         relative_path: Union[str, None],
-        properties: Dict, **kwargs
+        properties: dict, **kwargs
     ) -> "AsyncResourceObject":
-        pass
+        pass  # pragma: no cover
 
     async def patch(self: ResourceProtocol, *args, **kwargs) -> "AsyncResourceObject":
         """
@@ -2140,6 +2220,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2183,6 +2265,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2216,6 +2300,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2254,6 +2340,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2278,7 +2366,7 @@ class AsyncResourceObjectMethodsMixin:
         relative_path: Optional[str] = None,
         /,
         **kwargs
-    ) -> "PublicSettingsObject":
+    ) -> "PublicAvailableSettingsObject":
         """
             Get public settings of a shared resource for the current OAuth token owner.
 
@@ -2290,6 +2378,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2313,9 +2403,9 @@ class AsyncResourceObjectMethodsMixin:
         self: ResourceProtocol,
         *args,
         **kwargs
-    ) -> "PublicSettingsObject":
+    ) -> "PublicAvailableSettingsObject":
         """
-            Get public settings of a shared resource for the current OAuth token owner.
+            Update public settings of a shared resource for the current OAuth token owner.
             This method takes 1 or 2 positional arguments:
             1. :code:`update_public_settings(public_settings, /, **kwargs)`
             2. :code:`update_public_settings(relative_path, public_settings, /, **kwargs)`
@@ -2329,6 +2419,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2369,6 +2461,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -2409,6 +2503,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises DirectoryExistsError: destination path already exists
@@ -2416,7 +2512,7 @@ class AsyncResourceObjectMethodsMixin:
             :raises ForbiddenError: application doesn't have enough rights for this request
             :raises ResourceIsLockedError: resource is locked by another request
 
-            :returns: :any:`AsyncSyncResourceLinkObject`
+            :returns: :any:`AsyncResourceLinkObject`
         """
 
         if self._yadisk is None:
@@ -2451,6 +2547,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2479,13 +2577,13 @@ class AsyncResourceObjectMethodsMixin:
     @overload
     async def move(self: ResourceProtocol,
                    dst_path: str, /, **kwargs) -> Union["AsyncResourceLinkObject", "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     async def move(self: ResourceProtocol,
                    relative_path: Optional[str],
                    dst_path: str, /, **kwargs) -> Union["AsyncResourceLinkObject", "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     async def move(
         self: ResourceProtocol,
@@ -2516,6 +2614,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2551,13 +2651,13 @@ class AsyncResourceObjectMethodsMixin:
     @overload
     async def rename(self: ResourceProtocol,
                      new_name: str, /, **kwargs) -> Union["AsyncResourceLinkObject", "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     async def rename(self: ResourceProtocol,
                      relative_path: Optional[str],
                      new_name: str, /, **kwargs) -> Union["AsyncResourceLinkObject", "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     async def rename(
         self: ResourceProtocol,
@@ -2585,6 +2685,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2621,13 +2723,13 @@ class AsyncResourceObjectMethodsMixin:
     @overload
     async def copy(self: ResourceProtocol,
                    dst_path: str, /, **kwargs) -> Union["AsyncResourceLinkObject", "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     async def copy(self: ResourceProtocol,
                    relative_path: Optional[str],
                    dst_path: str, /, **kwargs) -> Union["AsyncResourceLinkObject", "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     async def copy(
         self: ResourceProtocol,
@@ -2662,6 +2764,8 @@ class AsyncResourceObjectMethodsMixin:
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2697,7 +2801,7 @@ class AsyncResourceObjectMethodsMixin:
         return await self._yadisk.copy(str(src_path), dst_path, **kwargs)
 
 
-def _convert_list_of_previews(previews: JSON) -> Optional[Dict[str, str]]:
+def _convert_list_of_previews(previews: JSON) -> Optional[dict[str, str]]:
     if previews is None:
         return None
 
@@ -2772,7 +2876,7 @@ class ResourceObject(YaDiskObject):
     name: Optional[str]
     exif: Optional[EXIFObject]
     resource_id: Optional[str]
-    custom_properties: Optional[Dict]
+    custom_properties: Optional[dict]
     public_url: Optional[str]
     share: Optional["ShareInfoObject"]
     modified: Optional["datetime.datetime"]
@@ -2786,9 +2890,9 @@ class ResourceObject(YaDiskObject):
     media_type: Optional[str]
     md5: Optional[str]
     revision: Optional[int]
-    sizes: Optional[Dict[str, str]]
+    sizes: Optional[dict[str, str]]
 
-    def __init__(self, resource: Optional[Dict] = None, yadisk: Optional[Any] = None):
+    def __init__(self, resource: Optional[dict] = None, yadisk: Optional[Any] = None):
         YaDiskObject.__init__(
             self,
             {"antivirus_status":  str_or_dict_or_error,
@@ -2858,7 +2962,7 @@ class SyncResourceObject(ResourceObject, ResourceObjectMethodsMixin):
     embedded: Optional["SyncResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
     _embedded: Optional["SyncResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
 
-    def __init__(self, resource: Optional[Dict] = None, yadisk: Optional[Any] = None):
+    def __init__(self, resource: Optional[dict] = None, yadisk: Optional[Any] = None):
         ResourceObject.__init__(self, None, yadisk)
         self.set_field_type("embedded", partial(SyncResourceListObject, yadisk=yadisk))
         self.import_fields(resource)
@@ -2901,7 +3005,7 @@ class AsyncResourceObject(ResourceObject, AsyncResourceObjectMethodsMixin):
     embedded: Optional["AsyncResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
     _embedded: Optional["AsyncResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
 
-    def __init__(self, resource: Optional[Dict] = None, yadisk: Optional[Any] = None):
+    def __init__(self, resource: Optional[dict] = None, yadisk: Optional[Any] = None):
         ResourceObject.__init__(self, None, yadisk)
         self.set_field_type("embedded", partial(AsyncResourceListObject, yadisk=yadisk))
         self.import_fields(resource)
@@ -2927,7 +3031,7 @@ class ResourceLinkObject(LinkObject):
 
     path: Optional[str]
 
-    def __init__(self, link: Optional[Dict] = None, yadisk: Optional[Any] = None):
+    def __init__(self, link: Optional[dict] = None, yadisk: Optional[Any] = None):
         LinkObject.__init__(self, None, yadisk)
 
         self.set_field_type("path", str_or_error)
@@ -3012,7 +3116,7 @@ class PublicResourceLinkObject(LinkObject):
     public_key: Optional[str]
     public_url: Optional[str]
 
-    def __init__(self, link: Optional[Dict] = None, yadisk: Optional[Any] = None):
+    def __init__(self, link: Optional[dict] = None, yadisk: Optional[Any] = None):
         LinkObject.__init__(self, None, yadisk)
         self.set_field_type("public_key", str_or_error)
         self.set_field_type("public_url", str_or_error)
@@ -3093,13 +3197,13 @@ class ResourceListObject(YaDiskObject):
     """
 
     sort: Optional[str]
-    items: Optional[List[ResourceObject]]
+    items: Optional[list[ResourceObject]]
     limit: Optional[int]
     offset: Optional[int]
     path: Optional[str]
     total: Optional[int]
 
-    def __init__(self, resource_list: Optional[Dict] = None, yadisk: Optional[Any] = None):
+    def __init__(self, resource_list: Optional[dict] = None, yadisk: Optional[Any] = None):
         YaDiskObject.__init__(
             self,
             {"sort":   str_or_error,
@@ -3127,9 +3231,9 @@ class SyncResourceListObject(ResourceListObject):
         :ivar total: `int`, number of elements in the list
     """
 
-    items: Optional[List[SyncResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[SyncResourceObject]]  # type: ignore[assignment]
 
-    def __init__(self, resource_list: Optional[Dict] = None, yadisk: Optional[Any] = None):
+    def __init__(self, resource_list: Optional[dict] = None, yadisk: Optional[Any] = None):
         ResourceListObject.__init__(self, None, yadisk)
         self.set_field_type("items", typed_list(partial(SyncResourceObject, yadisk=yadisk)))
         self.import_fields(resource_list)
@@ -3150,9 +3254,9 @@ class AsyncResourceListObject(ResourceListObject):
         :ivar total: `int`, number of elements in the list
     """
 
-    items: Optional[List[AsyncResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[AsyncResourceObject]]  # type: ignore[assignment]
 
-    def __init__(self, resource_list: Optional[Dict] = None, yadisk: Optional[Any] = None):
+    def __init__(self, resource_list: Optional[dict] = None, yadisk: Optional[Any] = None):
         ResourceListObject.__init__(self, None, yadisk)
         self.set_field_type("items", typed_list(partial(AsyncResourceObject, yadisk=yadisk)))
         self.import_fields(resource_list)
@@ -3174,7 +3278,7 @@ class ResourceUploadLinkObject(LinkObject):
     operation_id: Optional[str]
 
     def __init__(self,
-                 resource_upload_link: Optional[Dict] = None,
+                 resource_upload_link: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         LinkObject.__init__(self, None, yadisk)
         self.set_field_type("operation_id", str_or_error)
@@ -3212,7 +3316,7 @@ class ShareInfoObject(YaDiskObject):
     is_owned: Optional[bool]
     rights: Optional[str]
 
-    def __init__(self, share_info: Optional[Dict] = None, yadisk: Optional[Any] = None):
+    def __init__(self, share_info: Optional[dict] = None, yadisk: Optional[Any] = None):
         YaDiskObject.__init__(
             self,
             {"is_root":  bool_or_error,
@@ -3235,7 +3339,7 @@ class PublicResourceObject(ResourceObject):
         :ivar public_key: `str`, public resource key
         :ivar sha256: `str`, SHA256 hash
         :ivar md5: `str`, MD5 hash
-        :ivar embedded: :any:`PublicResourceObject`, list of nested resources
+        :ivar embedded: :any:`PublicResourceListObject`, list of nested resources
         :ivar name: `str`, filename
         :ivar exif: :any:`EXIFObject`, EXIF metadata
         :ivar resource_id: `str`, resource ID
@@ -3284,7 +3388,7 @@ class SyncPublicResourceObject(PublicResourceObject, ResourceObjectMethodsMixin)
         :ivar public_key: `str`, public resource key
         :ivar sha256: `str`, SHA256 hash
         :ivar md5: `str`, MD5 hash
-        :ivar embedded: :any:`SyncPublicResourceObject`, list of nested resources
+        :ivar embedded: :any:`SyncPublicResourceListObject`, list of nested resources
         :ivar name: `str`, filename
         :ivar exif: :any:`EXIFObject`, EXIF metadata
         :ivar resource_id: `str`, resource ID
@@ -3308,7 +3412,7 @@ class SyncPublicResourceObject(PublicResourceObject, ResourceObjectMethodsMixin)
     embedded: Optional["SyncPublicResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
     _embedded: Optional["SyncPublicResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
 
-    def __init__(self, public_resource: Optional[Dict] = None, yadisk: Optional[Any] = None):
+    def __init__(self, public_resource: Optional[dict] = None, yadisk: Optional[Any] = None):
         PublicResourceObject.__init__(self, None, yadisk)
         self.set_field_type("embedded", partial(SyncPublicResourceListObject, yadisk=yadisk))
         self.import_fields(public_resource)
@@ -3327,7 +3431,7 @@ class AsyncPublicResourceObject(PublicResourceObject, AsyncResourceObjectMethods
         :ivar public_key: `str`, public resource key
         :ivar sha256: `str`, SHA256 hash
         :ivar md5: `str`, MD5 hash
-        :ivar embedded: :any:`AsyncPublicResourceObject`, list of nested resources
+        :ivar embedded: :any:`AsyncPublicResourceListObject`, list of nested resources
         :ivar name: `str`, filename
         :ivar exif: :any:`EXIFObject`, EXIF metadata
         :ivar resource_id: `str`, resource ID
@@ -3351,7 +3455,7 @@ class AsyncPublicResourceObject(PublicResourceObject, AsyncResourceObjectMethods
     embedded: Optional["AsyncPublicResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
     _embedded: Optional["AsyncPublicResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
 
-    def __init__(self, public_resource: Optional[Dict] = None, yadisk: Optional[Any] = None):
+    def __init__(self, public_resource: Optional[dict] = None, yadisk: Optional[Any] = None):
         PublicResourceObject.__init__(self, None, yadisk)
         self.set_field_type("embedded", partial(AsyncPublicResourceListObject, yadisk=yadisk))
         self.import_fields(public_resource)
@@ -3365,7 +3469,7 @@ class PublicResourceListObject(ResourceListObject):
         :param yadisk: :any:`Client`/:any:`AsyncClient` or `None`, `YaDisk` object
 
         :ivar sort: `str`, sort type
-        :ivar items: `list`, list of resources (:any:`ResourceObject`)
+        :ivar items: `list`, list of resources (:any:`PublicResourceObject`)
         :ivar limit: `int`, maximum number of elements in the list
         :ivar offset: `int`, offset from the beginning of the list
         :ivar path: `str`, path to the directory that contains the elements of the list
@@ -3374,10 +3478,10 @@ class PublicResourceListObject(ResourceListObject):
     """
 
     public_key: Optional[str]
-    items: Optional[List[PublicResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[PublicResourceObject]]  # type: ignore[assignment]
 
     def __init__(self,
-                 public_resource_list: Optional[Dict] = None,
+                 public_resource_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         ResourceListObject.__init__(self, None, yadisk)
         self.set_field_type("public_key", str_or_error)
@@ -3393,7 +3497,7 @@ class SyncPublicResourceListObject(PublicResourceListObject):
         :param yadisk: :any:`Client` or `None`, `YaDisk` object
 
         :ivar sort: `str`, sort type
-        :ivar items: `list`, list of resources (:any:`SyncResourceObject`)
+        :ivar items: `list`, list of resources (:any:`SyncPublicResourceObject`)
         :ivar limit: `int`, maximum number of elements in the list
         :ivar offset: `int`, offset from the beginning of the list
         :ivar path: `str`, path to the directory that contains the elements of the list
@@ -3401,9 +3505,9 @@ class SyncPublicResourceListObject(PublicResourceListObject):
         :ivar public_key: `str`, public key of the resource
     """
 
-    items: Optional[List[SyncPublicResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[SyncPublicResourceObject]]  # type: ignore[assignment]
 
-    def __init__(self, public_resource_list: Optional[Dict] = None, yadisk: Optional[Any] = None):
+    def __init__(self, public_resource_list: Optional[dict] = None, yadisk: Optional[Any] = None):
         PublicResourceListObject.__init__(self, None, yadisk)
         self.set_field_type("items", typed_list(partial(SyncPublicResourceObject, yadisk=yadisk)))
         self.import_fields(public_resource_list)
@@ -3417,7 +3521,7 @@ class AsyncPublicResourceListObject(PublicResourceListObject):
         :param yadisk: :any:`AsyncClient` or `None`, `YaDisk` object
 
         :ivar sort: `str`, sort type
-        :ivar items: `list`, list of resources (:any:`AsyncResourceObject`)
+        :ivar items: `list`, list of resources (:any:`AsyncPublicResourceObject`)
         :ivar limit: `int`, maximum number of elements in the list
         :ivar offset: `int`, offset from the beginning of the list
         :ivar path: `str`, path to the directory that contains the elements of the list
@@ -3425,9 +3529,9 @@ class AsyncPublicResourceListObject(PublicResourceListObject):
         :ivar public_key: `str`, public key of the resource
     """
 
-    items: Optional[List[AsyncPublicResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[AsyncPublicResourceObject]]  # type: ignore[assignment]
 
-    def __init__(self, public_resource_list: Optional[Dict] = None, yadisk: Optional[Any] = None):
+    def __init__(self, public_resource_list: Optional[dict] = None, yadisk: Optional[Any] = None):
         PublicResourceListObject.__init__(self, None, yadisk)
         self.set_field_type("items", typed_list(partial(AsyncPublicResourceObject, yadisk=yadisk)))
         self.import_fields(public_resource_list)
@@ -3475,7 +3579,7 @@ class TrashResourceObject(ResourceObject):
     deleted: Optional["datetime.datetime"]
 
     def __init__(self,
-                 trash_resource: Optional[Dict] = None,
+                 trash_resource: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         ResourceObject.__init__(self, None, yadisk)
         self.set_field_type("embedded", partial(TrashResourceListObject, yadisk=yadisk))
@@ -3524,7 +3628,7 @@ class SyncTrashResourceObject(TrashResourceObject):
     _embedded: Optional["SyncTrashResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
 
     def __init__(self,
-                 trash_resource: Optional[Dict] = None,
+                 trash_resource: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         TrashResourceObject.__init__(self, None, yadisk)
         self.set_field_type("embedded", partial(SyncTrashResourceListObject, yadisk=yadisk))
@@ -3548,7 +3652,9 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3562,7 +3668,7 @@ class SyncTrashResourceObject(TrashResourceObject):
             raise ValueError("This object is not bound to a YaDisk instance")
 
         if self.path is None:
-            raise ValueError("ResourceObject doesn't have a path")
+            raise ValueError("TrashResourceObject doesn't have a path")
 
         path = PurePosixPath(self.path) / (relative_path or "")
 
@@ -3580,7 +3686,9 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3611,7 +3719,9 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3643,7 +3753,9 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3674,7 +3786,9 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3715,7 +3829,9 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3754,7 +3870,9 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3783,13 +3901,13 @@ class SyncTrashResourceObject(TrashResourceObject):
     @overload
     def restore(self: ResourceProtocol,
                 dst_path: str, /, **kwargs) -> Union[SyncResourceLinkObject, "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     def restore(self: ResourceProtocol,
                 relative_path: Optional[str],
                 dst_path: str, /, **kwargs) -> Union[SyncResourceLinkObject, "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     def restore(self: ResourceProtocol, /, *args, **kwargs) -> Union[SyncResourceLinkObject, "SyncOperationLinkObject"]:
         """
@@ -3799,7 +3917,7 @@ class SyncTrashResourceObject(TrashResourceObject):
             This method takes 1 or 2 positional arguments:
 
             1. :code:`restore(dst_path, /, **kwargs)`
-            2. :code:`restore(relative_path=None, dst_path, /, **kwargs)`
+            2. :code:`restore(relative_path, dst_path, /, **kwargs)`
 
             :param relative_path: `str` or `None`, relative path to the trash resource to be restored
             :param dst_path: destination path
@@ -3816,7 +3934,9 @@ class SyncTrashResourceObject(TrashResourceObject):
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -3893,7 +4013,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
     _embedded: Optional["AsyncTrashResourceListObject"]  # pyright: ignore[reportIncompatibleVariableOverride]
 
     def __init__(self,
-                 trash_resource: Optional[Dict] = None,
+                 trash_resource: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         TrashResourceObject.__init__(self, None, yadisk)
         self.set_field_type("embedded", partial(AsyncTrashResourceListObject, yadisk=yadisk))
@@ -3918,6 +4038,8 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -3930,7 +4052,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
             raise ValueError("This object is not bound to a YaDisk instance")
 
         if self.path is None:
-            raise ValueError("ResourceObject doesn't have a path")
+            raise ValueError("TrashResourceObject doesn't have a path")
 
         path = PurePosixPath(self.path) / (relative_path or "")
 
@@ -3949,6 +4071,8 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -3979,6 +4103,8 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -4010,6 +4136,8 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -4040,6 +4168,8 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -4080,6 +4210,8 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -4119,6 +4251,8 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -4146,13 +4280,13 @@ class AsyncTrashResourceObject(TrashResourceObject):
     @overload
     async def restore(self: ResourceProtocol,
                       dst_path: str, /, **kwargs) -> Union[AsyncResourceLinkObject, "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     async def restore(self: ResourceProtocol,
                       relative_path: Optional[str],
                       dst_path: str, /, **kwargs) -> Union[AsyncResourceLinkObject, "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     async def restore(
         self: ResourceProtocol,
@@ -4167,7 +4301,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
             This method takes 1 or 2 positional arguments:
 
             1. :code:`restore(dst_path, /, **kwargs)`
-            2. :code:`restore(relative_path=None, dst_path, /, **kwargs)`
+            2. :code:`restore(relative_path, dst_path, /, **kwargs)`
 
             :param relative_path: `str` or `None`, relative path to the trash resource to be restored
             :param dst_path: destination path
@@ -4185,6 +4319,8 @@ class AsyncTrashResourceObject(TrashResourceObject):
             :param retry_on: `tuple`, additional exception classes to retry on
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -4235,10 +4371,10 @@ class TrashResourceListObject(ResourceListObject):
         :ivar total: `int`, number of elements in the list
     """
 
-    items: Optional[List[TrashResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[TrashResourceObject]]  # type: ignore[assignment]
 
     def __init__(self,
-                 trash_resource_list: Optional[Dict] = None,
+                 trash_resource_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         ResourceListObject.__init__(self, None, yadisk)
         self.set_field_type("items", typed_list(partial(TrashResourceObject, yadisk=yadisk)))
@@ -4260,10 +4396,10 @@ class SyncTrashResourceListObject(TrashResourceListObject):
         :ivar total: `int`, number of elements in the list
     """
 
-    items: Optional[List[SyncTrashResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[SyncTrashResourceObject]]  # type: ignore[assignment]
 
     def __init__(self,
-                 trash_resource_list: Optional[Dict] = None,
+                 trash_resource_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         TrashResourceListObject.__init__(self, None, yadisk)
         self.set_field_type("items", typed_list(partial(SyncTrashResourceObject, yadisk=yadisk)))
@@ -4285,10 +4421,10 @@ class AsyncTrashResourceListObject(TrashResourceListObject):
         :ivar total: `int`, number of elements in the list
     """
 
-    items: Optional[List[AsyncTrashResourceObject]]  # type: ignore[assignment]
+    items: Optional[list[AsyncTrashResourceObject]]  # type: ignore[assignment]
 
     def __init__(self,
-                 trash_resource_list: Optional[Dict] = None,
+                 trash_resource_list: Optional[dict] = None,
                  yadisk: Optional[Any] = None):
         TrashResourceListObject.__init__(self, None, yadisk)
         self.set_field_type("items", typed_list(partial(AsyncTrashResourceObject, yadisk=yadisk)))
@@ -4307,7 +4443,7 @@ class PublicSettingsObject(YaDiskObject):
         :ivar external_organization_id: `str`, external organization ID
         :ivar external_organization_id_verbose: :any:`ExternalOrganizationIdVerboseObject`,
             verbose information about the external organization ID
-        :ivar accesses: `List[PublicSettingsAccessObject]`, list of access settings
+        :ivar accesses: `list[PublicAccessObject]`, list of access settings
     """
 
     available_until: Optional[int]
@@ -4317,24 +4453,24 @@ class PublicSettingsObject(YaDiskObject):
     password_verbose: Optional["PasswordVerboseObject"]
     external_organization_id: Optional[str]
     external_organization_id_verbose: Optional["ExternalOrganizationIdVerboseObject"]
-    accesses: Optional[List["PublicAccessObject"]]
+    accesses: Optional[list["PublicAccessObject"]]
 
     def __init__(
         self,
-        public_settings: Optional[Dict] = None,
+        public_settings: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         YaDiskObject.__init__(
             self,
             {
                 "available_until": int_or_error,
-                 "read_only": bool_or_error,
-                 "available_until_verbose": AvailableUntilVerboseObject,
-                 "password": str_or_error,
-                 "password_verbose": PasswordVerboseObject,
-                 "external_organization_id": str_or_error,
-                 "external_organization_id_verbose": ExternalOrganizationIdVerboseObject,
-                 "accesses": typed_list(PublicAccessObject)
+                "read_only": bool_or_error,
+                "available_until_verbose": AvailableUntilVerboseObject,
+                "password": str_or_error,
+                "password_verbose": PasswordVerboseObject,
+                "external_organization_id": str_or_error,
+                "external_organization_id_verbose": ExternalOrganizationIdVerboseObject,
+                "accesses": typed_list(PublicAccessObject)
             },
             yadisk
         )
@@ -4354,7 +4490,7 @@ class AvailableUntilVerboseObject(YaDiskObject):
 
     def __init__(
         self,
-        available_until_verbose: Optional[Dict] = None,
+        available_until_verbose: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         YaDiskObject.__init__(
@@ -4381,7 +4517,7 @@ class PasswordVerboseObject(YaDiskObject):
 
     def __init__(
         self,
-        password_verbose: Optional[Dict] = None,
+        password_verbose: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         YaDiskObject.__init__(
@@ -4408,7 +4544,7 @@ class ExternalOrganizationIdVerboseObject(YaDiskObject):
 
     def __init__(
         self,
-        external_organization_id_verbose: Optional[Dict] = None,
+        external_organization_id_verbose: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         YaDiskObject.__init__(
@@ -4426,7 +4562,7 @@ class PublicAccessObject(YaDiskObject):
     """
         Access settings of a shared resource.
 
-        :ivar macros: `List[Union[Literal["employees"], Literal["all"]]],`,
+        :ivar macros: `list[Union[Literal["employees"], Literal["all"]]],`,
             specifies who has access to the shared resource, must contain only
             one element
         :ivar type: `str`, specifies the type of access, must be one of the following:
@@ -4438,7 +4574,7 @@ class PublicAccessObject(YaDiskObject):
 
         :ivar org_id: `int`, organization ID
         :ivar id: `str`, user, group or department ID
-        :ivar rights: `List[str]`, specifies the access rights
+        :ivar rights: `list[str]`, specifies the access rights
 
         Valid access rights:
 
@@ -4449,11 +4585,11 @@ class PublicAccessObject(YaDiskObject):
         - `read_with_password_without_download`: read access with password and without download
     """
 
-    macros: Optional[List[Union[Literal["all", "employees"], str]]]
+    macros: Optional[list[Union[Literal["all", "employees"], str]]]
     type: Optional[Union[Literal["macro", "user", "group", "department"], str]]
     org_id: Optional[int]
     id: Optional[str]
-    rights: Optional[List[
+    rights: Optional[list[
         Union[
             Literal[
                 "read",
@@ -4468,7 +4604,7 @@ class PublicAccessObject(YaDiskObject):
 
     def __init__(
         self,
-        public_access: Optional[Dict] = None,
+        public_access: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         YaDiskObject.__init__(
@@ -4491,7 +4627,7 @@ class PublicAvailableSettingsObject(YaDiskObject):
     """
         Public settings of a shared resource for the current OAuth token owner.
 
-        :ivar permissions: `List[str]`, list of available permissions
+        :ivar permissions: `list[str]`, list of available permissions
         :ivar address_access_sharing: `str`, specifies who has access to the
             shared resource, must be one of the following:
 
@@ -4505,18 +4641,18 @@ class PublicAvailableSettingsObject(YaDiskObject):
             - `all`: access for all users
             - `inner`: access for all employees
 
-        :ivar default: `List[PublicDefault]`, default public settings
+        :ivar default: `list[PublicDefaultObject]`, default public settings
     """
 
-    permissions: Optional[List[str]]
+    permissions: Optional[list[str]]
     address_access_sharing: Optional[Union[Literal["all", "inner"], str]]
     use_sharing: Optional[bool]
     macro_sharing: Optional[Union[Literal["all", "inner"], str]]
-    default: Optional[List["PublicDefaultObject"]]
+    default: Optional[list["PublicDefaultObject"]]
 
     def __init__(
         self,
-        public_available_settings: Optional[Dict] = None,
+        public_available_settings: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         YaDiskObject.__init__(
@@ -4537,11 +4673,11 @@ class PublicDefaultObject(YaDiskObject):
     """
         Access settings of a shared resource.
 
-        :ivar macros: `List[Union[Literal["employees"], Literal["all"]]],`,
+        :ivar macros: `list[Union[Literal["employees"], Literal["all"]]],`,
             specifies who has access to the shared resource, must contain only
             one element
         :ivar org_id: `int`, organization ID
-        :ivar rights: `List[str]`, specifies the access rights
+        :ivar rights: `list[str]`, specifies the access rights
 
         Valid access rights:
 
@@ -4552,13 +4688,13 @@ class PublicDefaultObject(YaDiskObject):
         - `read_with_password_without_download`: read access with password and without download
     """
 
-    macros: Optional[List[str]]
+    macros: Optional[list[str]]
     org_id: Optional[int]
-    rights: Optional[List[str]]
+    rights: Optional[list[str]]
 
     def __init__(
         self,
-        public_default: Optional[Dict] = None,
+        public_default: Optional[dict] = None,
         yadisk: Optional[Any] = None
     ) -> None:
         YaDiskObject.__init__(

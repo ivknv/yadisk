@@ -23,8 +23,8 @@ from ..utils import auto_retry, async_auto_retry, CaseInsensitiveDict
 from .. import settings
 from .._common import is_default_timeout
 
-from typing import Any, Optional, Union, Type, TypeVar, TYPE_CHECKING
-from .._typing_compat import Set, Dict, Tuple, Callable, Awaitable
+from typing import Any, Optional, Union, TypeVar, TYPE_CHECKING
+from collections.abc import Callable, Awaitable
 import json
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -69,13 +69,13 @@ class APIRequest(object):
 
     timeout: "TimeoutParameter"
     n_retries: Optional[int] = None
-    success_codes: Set[int] = {200}
+    success_codes: set[int] = {200}
     retry_interval: Optional[Union[int, float]] = None
 
-    data: Union[Dict, bytes]
-    params: Dict[str, Any]
-    send_kwargs: Dict[str, Any]
-    retry_on: Tuple[Type[Exception], ...] = tuple()
+    data: Union[dict, bytes]
+    params: dict[str, Any]
+    send_kwargs: dict[str, Any]
+    retry_on: tuple[type[Exception], ...] = tuple()
 
     session: Any
 
@@ -123,13 +123,13 @@ class APIRequest(object):
         if not self.url:
             self.url = f"{self.base_url}/{self.path.lstrip('/')}"
 
-    def _prepare_send_args(self) -> Dict[str, Any]:
+    def _prepare_send_args(self) -> dict[str, Any]:
         headers = CaseInsensitiveDict()
         headers["Content-Type"] = self.content_type
         headers.update(self.headers)
 
         if self.data:
-            if isinstance(self.data, Dict):
+            if isinstance(self.data, dict):
                 data = json.dumps(self.data).encode("utf8")
             else:
                 data = self.data
@@ -280,4 +280,4 @@ class APIRequest(object):
             :returns: processed response, can be anything
         """
 
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover

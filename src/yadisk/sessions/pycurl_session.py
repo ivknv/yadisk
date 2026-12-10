@@ -19,6 +19,7 @@
 from io import BytesIO
 import json
 from typing import Any, Optional
+from collections.abc import Iterator
 
 from ..exceptions import (
     RequestError, RequestTimeoutError,
@@ -26,7 +27,6 @@ from ..exceptions import (
 )
 
 from .._session import Session, Response
-from .._typing_compat import Iterator, Tuple, Dict
 from ..utils import CaseInsensitiveDict
 from ..types import JSON, ConsumeCallback, HTTPMethod, Headers, Payload, TimeoutParameter
 from .. import settings
@@ -38,8 +38,13 @@ import pycurl
 __all__ = ["PycURLSession"]
 
 
-def convert_curl_error(error: pycurl.error) -> RequestError:
-    code, msg = error.args
+def convert_curl_error(error: pycurl.error) -> Exception:
+    if len(error.args) == 2:
+        code, msg = error.args
+    else:
+        # If we get a different number of error.args it's unrelated to the
+        # actual request, likely some internal pycURL error
+        return error
 
     mapping = {pycurl.E_TOO_MANY_REDIRECTS:      TooManyRedirectsError,
                pycurl.E_COULDNT_CONNECT:         YaDiskConnectionError,
@@ -170,7 +175,7 @@ class IterableReader:
             self._position_in_chunk += len(chunk_fragment)
 
 
-def convert_timeout(timeout: TimeoutParameter) -> Tuple[float, float]:
+def convert_timeout(timeout: TimeoutParameter) -> tuple[float, float]:
     if timeout is ...:
         return convert_timeout(settings.DEFAULT_TIMEOUT)
 
@@ -238,11 +243,11 @@ class PycURLSession(Session):
         method: HTTPMethod,
         url: str,
         *,
-        params: Optional[Dict[str, Any]] = None,
+        params: Optional[dict[str, Any]] = None,
         data: Optional[Payload] = None,
         headers: Optional[Headers] = None,
         stream: bool = False,
-        curl_options: Optional[Dict[int, Any]] = None,
+        curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Response:
         curl_headers = CaseInsensitiveDict({"connection": "keep-alive"})

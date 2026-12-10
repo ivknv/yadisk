@@ -17,7 +17,7 @@
 # along with this library; if not, see <http://www.gnu.org/licenses/>.
 
 from typing import Any, Optional
-from .._typing_compat import Callable, Iterator, Generator
+from collections.abc import Callable, Iterator, Generator
 
 __all__ = ["YaDiskObject"]
 
@@ -153,18 +153,21 @@ class YaDiskObject:
         key = self.ALIASES.get(key, key)
 
         if key not in self.FIELD_TYPES:
-            raise KeyError(str(key))
+            raise KeyError(key)
 
         return self.FIELDS.get(key)
 
     def __setitem__(self, key: str, value: Any) -> None:
+        if key not in self.FIELD_TYPES:
+            raise KeyError(key)
+
         self.__setattr__(key, value)
 
     def __delitem__(self, key: str) -> None:
         key = self.ALIASES.get(key, key)
 
         if key not in self.FIELD_TYPES:
-            raise KeyError(str(key))
+            raise KeyError(key)
 
         self.FIELDS.pop(key, None)
 

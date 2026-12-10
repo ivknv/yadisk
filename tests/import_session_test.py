@@ -2,29 +2,33 @@
 
 import pytest
 import yadisk
-from yadisk._typing_compat import List
 
 import typing
 
 
 @pytest.fixture
-def available_session_names() -> List[str]:
+def available_session_names() -> list[str]:
     return [typing.get_args(literal)[0] for literal in typing.get_args(yadisk.types.SessionName)]
 
 
 @pytest.fixture
-def available_async_session_names() -> List[str]:
+def available_async_session_names() -> list[str]:
     return [typing.get_args(literal)[0] for literal in typing.get_args(yadisk.types.AsyncSessionName)]
 
 
 @pytest.mark.parametrize(
     "name, expected_class_name",
-    [("requests", "RequestsSession"), ("httpx", "HTTPXSession"), ("pycurl", ("PycURLSession"))]
+    [
+        ("requests", "RequestsSession"),
+        ("niquests", "NiquestsSession"),
+        ("httpx", "HTTPXSession"),
+        ("httpx2", "HTTPX2Session"),
+        ("pycurl", ("PycURLSession"))]
 )
 def test_import_session(
     name: yadisk.types.SessionName,
     expected_class_name: str,
-    available_session_names: List[str]
+    available_session_names: list[str]
 ) -> None:
     assert name in available_session_names
     assert yadisk.import_session(name).__name__ == expected_class_name
@@ -32,12 +36,17 @@ def test_import_session(
 
 @pytest.mark.parametrize(
     "name, expected_class_name",
-    [("aiohttp", "AIOHTTPSession"), ("httpx", "AsyncHTTPXSession")]
+    [
+        ("aiohttp", "AIOHTTPSession"),
+        ("httpx", "AsyncHTTPXSession"),
+        ("httpx2", "AsyncHTTPX2Session"),
+        ("niquests", "AsyncNiquestsSession")
+    ]
 )
 def test_import_async_session(
     name: yadisk.types.AsyncSessionName,
     expected_class_name: str,
-    available_async_session_names: List[str]
+    available_async_session_names: list[str]
 ) -> None:
     assert name in available_async_session_names
     assert yadisk.import_async_session(name).__name__ == expected_class_name

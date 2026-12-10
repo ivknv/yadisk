@@ -24,7 +24,6 @@ from ..exceptions import (
 )
 
 from ..types import TimeoutParameter
-from .._typing_compat import Dict, Tuple
 from .. import settings
 
 import httpx
@@ -60,8 +59,8 @@ def convert_timeout(timeout: TimeoutParameter) -> Optional[httpx.Timeout]:
 
 def convert_args_for_httpx(
     session: Union[httpx.Client, httpx.AsyncClient],
-    kwargs: Dict[str, Any]
-) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    kwargs: dict[str, Any]
+) -> tuple[dict[str, Any], dict[str, Any]]:
     request_kwargs = {
         "params": kwargs.get("params"),
         "headers": kwargs.get("headers"),

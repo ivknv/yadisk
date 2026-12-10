@@ -20,6 +20,29 @@ Changelog
 .. role:: python(code)
    :language: python
 
+* **Release 3.5.0 (2026-12-10)**
+
+  * New features:
+
+    * Added support for :code:`httpx2` (see :any:`HTTPX2Session` and
+      :any:`AsyncHTTPX2Session`)
+    * Added support for :code:`niquests` (see :any:`NiquestsSession` and
+      :any:`AsyncNiquestsSession`)
+
+  * Bug fixes:
+
+    * Fixed :any:`Client.get_auth_url()`, :any:`Client.get_code_url()` and
+      :any:`Client.get_device_code()` (and their async variants) incorrectly
+      handling string values of :code:`scope` and :code:`optional_scope`
+    * Fixed :code:`YaDiskObject.__setitem__()` raising :any:`AttributeError`
+      instead of :any:`KeyError` when given a key that is not present in the
+      object's field types
+
+  * Other changes:
+
+    * Dropped support for Python 3.8-3.10, the minimum supported version is
+      now Python 3.11
+
 * **Release 3.4.1 (2026-04-16)**
 
   * Bug fixes:

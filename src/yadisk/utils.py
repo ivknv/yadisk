@@ -19,7 +19,6 @@
 import asyncio
 from collections import defaultdict
 import inspect
-import sys
 import time
 
 from .objects import ErrorObject
@@ -28,7 +27,7 @@ from . import settings
 
 from typing import Any, Optional, Union, TypeVar
 
-from ._typing_compat import Callable, Awaitable, Dict, Tuple, Type
+from collections.abc import Callable, Awaitable
 from .types import AnyResponse
 
 __all__ = ["CaseInsensitiveDict", "async_auto_retry", "auto_retry", "get_exception"]
@@ -39,15 +38,7 @@ class _UnexpectedRequestError(YaDiskError):
     pass
 
 
-if sys.version_info >= (3, 11) and hasattr(Exception, "add_note"):
-    def _add_exception_note(exc: Exception, note: str) -> None:
-        exc.add_note(note)
-else:
-    def _add_exception_note(exc: Exception, note: str) -> None:
-        pass
-
-
-EXCEPTION_MAP: Dict[int, Dict[str, Type[YaDiskError]]] = {
+EXCEPTION_MAP: dict[int, dict[str, type[YaDiskError]]] = {
     400: defaultdict(
         lambda: BadRequestError,
         {
@@ -166,9 +157,9 @@ def auto_retry(
     func: Callable[..., T],
     n_retries: Optional[int] = None,
     retry_interval: Optional[Union[int, float]] = None,
-    args: Optional[Tuple] = None,
-    kwargs: Optional[Dict[str, Any]] = None,
-    retry_on: Tuple[Type[Exception], ...] = tuple()
+    args: Optional[tuple] = None,
+    kwargs: Optional[dict[str, Any]] = None,
+    retry_on: tuple[type[Exception], ...] = tuple()
 ) -> T:
     """
         Attempt to perform a request with automatic retries.
@@ -197,7 +188,7 @@ def auto_retry(
     if kwargs is None:
         kwargs = {}
 
-    exceptions: Tuple[Type[Exception], ...] = (RequestError, RetriableYaDiskError, *retry_on)
+    exceptions: tuple[type[Exception], ...] = (RequestError, RetriableYaDiskError, *retry_on)
 
     for i in range(n_retries + 1):
         try:
@@ -209,7 +200,7 @@ def auto_retry(
                 )
 
                 if i:
-                    _add_exception_note(e, f"Got the error after {i} retry attempts")
+                    e.add_note(f"Got the error after {i} retry attempts")
 
                 raise
 
@@ -221,16 +212,16 @@ def auto_retry(
             time.sleep(retry_interval)
 
     # This should never be reachable
-    raise AssertionError()
+    raise AssertionError()  # pragma: no cover
 
 
 async def async_auto_retry(
     func: Union[Callable[..., Any], Callable[..., Awaitable[Any]]],
     n_retries: Optional[int] = None,
     retry_interval: Optional[Union[int, float]] = None,
-    args: Optional[Tuple] = None,
-    kwargs: Optional[Dict[str, Any]] = None,
-    retry_on: Tuple[Type[Exception], ...] = tuple()
+    args: Optional[tuple] = None,
+    kwargs: Optional[dict[str, Any]] = None,
+    retry_on: tuple[type[Exception], ...] = tuple()
 ) -> Any:
     """
         Attempt to perform a request with automatic retries.
@@ -264,7 +255,7 @@ async def async_auto_retry(
     # Suppress false type hint errors
     callback: Any = func
 
-    exceptions: Tuple[Type[Exception], ...] = (RequestError, RetriableYaDiskError, *retry_on)
+    exceptions: tuple[type[Exception], ...] = (RequestError, RetriableYaDiskError, *retry_on)
 
     for i in range(n_retries + 1):
         try:
@@ -279,7 +270,7 @@ async def async_auto_retry(
                 )
 
                 if i:
-                    _add_exception_note(e, f"Got the error after {i} retry attempts")
+                    e.add_note(f"Got the error after {i} retry attempts")
 
                 raise
 
@@ -291,7 +282,7 @@ async def async_auto_retry(
             await asyncio.sleep(retry_interval)
 
     # This should never be reachable
-    raise AssertionError()
+    raise AssertionError()  # pragma: no cover
 
 
 class CaseInsensitiveDict(dict):

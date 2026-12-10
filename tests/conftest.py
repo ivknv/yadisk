@@ -3,12 +3,12 @@
 import inspect
 import posixpath
 import os
+from collections.abc import Generator, AsyncGenerator
 
 from .test_session import TestSession, AsyncTestSession
 from .disk_gateway import BackgroundGatewayThread
 
 import yadisk
-from yadisk._typing_compat import Generator, AsyncGenerator
 
 import pytest
 
@@ -146,7 +146,7 @@ def record_or_replay(
         yield
 
 
-@pytest.fixture(scope="class", params=["requests", "httpx", "pycurl"])
+@pytest.fixture(scope="class", params=["requests", "niquests", "httpx", "httpx2", "pycurl"])
 def client(
     request: pytest.FixtureRequest,
     gateway_host: str,
@@ -192,7 +192,7 @@ def client(
         yield client
 
 
-@pytest.fixture(scope="class", params=["aiohttp", "httpx"])
+@pytest.fixture(scope="class", params=["aiohttp", "httpx", "httpx2", "niquests"])
 async def async_client(
     request: pytest.FixtureRequest,
     gateway_host: str,

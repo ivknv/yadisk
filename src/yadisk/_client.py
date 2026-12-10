@@ -19,7 +19,6 @@
 from pathlib import PurePosixPath
 import posixpath
 import time
-from urllib.parse import urlencode
 
 from ._api import *
 
@@ -45,7 +44,7 @@ from ._import_session import import_session
 from . import settings
 
 from typing import Any, Optional, Union, Literal
-from ._typing_compat import Callable, Generator, Dict, List, Type
+from collections.abc import Callable, Generator, Iterable
 from .types import (
     OpenFileCallback, FileOrPath, FileOrPathDestination, OperationStatus, PublicSettings,
     SessionFactory, SessionName
@@ -58,7 +57,7 @@ from ._client_common import (
     _validate_link_response, _validate_get_type_response
 )
 
-from ._common import remove_path_scheme
+from ._common import remove_path_scheme, get_auth_url
 
 __all__ = ["Client"]
 
@@ -202,6 +201,7 @@ class Client:
                           * :code:`"httpx"` - :any:`HTTPXSession`
                           * :code:`"pycurl"` - :any:`PycURLSession`
                           * :code:`"requests"` - :any:`RequestsSession`
+                          * :code:`"niquests"` - :any:`NiquestsSession`
 
         :param open_file: `None` or a function that opens a file for reading or
                           writing (:code:`open()` by default)
@@ -241,7 +241,7 @@ class Client:
     id: str
     secret: str
     token: str
-    default_args: Dict[str, Any]
+    default_args: dict[str, Any]
     session: Session
     open_file: OpenFileCallback
 
@@ -252,7 +252,7 @@ class Client:
                  secret: str = "",
                  token:  str = "",
                  *,
-                 default_args:    Optional[Dict[str, Any]] = None,
+                 default_args:    Optional[dict[str, Any]] = None,
                  session:         Optional[Union[Session, SessionName]] = None,
                  open_file:       Optional[OpenFileCallback] = None,
                  session_factory: Optional[SessionFactory] = None) -> None:
@@ -306,7 +306,7 @@ class Client:
 
     def _maybe_wait(
         self,
-        request_class: Type[APIRequest],
+        request_class: type[APIRequest],
         /,
         *args,
         wait: bool = True,
@@ -352,17 +352,17 @@ class Client:
 
     def get_auth_url(
         self,
-        type:                  Union[Literal["code"], Literal["token"]],
-        device_id:             Optional[str] = None,
-        device_name:           Optional[str] = None,
-        redirect_uri:          Optional[str] = None,
-        login_hint:            Optional[str] = None,
-        scope:                 Optional[str] = None,
-        optional_scope:        Optional[str] = None,
+        type:                  Literal["code"] | Literal["token"],
+        device_id:             str | None = None,
+        device_name:           str | None = None,
+        redirect_uri:          str | None = None,
+        login_hint:            str | None = None,
+        scope:                 str | Iterable[str] | None = None,
+        optional_scope:        str | Iterable[str] | None = None,
         force_confirm:         bool = True,
-        state:                 Optional[str] = None,
-        code_challenge:        Optional[str] = None,
-        code_challenge_method: Optional[Union[Literal["plain"], Literal["S256"]]] = None,
+        state:                 str | None = None,
+        code_challenge:        str | None = None,
+        code_challenge_method: Literal["plain"] | Literal["S256"] | None = None,
         display:               None = None
     ) -> str:
         """
@@ -377,8 +377,8 @@ class Client:
                                  is used
             :param display: doesn't do anything, kept for compatibility
             :param login_hint: username or email for the account the token is being requested for
-            :param scope: `str`, list of permissions for the application
-            :param optional_scope: `str`, list of optional permissions for the application
+            :param scope: `str`, a list of strings or None, list of permissions for the application
+            :param optional_scope: `str`, a list of strings or None, list of optional permissions for the application
             :param force_confirm: if True, user will be required to confirm access to the account
                                   even if the user has already granted access for the application
             :param state: The state string, which Yandex.OAuth returns without any changes (<= 1024 characters)
@@ -395,57 +395,34 @@ class Client:
             :returns: authentication URL
         """
 
-        if type not in ("code", "token"):
-            raise ValueError("type must be either 'code' or 'token'")
-
-        if code_challenge_method not in (None, "plain", "S256"):
-            raise ValueError("code_challenge_method must be either 'plain' or 'S256'")
-
-        params = {"response_type": type,
-                  "client_id":     self.id,
-                  "force_confirm": "yes" if force_confirm else "no"}
-
-        if device_id is not None:
-            params["device_id"] = device_id
-
-        if device_name is not None:
-            params["device_name"] = device_name
-
-        if redirect_uri is not None:
-            params["redirect_uri"] = redirect_uri
-
-        if login_hint is not None:
-            params["login_hint"] = login_hint
-
-        if scope is not None:
-            params["scope"] = " ".join(scope)
-
-        if optional_scope is not None:
-            params["optional_scope"] = " ".join(optional_scope)
-
-        if state is not None:
-            params["state"] = state
-
-        if code_challenge is not None:
-            params["code_challenge"] = code_challenge
-
-        if code_challenge_method is not None:
-            params["code_challenge_method"] = code_challenge_method
-
-        return "https://oauth.yandex.ru/authorize?" + urlencode(params)
+        return get_auth_url(
+            self.id,
+            type,
+            device_id=device_id,
+            device_name=device_name,
+            redirect_uri=redirect_uri,
+            login_hint=login_hint,
+            scope=scope,
+            optional_scope=optional_scope,
+            force_confirm=force_confirm,
+            state=state,
+            code_challenge=code_challenge,
+            code_challenge_method=code_challenge_method,
+            display=display,
+        )
 
     def get_code_url(
         self,
-        device_id:             Optional[str] = None,
-        device_name:           Optional[str] = None,
-        redirect_uri:          Optional[str] = None,
-        login_hint:            Optional[str] = None,
-        scope:                 Optional[str] = None,
-        optional_scope:        Optional[str] = None,
+        device_id:             str | None = None,
+        device_name:           str | None = None,
+        redirect_uri:          str | None = None,
+        login_hint:            str | None = None,
+        scope:                 str | Iterable[str] | None = None,
+        optional_scope:        str | Iterable[str] | None = None,
         force_confirm:         bool = True,
-        state:                 Optional[str] = None,
-        code_challenge:        Optional[str] = None,
-        code_challenge_method: Optional[Union[Literal["plain"], Literal["S256"]]] = None,
+        state:                 str | None = None,
+        code_challenge:        str | None = None,
+        code_challenge_method: Literal["plain"] | Literal["S256"] | None = None,
         display:               None = None
     ) -> str:
         """
@@ -460,8 +437,8 @@ class Client:
                                  is used
             :param display: doesn't do anything, kept for compatibility
             :param login_hint: username or email for the account the token is being requested for
-            :param scope: `str`, list of permissions for the application
-            :param optional_scope: `str`, list of optional permissions for the application
+            :param scope: `str`, a list of strings or None, list of permissions for the application
+            :param optional_scope: `str`, a list of strings or None, list of optional permissions for the application
             :param force_confirm: if True, user will be required to confirm access to the account
                                   even if the user has already granted access for the application
             :param state: The state string, which Yandex.OAuth returns without any changes (<= 1024 characters)
@@ -503,15 +480,17 @@ class Client:
 
             :param device_id: unique device ID (between 6 and 50 characters)
             :param device_name: device name, should not be longer than 100 characters
-            :param scope: `str`, list of permissions for the application
-            :param optional_scope: `str`, list of optional permissions for the application
+            :param scope: `str`, a list of strings or None, list of permissions for the application
+            :param optional_scope: `str`, a list of strings or None, list of optional permissions for the application
             :param timeout: `float` or `tuple`, request timeout
             :param headers: `dict` or `None`, additional request headers
             :param n_retries: `int`, maximum number of retries
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -540,7 +519,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -577,7 +558,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -613,7 +596,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -652,7 +637,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -686,7 +673,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -725,7 +714,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -761,7 +752,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -795,7 +788,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -817,7 +812,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -840,7 +837,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -865,7 +864,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -896,7 +897,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -930,7 +933,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -985,7 +990,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1085,8 +1092,8 @@ class Client:
 
                 if iterator_factory is not None:
                     payload = iterator_factory()
-                elif file.seekable():
-                    file.seek(file_position)
+                elif file.seekable(): # pyright: ignore[reportOptionalMemberAccess]
+                    file.seek(file_position) # pyright: ignore[reportOptionalMemberAccess]
                     payload = file
                 else:
                     # requests will try to seek the file to determine the payload size
@@ -1129,7 +1136,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1166,7 +1175,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1188,7 +1199,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1319,7 +1332,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1355,7 +1370,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
         """
@@ -1384,7 +1401,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1423,7 +1442,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1459,7 +1480,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1510,7 +1533,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1544,7 +1569,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1583,7 +1610,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1638,7 +1667,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1690,7 +1721,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1743,7 +1776,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1803,7 +1838,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1844,7 +1881,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1877,7 +1916,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1911,7 +1952,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1942,7 +1985,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -1974,7 +2019,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2022,7 +2069,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2075,7 +2124,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2110,7 +2161,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2146,7 +2199,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2171,7 +2226,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2195,7 +2252,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2221,7 +2280,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2257,7 +2318,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2281,7 +2344,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2304,7 +2369,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2329,7 +2396,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2359,7 +2428,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2400,7 +2471,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2456,7 +2529,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2477,7 +2552,7 @@ class Client:
 
         return PatchRequest(self.session, path, properties, **kwargs).send(yadisk=self)
 
-    def _get_files_some(self, **kwargs) -> List["SyncResourceObject"]:
+    def _get_files_some(self, **kwargs) -> list["SyncResourceObject"]:
         response: "SyncFilesResourceListObject" = FilesRequest(
             self.session, **kwargs).send(yadisk=self)
 
@@ -2509,7 +2584,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2555,7 +2632,7 @@ class Client:
 
             kwargs["offset"] += kwargs["limit"]
 
-    def get_last_uploaded(self, **kwargs) -> List["SyncResourceObject"]:
+    def get_last_uploaded(self, **kwargs) -> list["SyncResourceObject"]:
         """
             Get the list of latest uploaded files sorted by upload date.
 
@@ -2570,7 +2647,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2620,7 +2699,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2661,7 +2742,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2703,7 +2786,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2733,7 +2818,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
@@ -2780,7 +2867,9 @@ class Client:
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
+            :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 

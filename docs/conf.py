@@ -37,8 +37,9 @@ extensions = ['sphinx.ext.autodoc',
 
 intersphinx_mapping = {"python": ("https://docs.python.org/3", None),
                        "requests": ("https://requests.readthedocs.io/en/latest", None),
+                       "niquests": ("https://niquests.readthedocs.io/en/latest", None),
                        "aiohttp": ("https://docs.aiohttp.org/en/stable", None),
-                       "pycurl": ("http://pycurl.io/docs/latest", None)}
+                       "pycurl": ("http://pycurl.github.io/docs/latest", None)}
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
@@ -62,7 +63,7 @@ author = 'Ivan Konovalov'
 # built documents.
 #
 # The short X.Y version.
-version = '3.4.1'
+version = "3.5.0"
 # The full version, including alpha/beta/rc tags.
 release = version
 
@@ -127,7 +128,7 @@ htmlhelp_basename = 'YaDiskdoc'
 
 # -- Options for LaTeX output ---------------------------------------------
 
-latex_elements = {
+latex_elements: dict = {
     # The paper size ('letterpaper' or 'a4paper').
     #
     # 'papersize': 'letterpaper',
