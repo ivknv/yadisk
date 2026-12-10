@@ -212,7 +212,7 @@ def auto_retry(
             time.sleep(retry_interval)
 
     # This should never be reachable
-    raise AssertionError()
+    raise AssertionError()  # pragma: no cover
 
 
 async def async_auto_retry(
@@ -282,7 +282,7 @@ async def async_auto_retry(
             await asyncio.sleep(retry_interval)
 
     # This should never be reachable
-    raise AssertionError()
+    raise AssertionError()  # pragma: no cover
 
 
 class CaseInsensitiveDict(dict):
