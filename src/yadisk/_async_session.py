@@ -60,7 +60,7 @@ class AsyncResponse:
 
             :returns: `dict`, `list`, `str`, `int`, `float` or `None`
         """
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
 
     async def download(self, consume_callback: AsyncConsumeCallback) -> None:
         """
@@ -75,7 +75,7 @@ class AsyncResponse:
 
             :raises RequestError: could not receive the response's body
         """
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
 
     async def get_exception(self) -> "YaDiskError":
         """
@@ -100,7 +100,7 @@ class AsyncResponse:
             .. note::
                This is an abstract method that needs to be implemented.
         """
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
 
     async def __aenter__(self: _Self) -> _Self:
         return self
@@ -153,7 +153,7 @@ class AsyncSession:
 
             :returns: :any:`Response`, response object
         """
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
 
     async def close(self) -> None:
         """
@@ -162,7 +162,7 @@ class AsyncSession:
             .. note::
                This is an abstract method that needs to be implemented.
         """
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
 
     async def __aenter__(self: _Self) -> _Self:
         return self

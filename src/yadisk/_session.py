@@ -58,7 +58,7 @@ class Response:
 
             :returns: `dict`, `list`, `str`, `int`, `float` or `None`
         """
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
 
     def download(self, consume_callback: ConsumeCallback) -> None:
         """
@@ -72,7 +72,7 @@ class Response:
 
             :raises RequestError: could not receive the response's body
         """
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
 
     def get_exception(self) -> YaDiskError:
         """
@@ -97,7 +97,7 @@ class Response:
             .. note::
                This is an abstract method that needs to be implemented.
         """
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
 
     def __enter__(self: _Self) -> _Self:
         return self
@@ -148,7 +148,7 @@ class Session:
 
             :returns: :any:`Response`, response object
         """
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
 
     def close(self) -> None:
         """
@@ -157,7 +157,7 @@ class Session:
             .. note::
                This is an abstract method that needs to be implemented.
         """
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
 
     def __enter__(self: _Self) -> _Self:
         return self

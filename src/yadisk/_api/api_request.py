@@ -280,4 +280,4 @@ class APIRequest(object):
             :returns: processed response, can be anything
         """
 
-        raise NotImplementedError
+        raise NotImplementedError  # pragma: no cover
