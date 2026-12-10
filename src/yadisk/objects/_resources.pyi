@@ -230,6 +230,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceObject":
@@ -253,6 +254,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncPublicResourceObject":
@@ -271,6 +273,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -289,6 +292,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
@@ -307,6 +311,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -325,6 +330,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -350,6 +356,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncResourceObject, None, None]:
@@ -374,6 +381,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncPublicResourceObject, None, None]:
@@ -394,6 +402,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs) -> str:
         ...
@@ -414,6 +423,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> ResourceUploadLinkObject:
@@ -435,6 +445,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceLinkObject":
@@ -456,6 +467,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "OperationLinkObject":
@@ -474,6 +486,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
@@ -493,6 +506,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceLinkObject":
@@ -513,6 +527,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceLinkObject":
@@ -532,6 +547,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceObject":
@@ -552,6 +568,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceObject":
@@ -573,6 +590,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceLinkObject":
@@ -592,6 +610,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncResourceLinkObject":
@@ -610,6 +629,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
@@ -627,6 +647,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
@@ -647,6 +668,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
@@ -666,6 +688,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
@@ -685,6 +708,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
@@ -704,6 +728,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
@@ -728,6 +753,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -752,6 +778,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Optional[SyncOperationLinkObject]:
@@ -777,6 +804,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -802,6 +830,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
@@ -828,6 +857,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -854,6 +884,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
@@ -879,6 +910,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -904,6 +936,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
@@ -930,6 +963,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -956,6 +990,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
@@ -981,6 +1016,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -1006,6 +1042,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
@@ -1032,6 +1069,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -1058,6 +1096,7 @@ class ResourceObjectMethodsMixin:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
@@ -1084,6 +1123,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceObject":
         ...
@@ -1106,6 +1146,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncPublicResourceObject":
         ...
@@ -1123,6 +1164,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -1140,6 +1182,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -1157,6 +1200,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -1174,6 +1218,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -1198,6 +1243,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncGenerator[AsyncResourceObject, None]:
         # This line here is needed so that the type checker knows that this is
@@ -1223,6 +1269,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncGenerator[AsyncPublicResourceObject, None]:
         # This line here is needed so that the type checker knows that this is
@@ -1244,6 +1291,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -1264,6 +1312,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> ResourceUploadLinkObject:
         ...
@@ -1284,6 +1333,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceLinkObject":
         ...
@@ -1307,6 +1357,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncOperationLinkObject":
         ...
@@ -1324,6 +1375,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -1342,6 +1394,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceLinkObject":
         ...
@@ -1361,6 +1414,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceLinkObject":
         ...
@@ -1379,6 +1433,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceObject":
         ...
@@ -1398,6 +1453,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceObject":
         ...
@@ -1418,6 +1474,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceLinkObject":
         ...
@@ -1436,6 +1493,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceLinkObject":
         ...
@@ -1453,6 +1511,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
         ...
@@ -1469,6 +1528,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
         ...
@@ -1488,6 +1548,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
         ...
@@ -1506,6 +1567,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "PublicSettingsObject":
         ...
@@ -1524,6 +1586,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceLinkObject":
         ...
@@ -1542,6 +1605,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncResourceLinkObject":
         ...
@@ -1565,6 +1629,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -1588,6 +1653,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Optional[AsyncOperationLinkObject]:
         ...
@@ -1612,6 +1678,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -1636,6 +1703,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -1661,6 +1729,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -1686,6 +1755,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -1710,6 +1780,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -1734,6 +1805,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -1759,6 +1831,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -1784,6 +1857,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -1808,6 +1882,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -1832,6 +1907,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -1857,6 +1933,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -1882,6 +1959,7 @@ class AsyncResourceObjectMethodsMixin:
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -2120,6 +2198,7 @@ class SyncTrashResourceObject(TrashResourceObject):
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> "SyncTrashResourceObject":
@@ -2138,6 +2217,7 @@ class SyncTrashResourceObject(TrashResourceObject):
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -2156,6 +2236,7 @@ class SyncTrashResourceObject(TrashResourceObject):
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
@@ -2174,6 +2255,7 @@ class SyncTrashResourceObject(TrashResourceObject):
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -2192,6 +2274,7 @@ class SyncTrashResourceObject(TrashResourceObject):
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -2217,6 +2300,7 @@ class SyncTrashResourceObject(TrashResourceObject):
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncTrashResourceObject, None, None]:
@@ -2241,6 +2325,7 @@ class SyncTrashResourceObject(TrashResourceObject):
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -2265,6 +2350,7 @@ class SyncTrashResourceObject(TrashResourceObject):
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Optional[SyncOperationLinkObject]:
@@ -2290,6 +2376,7 @@ class SyncTrashResourceObject(TrashResourceObject):
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -2315,6 +2402,7 @@ class SyncTrashResourceObject(TrashResourceObject):
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
@@ -2341,6 +2429,7 @@ class SyncTrashResourceObject(TrashResourceObject):
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -2367,6 +2456,7 @@ class SyncTrashResourceObject(TrashResourceObject):
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
@@ -2401,6 +2491,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> "AsyncTrashResourceObject":
         ...
@@ -2418,6 +2509,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -2435,6 +2527,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> str:
         ...
@@ -2452,6 +2545,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -2469,6 +2563,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> bool:
         ...
@@ -2493,6 +2588,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncGenerator[AsyncTrashResourceObject, None]:
         # This line here is needed so that the type checker knows that this is
@@ -2518,6 +2614,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -2541,6 +2638,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Optional[AsyncOperationLinkObject]:
         ...
@@ -2565,6 +2663,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -2589,6 +2688,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...
@@ -2614,6 +2714,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> AsyncOperationLinkObject:
         ...
@@ -2639,6 +2740,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
         aiohttp_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
     ) -> Union[AsyncResourceLinkObject, AsyncOperationLinkObject]:
         ...

@@ -14,6 +14,9 @@ Synchronous Implementations
 .. autoclass:: yadisk.sessions.requests_session.RequestsSession
    :show-inheritance:
 
+.. autoclass:: yadisk.sessions.niquests_session.NiquestsSession
+   :show-inheritance:
+
 .. autoclass:: yadisk.sessions.httpx_session.HTTPXSession
    :show-inheritance:
 
@@ -33,6 +36,9 @@ Asynchronous Implementations
    :show-inheritance:
 
 .. autoclass:: yadisk.sessions.async_httpx2_session.AsyncHTTPX2Session
+   :show-inheritance:
+
+.. autoclass:: yadisk.sessions.async_niquests_session.AsyncNiquestsSession
    :show-inheritance:
 
 Importing Session Classes

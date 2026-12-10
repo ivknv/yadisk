@@ -41,6 +41,7 @@ httpx          = ["httpx"]
 httpx2         = ["httpx2"]
 pycurl         = ["pycurl"]
 requests       = ["requests"]
+niquests       = ["niquests"]
 
 [project.urls]
 "Source code" = "https://github.com/ivknv/yadisk"
@@ -49,7 +50,7 @@ requests       = ["requests"]
 "Bug tracker" = "https://github.com/ivknv/yadisk/issues"
 
 [dependency-groups]
-all-extras = ["yadisk[async_files,aiohttp,httpx,httpx2,pycurl,requests]"]
+all-extras = ["yadisk[async_files,aiohttp,httpx,httpx2,pycurl,requests,niquests]"]
 test = [
     { include-group = "all-extras" },
     "pytest>=9.2.0",

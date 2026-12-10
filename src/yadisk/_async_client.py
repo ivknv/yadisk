@@ -260,6 +260,8 @@ class AsyncClient:
 
                           * :code:`"aiohttp"` - :any:`AIOHTTPSession`
                           * :code:`"httpx"` - :any:`AsyncHTTPXSession`
+                          * :code:`"httpx2"` - :any:`AsyncHTTPX2Session`
+                          * :code:`"niquests"` - :any:`AsyncNiquestsSession`
 
         :param open_file: `None` or an async function that opens a file for
                            reading or writing (:code:`aiofiles.open()` by default)
@@ -553,6 +555,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises InvalidClientError: invalid client ID or client secret
@@ -581,6 +584,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises BadVerificationCodeError: confirmation code has invalid format
@@ -619,6 +623,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises AuthorizationPendingError: user has not authorized the application yet
@@ -655,6 +660,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises InvalidGrantError: invalid or expired refresh token or it
@@ -694,6 +700,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises InvalidGrantError: specified token doesn't belong to this application
@@ -733,6 +740,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -769,6 +777,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -801,6 +810,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -823,6 +833,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -846,6 +857,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -871,6 +883,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -907,6 +920,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -942,6 +956,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -999,6 +1014,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -1145,6 +1161,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -1180,6 +1197,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises InsufficientStorageError: cannot upload file due to lack of storage space
@@ -1205,6 +1223,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1327,6 +1346,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1361,6 +1381,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
         """
 
@@ -1398,6 +1419,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1437,6 +1459,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -1473,6 +1496,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises DirectoryExistsError: destination path already exists
@@ -1518,6 +1542,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :returns: `bool`
@@ -1562,6 +1587,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1598,6 +1624,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -1637,6 +1664,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1691,6 +1719,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1745,6 +1774,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1798,6 +1828,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1858,6 +1889,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1899,6 +1931,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1934,6 +1967,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1968,6 +2002,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -1999,6 +2034,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2031,6 +2067,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2079,6 +2116,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2127,6 +2165,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2164,6 +2203,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2200,6 +2240,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2226,6 +2267,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2250,6 +2292,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2276,6 +2319,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2312,6 +2356,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2337,6 +2382,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2360,6 +2406,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2385,6 +2432,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2415,6 +2463,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2456,6 +2505,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2513,6 +2563,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2572,6 +2623,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2634,6 +2686,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ForbiddenError: application doesn't have enough rights for this request
@@ -2691,6 +2744,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises ParentNotFoundError: parent directory doesn't exist
@@ -2732,6 +2786,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2776,6 +2831,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises PathNotFoundError: resource was not found on Disk
@@ -2805,6 +2861,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises OperationNotFoundError: requested operation was not found
@@ -2854,6 +2911,7 @@ class AsyncClient:
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises OperationNotFoundError: requested operation was not found

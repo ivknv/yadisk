@@ -29,13 +29,15 @@ sessions = {
     "httpx":    ("sessions.httpx_session",    "HTTPXSession"),
     "httpx2":   ("sessions.httpx2_session",   "HTTPX2Session"),
     "pycurl":   ("sessions.pycurl_session",   "PycURLSession"),
-    "requests": ("sessions.requests_session", "RequestsSession")
+    "requests": ("sessions.requests_session", "RequestsSession"),
+    "niquests": ("sessions.niquests_session", "NiquestsSession")
 }
 
 async_sessions = {
-    "aiohttp": ("sessions.aiohttp_session",      "AIOHTTPSession"),
-    "httpx":   ("sessions.async_httpx_session",  "AsyncHTTPXSession"),
-    "httpx2":  ("sessions.async_httpx2_session", "AsyncHTTPX2Session"),
+    "aiohttp":  ("sessions.aiohttp_session",        "AIOHTTPSession"),
+    "httpx":    ("sessions.async_httpx_session",    "AsyncHTTPXSession"),
+    "httpx2":   ("sessions.async_httpx2_session",   "AsyncHTTPX2Session"),
+    "niquests": ("sessions.async_niquests_session", "AsyncNiquestsSession")
 }
 
 
@@ -49,6 +51,7 @@ def import_session(name: "SessionName") -> type["Session"]:
           * :code:`"httpx2"` - :any:`HTTPX2Session`
           * :code:`"pycurl"` - :any:`PycURLSession`
           * :code:`"requests"` - :any:`RequestsSession`
+          * :code:`"niquests"` - :any:`NiquestsSession`
 
         :param name: `str`, session name
 
@@ -80,6 +83,7 @@ def import_async_session(name: "AsyncSessionName") -> type["AsyncSession"]:
           * :code:`"aiohttp"` - :any:`AIOHTTPSession`
           * :code:`"httpx"` - :any:`AsyncHTTPXSession`
           * :code:`"httpx2"` - :any:`AsyncHTTPX2Session`
+          * :code:`"niquests"` - :any:`AsyncNiquestsSession`
 
         :raises ImportError: could not import module
         :raises ValueError: unknown name

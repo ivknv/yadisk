@@ -91,6 +91,7 @@ class SyncOperationLinkObject(OperationLinkObject):
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
@@ -126,6 +127,7 @@ class SyncOperationLinkObject(OperationLinkObject):
             :param retry_interval: delay between retries in seconds
             :param retry_on: `tuple`, additional exception classes to retry on
             :param requests_args: `dict`, additional parameters for :any:`RequestsSession`
+            :param niquests_args: `dict`, additional parameters for :any:`NiquestsSession`
             :param httpx_args: `dict`, additional parameters for :any:`HTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`HTTPX2Session`
             :param curl_options: `dict`, additional options for :any:`PycURLSession`
@@ -171,6 +173,7 @@ class AsyncOperationLinkObject(OperationLinkObject):
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises OperationNotFoundError: requested operation was not found
@@ -205,6 +208,7 @@ class AsyncOperationLinkObject(OperationLinkObject):
             :param aiohttp_args: `dict`, additional parameters for :any:`AIOHTTPSession`
             :param httpx_args: `dict`, additional parameters for :any:`AsyncHTTPXSession`
             :param httpx2_args: `dict`, additional parameters for :any:`AsyncHTTPX2Session`
+            :param niquests_args: `dict`, additional parameters for :any:`AsyncNiquestsSession`
             :param kwargs: any other parameters, accepted by :any:`Session.send_request()`
 
             :raises OperationNotFoundError: requested operation was not found

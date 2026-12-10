@@ -20,6 +20,7 @@ def available_async_session_names() -> list[str]:
     "name, expected_class_name",
     [
         ("requests", "RequestsSession"),
+        ("niquests", "NiquestsSession"),
         ("httpx", "HTTPXSession"),
         ("httpx2", "HTTPX2Session"),
         ("pycurl", ("PycURLSession"))]
@@ -38,7 +39,8 @@ def test_import_session(
     [
         ("aiohttp", "AIOHTTPSession"),
         ("httpx", "AsyncHTTPXSession"),
-        ("httpx2", "AsyncHTTPX2Session")
+        ("httpx2", "AsyncHTTPX2Session"),
+        ("niquests", "AsyncNiquestsSession")
     ]
 )
 def test_import_async_session(

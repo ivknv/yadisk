@@ -37,6 +37,7 @@ extensions = ['sphinx.ext.autodoc',
 
 intersphinx_mapping = {"python": ("https://docs.python.org/3", None),
                        "requests": ("https://requests.readthedocs.io/en/latest", None),
+                       "niquests": ("https://niquests.readthedocs.io/en/latest", None),
                        "aiohttp": ("https://docs.aiohttp.org/en/stable", None),
                        "pycurl": ("http://pycurl.github.io/docs/latest", None)}
 

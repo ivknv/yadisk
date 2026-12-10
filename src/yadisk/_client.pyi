@@ -109,6 +109,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> DeviceCodeObject: ...
@@ -129,6 +130,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> TokenObject:
@@ -149,6 +151,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> TokenObject:
@@ -167,6 +170,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> TokenObject:
@@ -185,6 +189,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> TokenRevokeStatusObject:
@@ -203,6 +208,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -221,6 +227,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> DiskInfoObject:
@@ -245,6 +252,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceObject:
@@ -263,6 +271,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -281,6 +290,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
@@ -299,6 +309,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -317,6 +328,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -342,6 +354,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncResourceObject, None, None]:
@@ -362,6 +375,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
@@ -383,6 +397,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> ResourceUploadLinkObject:
@@ -404,6 +419,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
@@ -423,6 +439,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> None:
@@ -441,6 +458,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
@@ -460,6 +478,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
@@ -479,6 +498,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> None:
@@ -504,6 +524,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -529,6 +550,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Optional[SyncOperationLinkObject]:
@@ -548,6 +570,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
@@ -567,6 +590,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
@@ -591,6 +615,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncTrashResourceObject:
@@ -609,6 +634,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -635,6 +661,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -661,6 +688,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
@@ -687,6 +715,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -713,6 +742,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
@@ -739,6 +769,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -765,6 +796,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
@@ -791,6 +823,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -817,6 +850,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
@@ -841,6 +875,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -865,6 +900,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Optional[SyncOperationLinkObject]:
@@ -886,6 +922,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
@@ -905,6 +942,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceLinkObject:
@@ -923,6 +961,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> PublicSettingsObject:
@@ -940,6 +979,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> PublicAvailableSettingsObject:
@@ -958,6 +998,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> None:
@@ -985,6 +1026,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -1012,6 +1054,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Union[SyncResourceLinkObject, SyncOperationLinkObject]:
@@ -1037,6 +1080,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncPublicResourceObject:
@@ -1062,6 +1106,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -1088,6 +1133,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncPublicResourceObject, None, None]:
@@ -1107,6 +1153,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
@@ -1126,6 +1173,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -1145,6 +1193,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -1170,6 +1219,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncTrashResourceObject, None, None]:
@@ -1188,6 +1238,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
@@ -1206,6 +1257,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -1224,6 +1276,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> bool:
@@ -1246,6 +1299,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncPublicResourcesListObject:
@@ -1269,6 +1323,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncPublicResourceObject, None, None]:
@@ -1289,6 +1344,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncResourceObject:
@@ -1313,6 +1369,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> Generator[SyncResourceObject, None, None]:
@@ -1334,6 +1391,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> list[SyncResourceObject]:
@@ -1358,6 +1416,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncOperationLinkObject:
@@ -1376,6 +1435,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> str:
@@ -1396,6 +1456,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> SyncPublicResourceLinkObject:
@@ -1414,6 +1475,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> OperationStatus:
@@ -1434,6 +1496,7 @@ class Client:
         requests_args: Optional[dict[str, Any]] = None,
         httpx_args: Optional[dict[str, Any]] = None,
         httpx2_args: Optional[dict[str, Any]] = None,
+        niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
     ) -> None:
