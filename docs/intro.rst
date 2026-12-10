@@ -1,7 +1,7 @@
 Introduction
 ============
 
-YaDisk is a Yandex.Disk REST API client library.
+yadisk is a Yandex.Disk REST API client library.
 
 Installation
 ************
@@ -12,7 +12,9 @@ asynchronous API.
 The following HTTP client libraries are currently supported:
 
 * :code:`requests` (used by default for synchronous API)
-* :code:`httpx` (both synchronous and asynchronous, used by default for asynchronous API)
+* :code:`niquests` (synchronous / asynchronous API)
+* :code:`httpx` (synchronous / asynchronous API, used by default for asynchronous API)
+* :code:`httpx2` (synchronous / asynchronous API)
 * :code:`aiohttp` (asynchronous only)
 * :code:`pycurl` (synchronous only)
 

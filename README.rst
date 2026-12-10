@@ -1,4 +1,4 @@
-YaDisk
+yadisk
 ======
 
 .. |RTD Badge| image:: https://img.shields.io/readthedocs/yadisk.svg
@@ -25,7 +25,7 @@ YaDisk
 
 `English version of this document`_
 
-YaDisk - это библиотека-клиент REST API Яндекс.Диска.
+yadisk - это библиотека-клиент REST API Яндекс.Диска.
 
 .. _Read the Docs (EN): https://yadisk.readthedocs.io
 .. _Read the Docs (RU): https://yadisk.readthedocs.io/ru/latest
@@ -43,7 +43,9 @@ YaDisk - это библиотека-клиент REST API Яндекс.Диск
 На данный момент поддерживаются следующие HTTP библиотеки:
 
 * :code:`requests` (используется по умолчанию для синхронного API)
-* :code:`httpx` (синхронный и асинхронный API, используется по умолчанию для асинхронного API)
+* :code:`niquests` (синхронный / асинхронный API)
+* :code:`httpx` (синхронный / асинхронный API, используется по умолчанию для асинхронного API)
+* :code:`httpx2` (синхронный / асинхронный API)
 * :code:`aiohttp` (асинхронный API)
 * :code:`pycurl` (синхронный API)
 
@@ -186,6 +188,30 @@ YaDisk - это библиотека-клиент REST API Яндекс.Диск
 .. _Руководство по миграции: https://yadisk.readthedocs.io/ru/latest/migration_guide.html
 .. _PR #57: https://github.com/ivknv/yadisk/pull/57
 .. _issue #62: https://github.com/ivknv/yadisk/issues/62
+
+* **Release 3.5.0 (2026-12-10)**
+
+  * Нововведения:
+
+    * Добавлена поддержка :code:`httpx2` (см. :code:`HTTPX2Session` и
+      :code:`AsyncHTTPX2Session`)
+    * Добавлена поддержка :code:`niquests` (см. :code:`NiquestsSession` и
+      :code:`AsyncNiquestsSession`)
+
+  * Исправления:
+
+    * Исправлена некорректная обработка строковых значений :code:`scope` и
+      :code:`optional_scope` в :code:`Client.get_auth_url()`,
+      :code:`Client.get_code_url()` и :code:`Client.get_device_code()` (и их
+      асинхронных вариантах)
+    * Исправлена ошибка, когда :code:`YaDiskObject.__setitem__()` вызывал
+      :code:`AttributeError` вместо :code:`KeyError` при передаче ключа,
+      отсутствующего в типах полей объекта
+
+  * Другие изменения:
+
+    * Прекращена поддержка Python 3.8-3.10, минимальная поддерживаемая версия
+      теперь Python 3.11
 
 * **Release 3.4.1 (2026-04-16)**
 

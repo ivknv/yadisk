@@ -1,4 +1,4 @@
-YaDisk
+yadisk
 ======
 
 .. |RTD Badge| image:: https://img.shields.io/readthedocs/yadisk.svg
@@ -21,7 +21,7 @@ YaDisk
 
 |RTD Badge| |CI Badge| |PyPI Badge| |Python Version Badge| |Coverage Badge|
 
-YaDisk is a Yandex.Disk REST API client library.
+yadisk is a Yandex.Disk REST API client library.
 
 .. _Read the Docs (EN): https://yadisk.readthedocs.io
 .. _Read the Docs (RU): https://yadisk.readthedocs.io/ru/latest
@@ -39,7 +39,9 @@ asynchronous API.
 The following HTTP client libraries are currently supported:
 
 * :code:`requests` (used by default for synchronous API)
-* :code:`httpx` (both synchronous and asynchronous, used by default for asynchronous API)
+* :code:`niquests` (synchronous / asynchronous API)
+* :code:`httpx` (synchronous / asynchronous API, used by default for asynchronous API)
+* :code:`httpx2` (synchronous / asynchronous API)
 * :code:`aiohttp` (asynchronous only)
 * :code:`pycurl` (synchronous only)
 
@@ -63,7 +65,7 @@ Alternatively, you can manually choose which optional libraries to install:
    pip install yadisk[pycurl]
 
    # For use with aiohttp, will also install aiofiles
-   pip install yadisk[async-files,aiofiles]
+   pip install yadisk[async-files,aiohttp]
 
 Examples
 ********
@@ -182,6 +184,29 @@ Changelog
 .. _Migration Guide: https://yadisk.readthedocs.io/en/latest/migration_guide.html
 .. _PR #57: https://github.com/ivknv/yadisk/pull/57
 .. _issue #62: https://github.com/ivknv/yadisk/issues/62
+
+* **Release 3.5.0 (2026-12-10)**
+
+  * New features:
+
+    * Added support for :code:`httpx2` (see :code:`HTTPX2Session` and
+      :code:`AsyncHTTPX2Session`)
+    * Added support for :code:`niquests` (see :code:`NiquestsSession` and
+      :code:`AsyncNiquestsSession`)
+
+  * Bug fixes:
+
+    * Fixed :code:`Client.get_auth_url()`, :code:`Client.get_code_url()` and
+      :code:`Client.get_device_code()` (and their async variants) incorrectly
+      handling string values of :code:`scope` and :code:`optional_scope`
+    * Fixed :code:`YaDiskObject.__setitem__()` raising :code:`AttributeError`
+      instead of :code:`KeyError` when given a key that is not present in the
+      object's field types
+
+  * Other changes:
+
+    * Dropped support for Python 3.8-3.10, the minimum supported version is
+      now Python 3.11
 
 * **Release 3.4.1 (2026-04-16)**
 
