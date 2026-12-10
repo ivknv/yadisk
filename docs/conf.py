@@ -63,7 +63,7 @@ author = 'Ivan Konovalov'
 # built documents.
 #
 # The short X.Y version.
-version = '3.4.1'
+version = "3.5.0"
 # The full version, including alpha/beta/rc tags.
 release = version
 

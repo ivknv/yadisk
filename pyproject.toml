@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "yadisk"
-version = "3.4.1"
+version = "3.5.0"
 description = "Библиотека-клиент REST API Яндекс.Диска / Yandex.Disk REST API client library"
 readme = "README.rst"
 requires-python = ">=3.11"
