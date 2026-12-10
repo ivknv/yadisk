@@ -164,8 +164,8 @@ async def test_async_response_download_error() -> None:
 @pytest.mark.anyio
 async def test_async_send_request_error() -> None:
     session: Any = object.__new__(AsyncHTTPX2Session)
-    session._session = Mock(timeout=httpx2.Timeout(10))
-    session._session.build_request.side_effect = httpx2.ConnectError("test")
+    session._client = Mock(timeout=httpx2.Timeout(10))
+    session._client.build_request.side_effect = httpx2.ConnectError("test")
 
     with pytest.raises(YaDiskConnectionError, match="test"):
         await session.send_request("GET", "http://example.com")
