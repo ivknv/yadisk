@@ -17,12 +17,9 @@
 # along with this library; if not, see <http://www.gnu.org/licenses/>.
 
 from .._async_session import AsyncSession, AsyncResponse
-from ..utils import CaseInsensitiveDict
-from ..types import JSON, AsyncConsumeCallback, HTTPMethod, Headers, AsyncPayload
-from ._niquests_common import convert_niquests_exception
+from ..types import JSON, AsyncConsumeCallback, HTTPMethod
+from ._niquests_common import convert_args_for_niquests, convert_niquests_exception
 from .._common import is_async_func
-
-from typing import Any, Optional
 
 import niquests
 
@@ -107,32 +104,8 @@ class AsyncNiquestsSession(AsyncSession):
     def niquests_session(self) -> niquests.AsyncSession:
         return self._session
 
-    async def send_request(
-        self,
-        method: HTTPMethod,
-        url: str,
-        *,
-        params: Optional[dict[str, Any]] = None,
-        data: Optional[AsyncPayload] = None,
-        headers: Optional[Headers] = None,
-        stream: bool = False,
-        **kwargs
-    ) -> AsyncResponse:
-        niquests_headers = CaseInsensitiveDict(self.niquests_session.headers)
-        niquests_headers.update(headers or {})
-
-        converted_kwargs: dict[str, Any] = {
-            "params": params,
-            "data": data,
-            "headers": niquests_headers,
-            "stream": stream
-        }
-
-        if "timeout" in kwargs:
-            converted_kwargs["timeout"] = kwargs["timeout"]
-
-        if "niquests_args" in kwargs:
-            converted_kwargs.update(kwargs["niquests_args"] or {})
+    async def send_request(self, method: HTTPMethod, url: str, **kwargs) -> AsyncResponse:
+        converted_kwargs = convert_args_for_niquests(self.niquests_session.headers, kwargs)
 
         try:
             resp = await self.niquests_session.request(method, url, **converted_kwargs)

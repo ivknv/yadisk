@@ -16,6 +16,10 @@
 # You should have received a copy of the GNU Lesser General Public License
 # along with this library; if not, see <http://www.gnu.org/licenses/>.
 
+from collections.abc import Mapping
+from typing import Any
+
+from ..utils import CaseInsensitiveDict
 from ..exceptions import (
     RequestError, TooManyRedirectsError,
     RequestTimeoutError, YaDiskConnectionError
@@ -23,7 +27,7 @@ from ..exceptions import (
 
 import niquests
 
-__all__ = ["convert_niquests_exception"]
+__all__ = ["convert_args_for_niquests", "convert_niquests_exception"]
 
 
 def convert_niquests_exception(exc: niquests.RequestException) -> RequestError | niquests.RequestException:
@@ -37,3 +41,25 @@ def convert_niquests_exception(exc: niquests.RequestException) -> RequestError |
         return RequestError(str(exc))
     else:
         return exc
+
+def convert_args_for_niquests(
+    base_headers: Mapping[str, Any],
+    kwargs: dict[str, Any],
+) -> dict[str, Any]:
+    niquests_headers = CaseInsensitiveDict(base_headers)
+    niquests_headers.update(kwargs.get("headers") or {})
+
+    converted_kwargs: dict[str, Any] = {
+        "params": kwargs.get("params"),
+        "data": kwargs.get("data"),
+        "headers": niquests_headers,
+        "stream": kwargs.get("stream", False)
+    }
+
+    if "timeout" in kwargs:
+        converted_kwargs["timeout"] = kwargs["timeout"]
+
+    if "niquests_args" in kwargs:
+        converted_kwargs.update(kwargs["niquests_args"] or {})
+
+    return converted_kwargs

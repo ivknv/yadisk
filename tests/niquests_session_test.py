@@ -10,7 +10,7 @@ from yadisk.exceptions import (
     RequestError, RequestTimeoutError, TooManyRedirectsError, YaDiskConnectionError
 )
 
-from yadisk.sessions._niquests_common import convert_niquests_exception
+from yadisk.sessions._niquests_common import convert_niquests_exception, convert_args_for_niquests
 from yadisk.sessions.niquests_session import NiquestsResponse, NiquestsSession
 from yadisk.sessions.async_niquests_session import AsyncNiquestsResponse, AsyncNiquestsSession
 from yadisk.types import AsyncConsumeCallback
@@ -34,6 +34,46 @@ def test_convert_niquests_exception(
 
     assert type(result) is expected_type
     assert str(result) == str(exc)
+
+
+def test_convert_args_for_niquests_defaults() -> None:
+    result = convert_args_for_niquests(
+        {"Authorization": "token"},
+        {
+            "params": {"limit": 1},
+            "headers": {"X-Test": "test"},
+            "data": b"data",
+        }
+    )
+
+    assert result == {
+        "params": {"limit": 1},
+        "data": b"data",
+        "headers": {"authorization": "token", "x-test": "test"},
+        "stream": False,
+    }
+
+
+def test_convert_args_for_niquests_overrides() -> None:
+    result = convert_args_for_niquests(
+        {"Authorization": "token", "X-Test": "old"},
+        {
+            "timeout": 10,
+            "stream": True,
+            "headers": {"x-test": "new"},
+            "niquests_args": {"allow_redirects": False, "max_redirects": 3},
+        }
+    )
+
+    assert result == {
+        "params": None,
+        "data": None,
+        "headers": {"authorization": "token", "x-test": "new"},
+        "stream": True,
+        "timeout": 10,
+        "allow_redirects": False,
+        "max_redirects": 3,
+    }
 
 
 def test_response_json() -> None:
