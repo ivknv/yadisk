@@ -1170,7 +1170,7 @@ class ResourceObjectMethodsMixin:
         relative_path: Optional[str] = None,
         /,
         **kwargs
-    ) -> "PublicSettingsObject":
+    ) -> "PublicAvailableSettingsObject":
         """
             Get public settings of a shared resource for the current OAuth token owner.
 
@@ -1208,9 +1208,9 @@ class ResourceObjectMethodsMixin:
         self: ResourceProtocol,
         *args,
         **kwargs
-    ) -> "PublicSettingsObject":
+    ) -> "PublicAvailableSettingsObject":
         """
-            Get public settings of a shared resource for the current OAuth token owner.
+            Update public settings of a shared resource for the current OAuth token owner.
             This method takes 1 or 2 positional arguments:
             1. :code:`update_public_settings(public_settings, /, **kwargs)`
             2. :code:`update_public_settings(relative_path, public_settings, /, **kwargs)`
@@ -2366,7 +2366,7 @@ class AsyncResourceObjectMethodsMixin:
         relative_path: Optional[str] = None,
         /,
         **kwargs
-    ) -> "PublicSettingsObject":
+    ) -> "PublicAvailableSettingsObject":
         """
             Get public settings of a shared resource for the current OAuth token owner.
 
@@ -2403,9 +2403,9 @@ class AsyncResourceObjectMethodsMixin:
         self: ResourceProtocol,
         *args,
         **kwargs
-    ) -> "PublicSettingsObject":
+    ) -> "PublicAvailableSettingsObject":
         """
-            Get public settings of a shared resource for the current OAuth token owner.
+            Update public settings of a shared resource for the current OAuth token owner.
             This method takes 1 or 2 positional arguments:
             1. :code:`update_public_settings(public_settings, /, **kwargs)`
             2. :code:`update_public_settings(relative_path, public_settings, /, **kwargs)`
@@ -2512,7 +2512,7 @@ class AsyncResourceObjectMethodsMixin:
             :raises ForbiddenError: application doesn't have enough rights for this request
             :raises ResourceIsLockedError: resource is locked by another request
 
-            :returns: :any:`AsyncSyncResourceLinkObject`
+            :returns: :any:`AsyncResourceLinkObject`
         """
 
         if self._yadisk is None:
@@ -3339,7 +3339,7 @@ class PublicResourceObject(ResourceObject):
         :ivar public_key: `str`, public resource key
         :ivar sha256: `str`, SHA256 hash
         :ivar md5: `str`, MD5 hash
-        :ivar embedded: :any:`PublicResourceObject`, list of nested resources
+        :ivar embedded: :any:`PublicResourceListObject`, list of nested resources
         :ivar name: `str`, filename
         :ivar exif: :any:`EXIFObject`, EXIF metadata
         :ivar resource_id: `str`, resource ID
@@ -3388,7 +3388,7 @@ class SyncPublicResourceObject(PublicResourceObject, ResourceObjectMethodsMixin)
         :ivar public_key: `str`, public resource key
         :ivar sha256: `str`, SHA256 hash
         :ivar md5: `str`, MD5 hash
-        :ivar embedded: :any:`SyncPublicResourceObject`, list of nested resources
+        :ivar embedded: :any:`SyncPublicResourceListObject`, list of nested resources
         :ivar name: `str`, filename
         :ivar exif: :any:`EXIFObject`, EXIF metadata
         :ivar resource_id: `str`, resource ID
@@ -3431,7 +3431,7 @@ class AsyncPublicResourceObject(PublicResourceObject, AsyncResourceObjectMethods
         :ivar public_key: `str`, public resource key
         :ivar sha256: `str`, SHA256 hash
         :ivar md5: `str`, MD5 hash
-        :ivar embedded: :any:`AsyncPublicResourceObject`, list of nested resources
+        :ivar embedded: :any:`AsyncPublicResourceListObject`, list of nested resources
         :ivar name: `str`, filename
         :ivar exif: :any:`EXIFObject`, EXIF metadata
         :ivar resource_id: `str`, resource ID
@@ -3469,7 +3469,7 @@ class PublicResourceListObject(ResourceListObject):
         :param yadisk: :any:`Client`/:any:`AsyncClient` or `None`, `YaDisk` object
 
         :ivar sort: `str`, sort type
-        :ivar items: `list`, list of resources (:any:`ResourceObject`)
+        :ivar items: `list`, list of resources (:any:`PublicResourceObject`)
         :ivar limit: `int`, maximum number of elements in the list
         :ivar offset: `int`, offset from the beginning of the list
         :ivar path: `str`, path to the directory that contains the elements of the list
@@ -3497,7 +3497,7 @@ class SyncPublicResourceListObject(PublicResourceListObject):
         :param yadisk: :any:`Client` or `None`, `YaDisk` object
 
         :ivar sort: `str`, sort type
-        :ivar items: `list`, list of resources (:any:`SyncResourceObject`)
+        :ivar items: `list`, list of resources (:any:`SyncPublicResourceObject`)
         :ivar limit: `int`, maximum number of elements in the list
         :ivar offset: `int`, offset from the beginning of the list
         :ivar path: `str`, path to the directory that contains the elements of the list
@@ -3521,7 +3521,7 @@ class AsyncPublicResourceListObject(PublicResourceListObject):
         :param yadisk: :any:`AsyncClient` or `None`, `YaDisk` object
 
         :ivar sort: `str`, sort type
-        :ivar items: `list`, list of resources (:any:`AsyncResourceObject`)
+        :ivar items: `list`, list of resources (:any:`AsyncPublicResourceObject`)
         :ivar limit: `int`, maximum number of elements in the list
         :ivar offset: `int`, offset from the beginning of the list
         :ivar path: `str`, path to the directory that contains the elements of the list
@@ -3668,7 +3668,7 @@ class SyncTrashResourceObject(TrashResourceObject):
             raise ValueError("This object is not bound to a YaDisk instance")
 
         if self.path is None:
-            raise ValueError("ResourceObject doesn't have a path")
+            raise ValueError("TrashResourceObject doesn't have a path")
 
         path = PurePosixPath(self.path) / (relative_path or "")
 
@@ -3917,7 +3917,7 @@ class SyncTrashResourceObject(TrashResourceObject):
             This method takes 1 or 2 positional arguments:
 
             1. :code:`restore(dst_path, /, **kwargs)`
-            2. :code:`restore(relative_path=None, dst_path, /, **kwargs)`
+            2. :code:`restore(relative_path, dst_path, /, **kwargs)`
 
             :param relative_path: `str` or `None`, relative path to the trash resource to be restored
             :param dst_path: destination path
@@ -4052,7 +4052,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
             raise ValueError("This object is not bound to a YaDisk instance")
 
         if self.path is None:
-            raise ValueError("ResourceObject doesn't have a path")
+            raise ValueError("TrashResourceObject doesn't have a path")
 
         path = PurePosixPath(self.path) / (relative_path or "")
 
@@ -4301,7 +4301,7 @@ class AsyncTrashResourceObject(TrashResourceObject):
             This method takes 1 or 2 positional arguments:
 
             1. :code:`restore(dst_path, /, **kwargs)`
-            2. :code:`restore(relative_path=None, dst_path, /, **kwargs)`
+            2. :code:`restore(relative_path, dst_path, /, **kwargs)`
 
             :param relative_path: `str` or `None`, relative path to the trash resource to be restored
             :param dst_path: destination path
@@ -4443,7 +4443,7 @@ class PublicSettingsObject(YaDiskObject):
         :ivar external_organization_id: `str`, external organization ID
         :ivar external_organization_id_verbose: :any:`ExternalOrganizationIdVerboseObject`,
             verbose information about the external organization ID
-        :ivar accesses: `list[PublicSettingsAccessObject]`, list of access settings
+        :ivar accesses: `list[PublicAccessObject]`, list of access settings
     """
 
     available_until: Optional[int]
@@ -4464,13 +4464,13 @@ class PublicSettingsObject(YaDiskObject):
             self,
             {
                 "available_until": int_or_error,
-                 "read_only": bool_or_error,
-                 "available_until_verbose": AvailableUntilVerboseObject,
-                 "password": str_or_error,
-                 "password_verbose": PasswordVerboseObject,
-                 "external_organization_id": str_or_error,
-                 "external_organization_id_verbose": ExternalOrganizationIdVerboseObject,
-                 "accesses": typed_list(PublicAccessObject)
+                "read_only": bool_or_error,
+                "available_until_verbose": AvailableUntilVerboseObject,
+                "password": str_or_error,
+                "password_verbose": PasswordVerboseObject,
+                "external_organization_id": str_or_error,
+                "external_organization_id_verbose": ExternalOrganizationIdVerboseObject,
+                "accesses": typed_list(PublicAccessObject)
             },
             yadisk
         )
@@ -4641,7 +4641,7 @@ class PublicAvailableSettingsObject(YaDiskObject):
             - `all`: access for all users
             - `inner`: access for all employees
 
-        :ivar default: `list[PublicDefault]`, default public settings
+        :ivar default: `list[PublicDefaultObject]`, default public settings
     """
 
     permissions: Optional[list[str]]

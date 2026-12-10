@@ -650,7 +650,7 @@ class ResourceObjectMethodsMixin:
         niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
-    ) -> "PublicSettingsObject":
+    ) -> "PublicAvailableSettingsObject":
         ...
 
     @overload
@@ -671,7 +671,7 @@ class ResourceObjectMethodsMixin:
         niquests_args: Optional[dict[str, Any]] = None,
         curl_options: Optional[dict[int, Any]] = None,
         **kwargs
-    ) -> "PublicSettingsObject":
+    ) -> "PublicAvailableSettingsObject":
         ...
 
     @overload
@@ -1530,7 +1530,7 @@ class AsyncResourceObjectMethodsMixin:
         httpx2_args: Optional[dict[str, Any]] = None,
         niquests_args: Optional[dict[str, Any]] = None,
         **kwargs
-    ) -> "PublicSettingsObject":
+    ) -> "PublicAvailableSettingsObject":
         ...
 
     @overload
