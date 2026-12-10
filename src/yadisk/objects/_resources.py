@@ -927,13 +927,13 @@ class ResourceObjectMethodsMixin:
     @overload
     def download(self: ResourceProtocol,
                  dst_path_or_file: FileOrPathDestination, /, **kwargs) -> "SyncResourceLinkObject":
-        pass
+        pass  # pragma: no cover
 
     @overload
     def download(self: ResourceProtocol,
                  relative_path: Optional[str],
                  dst_path_or_file: FileOrPathDestination, /, **kwargs) -> "SyncResourceLinkObject":
-        pass
+        pass  # pragma: no cover
 
     def download(self: ResourceProtocol, /, *args, **kwargs) -> "SyncResourceLinkObject":
         """
@@ -990,13 +990,13 @@ class ResourceObjectMethodsMixin:
 
     @overload
     def patch(self: ResourceProtocol, properties: dict, **kwargs) -> "SyncResourceObject":
-        pass
+        pass  # pragma: no cover
 
     @overload
     def patch(self: ResourceProtocol,
               relative_path: Union[str, None],
               properties: dict, **kwargs) -> "SyncResourceObject":
-        pass
+        pass  # pragma: no cover
 
     def patch(self: ResourceProtocol, *args, **kwargs) -> "SyncResourceObject":
         """
@@ -1386,13 +1386,13 @@ class ResourceObjectMethodsMixin:
     @overload
     def move(self: ResourceProtocol,
              dst_path: str, /, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     def move(self: ResourceProtocol,
              relative_path: Optional[str],
              dst_path: str, /, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     def move(self: ResourceProtocol, /, *args, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
         """
@@ -1456,13 +1456,13 @@ class ResourceObjectMethodsMixin:
     @overload
     def rename(self: ResourceProtocol,
                new_name: str, /, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     def rename(self: ResourceProtocol,
                relative_path: Optional[str],
                new_name: str, /, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     def rename(
         self: ResourceProtocol,
@@ -1529,13 +1529,13 @@ class ResourceObjectMethodsMixin:
     @overload
     def copy(self: ResourceProtocol,
              dst_path: str, /, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     def copy(self: ResourceProtocol,
              relative_path: Optional[str],
              dst_path: str, /, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     def copy(self: ResourceProtocol, /, *args, **kwargs) -> Union["SyncResourceLinkObject", "SyncOperationLinkObject"]:
         """
@@ -2126,7 +2126,7 @@ class AsyncResourceObjectMethodsMixin:
         /,
         **kwargs
     ) -> "AsyncResourceLinkObject":
-        pass
+        pass  # pragma: no cover
 
     @overload
     async def download(
@@ -2136,7 +2136,7 @@ class AsyncResourceObjectMethodsMixin:
         /,
         **kwargs
     ) -> "AsyncResourceLinkObject":
-        pass
+        pass  # pragma: no cover
 
     async def download(self: ResourceProtocol, /, *args, **kwargs) -> "AsyncResourceLinkObject":
         """
@@ -2192,7 +2192,7 @@ class AsyncResourceObjectMethodsMixin:
 
     @overload
     async def patch(self: ResourceProtocol, properties: dict, **kwargs) -> "AsyncResourceObject":
-        pass
+        pass  # pragma: no cover
 
     @overload
     async def patch(
@@ -2200,7 +2200,7 @@ class AsyncResourceObjectMethodsMixin:
         relative_path: Union[str, None],
         properties: dict, **kwargs
     ) -> "AsyncResourceObject":
-        pass
+        pass  # pragma: no cover
 
     async def patch(self: ResourceProtocol, *args, **kwargs) -> "AsyncResourceObject":
         """
@@ -2577,13 +2577,13 @@ class AsyncResourceObjectMethodsMixin:
     @overload
     async def move(self: ResourceProtocol,
                    dst_path: str, /, **kwargs) -> Union["AsyncResourceLinkObject", "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     async def move(self: ResourceProtocol,
                    relative_path: Optional[str],
                    dst_path: str, /, **kwargs) -> Union["AsyncResourceLinkObject", "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     async def move(
         self: ResourceProtocol,
@@ -2651,13 +2651,13 @@ class AsyncResourceObjectMethodsMixin:
     @overload
     async def rename(self: ResourceProtocol,
                      new_name: str, /, **kwargs) -> Union["AsyncResourceLinkObject", "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     async def rename(self: ResourceProtocol,
                      relative_path: Optional[str],
                      new_name: str, /, **kwargs) -> Union["AsyncResourceLinkObject", "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     async def rename(
         self: ResourceProtocol,
@@ -2723,13 +2723,13 @@ class AsyncResourceObjectMethodsMixin:
     @overload
     async def copy(self: ResourceProtocol,
                    dst_path: str, /, **kwargs) -> Union["AsyncResourceLinkObject", "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     async def copy(self: ResourceProtocol,
                    relative_path: Optional[str],
                    dst_path: str, /, **kwargs) -> Union["AsyncResourceLinkObject", "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     async def copy(
         self: ResourceProtocol,
@@ -3901,13 +3901,13 @@ class SyncTrashResourceObject(TrashResourceObject):
     @overload
     def restore(self: ResourceProtocol,
                 dst_path: str, /, **kwargs) -> Union[SyncResourceLinkObject, "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     def restore(self: ResourceProtocol,
                 relative_path: Optional[str],
                 dst_path: str, /, **kwargs) -> Union[SyncResourceLinkObject, "SyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     def restore(self: ResourceProtocol, /, *args, **kwargs) -> Union[SyncResourceLinkObject, "SyncOperationLinkObject"]:
         """
@@ -4280,13 +4280,13 @@ class AsyncTrashResourceObject(TrashResourceObject):
     @overload
     async def restore(self: ResourceProtocol,
                       dst_path: str, /, **kwargs) -> Union[AsyncResourceLinkObject, "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     @overload
     async def restore(self: ResourceProtocol,
                       relative_path: Optional[str],
                       dst_path: str, /, **kwargs) -> Union[AsyncResourceLinkObject, "AsyncOperationLinkObject"]:
-        pass
+        pass  # pragma: no cover
 
     async def restore(
         self: ResourceProtocol,
