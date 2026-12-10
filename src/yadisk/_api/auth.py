@@ -146,7 +146,6 @@ class GetTokenRequest(APIRequest):
         ],
         client_id:     str,
         code:          Optional[str] = None,
-        token:         Optional[str] = None,
         client_secret: Optional[str] = None,
         device_id:     Optional[str] = None,
         device_name:   Optional[str] = None,
@@ -162,9 +161,6 @@ class GetTokenRequest(APIRequest):
 
         if code:
             data["code"] = code
-
-        if token:
-            data["token"] = token
 
         if client_secret:
             data["client_secret"] = client_secret
